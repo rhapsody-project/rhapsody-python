@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<examples>
+    <example>
+        <id>1</id>
+        <name>Sample Example 1</name>
+        <description>This is a sample example for testing purposes</description>
+        <active>true</active>
+        <created_at>2023-01-01T00:00:00</created_at>
+        <updated_at>2023-01-01T00:00:00</updated_at>
+    </example>
+    <example>
+        <id>2</id>
+        <name>Sample Example 2</name>
+        <description>Another sample example for testing</description>
+        <active>true</active>
+        <created_at>2023-01-02T00:00:00</created_at>
+        <updated_at>2023-01-02T00:00:00</updated_at>
+    </example>
+    <example>
+        <id>3</id>
+        <name>Inactive Example</name>
+        <description>This example is inactive</description>
+        <active>false</active>
+        <created_at>2023-01-03T00:00:00</created_at>
+        <updated_at>2023-01-03T00:00:00</updated_at>
+    </example>
+</examples> 
