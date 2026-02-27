@@ -18,6 +18,7 @@ members = ["packages/*"]
 
 [tool.uv.sources]
 rhapsody-audit = { workspace = true }
+rhapsody-forum = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -55,6 +56,7 @@ multi_line_output = 3
 line_length = 88
 known_first_party = [
     "rhapsody_audit",
+    "rhapsody_forum",
 ]
 
 [tool.mypy]
