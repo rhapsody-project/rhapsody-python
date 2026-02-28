@@ -32,7 +32,7 @@ dev = [
 ]
 
 [tool.uv.sources]
-rhapsody-social = { path = "../../../lorecall-backend-monorepo/packages/rhapsody-social", editable = true }
+rhapsody-social = { workspace = true }
 
 [tool.hatch.build.targets.wheel]
 packages = ["rhapsody_forum"]
