@@ -21,6 +21,7 @@ rhapsody-audit = { workspace = true }
 rhapsody-forum = { workspace = true }
 rhapsody-performance = { workspace = true }
 rhapsody-security = { workspace = true }
+rhapsody-signal = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -61,6 +62,7 @@ known_first_party = [
     "rhapsody_forum",
     "rhapsody_performance",
     "rhapsody_security",
+    "rhapsody_signal",
 ]
 
 [tool.mypy]
