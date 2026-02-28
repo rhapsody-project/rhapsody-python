@@ -1,0 +1,24 @@
+.ignore/
+.reference/
+.vscode/
+!.vscode/settings.json
+
+.DS_Store
+.env
+*.scratch
+scratch
+
+### ===================
+###   PYTHON
+### ===================
+__pycache__/
+coverage/
+.coverage
+*.egg-info
+
+
+### ===================
+### CDK
+### ===================
+.cdk.staging
+cdk.out
