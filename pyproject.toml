@@ -20,6 +20,7 @@ members = ["packages/*"]
 rhapsody-audit = { workspace = true }
 rhapsody-forum = { workspace = true }
 rhapsody-performance = { workspace = true }
+rhapsody-security = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -59,6 +60,7 @@ known_first_party = [
     "rhapsody_audit",
     "rhapsody_forum",
     "rhapsody_performance",
+    "rhapsody_security",
 ]
 
 [tool.mypy]
