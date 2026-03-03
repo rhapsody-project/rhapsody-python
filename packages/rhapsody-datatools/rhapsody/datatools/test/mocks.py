@@ -1,5 +1,4 @@
-
-class MockPerson():
+class MockPerson:
     def __init__(self) -> None:
         self.name = None
         self.address = None
@@ -11,7 +10,7 @@ class MockEmployee(MockPerson):
         self.employer = None
 
 
-class MockAddress():
+class MockAddress:
     def __init__(self) -> None:
         self.address1 = None
         self.city = None

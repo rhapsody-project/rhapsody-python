@@ -53,7 +53,7 @@ def test_get_data_with_default(empty_event):
 def test_stop_propagation(empty_event):
     """Test stopping event propagation."""
     assert not empty_event.is_propagation_stopped()
-    
+
     empty_event.stop_propagation()
     assert empty_event.is_propagation_stopped()
 
@@ -62,10 +62,10 @@ def test_data_immutability(event_with_data):
     """Test that event.data returns a copy."""
     original_data = event_with_data.data
     returned_data = event_with_data.data
-    
+
     assert returned_data == original_data
     assert returned_data is not original_data  # Should be a copy
-    
+
     # Modifying returned data should not affect original
     returned_data["new_key"] = "new_value"
     assert event_with_data.get_data("new_key") is None
@@ -87,7 +87,7 @@ def test_repr_representation(event_with_data):
     assert "key1" in repr_str
     assert "value1" in repr_str
     assert "propagation_stopped=False" in repr_str
-    
+
     # Test with propagation stopped
     event_with_data.stop_propagation()
     repr_str = repr(event_with_data)

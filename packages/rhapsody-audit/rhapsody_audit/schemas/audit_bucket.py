@@ -5,6 +5,7 @@ This module provides an in-memory container for grouping audits by date.
 
 from datetime import datetime
 from typing import List
+
 from pydantic import BaseModel, Field
 
 from .audit import Audit
@@ -14,7 +15,9 @@ class AuditBucket(BaseModel):
     """Bucket of audits for a specific date."""
 
     date: datetime = Field(description="Date used for grouping audit records")
-    audits: List[Audit] = Field(default_factory=list, description="Grouped audit records")
+    audits: List[Audit] = Field(
+        default_factory=list, description="Grouped audit records"
+    )
 
     def add_audit(self, audit: Audit) -> "AuditBucket":
         """Add an audit record to the bucket."""

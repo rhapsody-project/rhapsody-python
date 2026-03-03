@@ -1,9 +1,9 @@
 """Topic manager service."""
 
 from datetime import datetime
-from typing import Optional, Any, List
+from typing import Any, List, Optional
 
-from ..repositories import TopicRepository, PostRepository
+from ..repositories import PostRepository, TopicRepository
 from ..schemas import Topic
 
 

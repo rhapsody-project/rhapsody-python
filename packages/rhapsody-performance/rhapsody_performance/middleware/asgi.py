@@ -1,13 +1,16 @@
 from __future__ import annotations
 
-from typing import Any, Awaitable, Callable
 import logging
+from typing import Any, Awaitable, Callable
 
 from rhapsody_performance.config import ProfilingConfig
 from rhapsody_performance.profiler import Profiler, ProfilerConfig
 from rhapsody_performance.storage import ProfileStore
 
-ASGIApp = Callable[[dict[str, Any], Callable[..., Awaitable[Any]], Callable[..., Awaitable[Any]]], Awaitable[Any]]
+ASGIApp = Callable[
+    [dict[str, Any], Callable[..., Awaitable[Any]], Callable[..., Awaitable[Any]]],
+    Awaitable[Any],
+]
 
 
 class ProfilingMiddleware:

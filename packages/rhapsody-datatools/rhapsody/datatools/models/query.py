@@ -1,13 +1,13 @@
 class Query:
     """A data object query.
-    
+
     Queries look up and create a reference to a data object with the given name.
 
       <query name="user-swquinn" statement="{ 'username': 'swquinn' }" type="my.models.UserModel" />
 
     """
 
-    def __init__(self, name, statement: str=None, result_type: str=None):
+    def __init__(self, name, statement: str = None, result_type: str = None):
         self.name = name
 
         #: The query operation to run; if a property references an element that

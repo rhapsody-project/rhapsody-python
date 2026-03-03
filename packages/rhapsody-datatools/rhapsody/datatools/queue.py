@@ -1,5 +1,6 @@
 from .models.object import ObjectDefinition
 
+
 class Queue:
 
     def __init__(self):

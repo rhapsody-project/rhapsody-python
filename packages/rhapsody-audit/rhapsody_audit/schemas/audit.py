@@ -4,7 +4,8 @@ This module contains the Pydantic schemas for audit API operations.
 """
 
 from datetime import datetime
-from typing import Any, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Optional
+
 from pydantic import BaseModel, Field
 
 if TYPE_CHECKING:
@@ -26,40 +27,37 @@ class Audit(BaseModel):
     )
 
     username: Optional[str] = Field(
-        default=None,
-        description="The username of the user associated with the audit"
+        default=None, description="The username of the user associated with the audit"
     )
 
     ip: Optional[str] = Field(
-        default=None,
-        description="The IP address where the event originated from"
+        default=None, description="The IP address where the event originated from"
     )
 
     date: datetime = Field(
         default_factory=datetime.now,
-        description="The timestamp for when this activity occurred"
+        description="The timestamp for when this activity occurred",
     )
 
     # Related objects
     context: Optional["AuditContext"] = Field(
         default=None,
-        description="The context of the audit; used for grouping different events together"
+        description="The context of the audit; used for grouping different events together",
     )
 
     message: Optional["AuditMessage"] = Field(
         default=None,
-        description="The message associated with the audit containing text for display"
+        description="The message associated with the audit containing text for display",
     )
 
     subject: Optional["AuditSubject"] = Field(
         default=None,
-        description="The embedded object with references to all pertinent subjects in the system"
+        description="The embedded object with references to all pertinent subjects in the system",
     )
 
     # Database fields (for SQLAlchemy)
     id: Optional[int] = Field(
-        default=None,
-        description="Primary key for the audit record"
+        default=None, description="Primary key for the audit record"
     )
 
     def __str__(self) -> str:
@@ -171,33 +169,26 @@ class Audit(BaseModel):
 class AuditCreate(BaseModel):
     """Schema for creating an audit record."""
 
-    name: str = Field(
-        description="The displayed name of the event"
-    )
+    name: str = Field(description="The displayed name of the event")
 
     username: Optional[str] = Field(
-        default=None,
-        description="The username of the user associated with the audit"
+        default=None, description="The username of the user associated with the audit"
     )
 
     ip: Optional[str] = Field(
-        default=None,
-        description="The IP address where the event originated from"
+        default=None, description="The IP address where the event originated from"
     )
 
     context: Optional[dict[str, Any]] = Field(
-        default=None,
-        description="The context of the audit as JSON"
+        default=None, description="The context of the audit as JSON"
     )
 
     message: Optional[dict[str, Any]] = Field(
-        default=None,
-        description="The message associated with the audit as JSON"
+        default=None, description="The message associated with the audit as JSON"
     )
 
     subject: Optional[dict[str, Any]] = Field(
-        default=None,
-        description="The subject of the audit as JSON"
+        default=None, description="The subject of the audit as JSON"
     )
 
 
@@ -205,65 +196,49 @@ class AuditResponse(BaseModel):
     """Schema for audit responses."""
 
     id: Optional[int] = Field(
-        default=None,
-        description="Primary key for the audit record"
+        default=None, description="Primary key for the audit record"
     )
 
-    name: str = Field(
-        description="The displayed name of the event"
-    )
+    name: str = Field(description="The displayed name of the event")
 
     username: Optional[str] = Field(
-        default=None,
-        description="The username of the user associated with the audit"
+        default=None, description="The username of the user associated with the audit"
     )
 
     ip: Optional[str] = Field(
-        default=None,
-        description="The IP address where the event originated from"
+        default=None, description="The IP address where the event originated from"
     )
 
-    date: datetime = Field(
-        description="The timestamp for when this activity occurred"
-    )
+    date: datetime = Field(description="The timestamp for when this activity occurred")
 
     context: Optional["AuditContextResponse"] = Field(
-        default=None,
-        description="The context of the audit"
+        default=None, description="The context of the audit"
     )
 
     message: Optional["AuditMessageResponse"] = Field(
-        default=None,
-        description="The message associated with the audit"
+        default=None, description="The message associated with the audit"
     )
 
     subject: Optional[dict[str, Any]] = Field(
-        default=None,
-        description="The subject of the audit"
+        default=None, description="The subject of the audit"
     )
 
     class Config:
         """Pydantic configuration."""
+
         from_attributes = True
 
 
 class AuditListResponse(BaseModel):
     """Schema for audit list responses."""
 
-    audits: list[AuditResponse] = Field(
-        description="List of audit records"
-    )
+    audits: list[AuditResponse] = Field(description="List of audit records")
 
-    total: int = Field(
-        description="Total number of records available"
-    )
+    total: int = Field(description="Total number of records available")
 
-    limit: int = Field(
-        description="Maximum number of records returned"
-    )
+    limit: int = Field(description="Maximum number of records returned")
 
-    offset: int = Field(
-        description="Number of records skipped"
-    )
+    offset: int = Field(description="Number of records skipped")
+
 
 # Forward references will be resolved in __init__.py

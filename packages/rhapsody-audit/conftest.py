@@ -10,7 +10,6 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 
-
 @pytest.fixture(scope="session")
 def event_loop() -> Generator[asyncio.AbstractEventLoop, None, None]:
     """Create an instance of the default event loop for the test session."""
@@ -28,7 +27,7 @@ def mock_external_service() -> AsyncMock:
 # Test data factories
 class TestDataFactory:
     """Factory for creating test data."""
-    
+
     @staticmethod
     def create_test_user_data() -> dict[str, any]:
         """Create test user data."""
@@ -37,7 +36,7 @@ class TestDataFactory:
             "username": "testuser",
             "full_name": "Test User",
         }
-    
+
     @staticmethod
     def create_test_item_data() -> dict[str, any]:
         """Create test item data."""
@@ -45,4 +44,4 @@ class TestDataFactory:
             "name": "Test Item",
             "description": "A test item for testing",
             "active": True,
-        } 
+        }

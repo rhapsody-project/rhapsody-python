@@ -12,7 +12,6 @@ from typing import Any, Callable, Optional, Type, TypeVar
 from ..repositories.audit_repository import AuditRepository
 from ..schemas import Audit, AuditContext, AuditMessage, AuditSubject
 
-
 AuditModelT = TypeVar("AuditModelT")
 
 
@@ -71,7 +70,9 @@ class RhapsodyAuditManagerBase(AuditManagerInterface):
 
     def _require_repository(self) -> AuditRepository:
         if self.repository is None:
-            raise NotImplementedError("AuditRepository not configured for this manager.")
+            raise NotImplementedError(
+                "AuditRepository not configured for this manager."
+            )
         return self.repository
 
     def _create_audit_instance(self, name: str) -> Any:

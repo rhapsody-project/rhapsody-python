@@ -1,1 +1,1 @@
-"""Data resources package.""" 
+"""Data resources package."""

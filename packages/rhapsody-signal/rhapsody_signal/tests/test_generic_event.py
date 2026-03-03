@@ -41,14 +41,14 @@ def test_init_defaults(empty_generic_event):
 def test_set_and_get_subject(empty_generic_event):
     """Test setting and getting subject."""
     empty_generic_event.set_subject("new_subject")
-    
+
     assert empty_generic_event.subject == "new_subject"
 
 
 def test_set_and_get_argument(empty_generic_event):
     """Test setting and getting arguments."""
     empty_generic_event.set_argument("key", "value")
-    
+
     assert empty_generic_event.get_argument("key") == "value"
     assert empty_generic_event.get_argument("nonexistent", "default") == "default"
 
@@ -56,7 +56,7 @@ def test_set_and_get_argument(empty_generic_event):
 def test_has_argument(empty_generic_event):
     """Test checking if argument exists."""
     assert not empty_generic_event.has_argument("key")
-    
+
     empty_generic_event.set_argument("key", "value")
     assert empty_generic_event.has_argument("key")
 
@@ -64,9 +64,9 @@ def test_has_argument(empty_generic_event):
 def test_remove_argument(empty_generic_event):
     """Test removing an argument."""
     empty_generic_event.set_argument("key", "value")
-    
+
     assert empty_generic_event.has_argument("key")
-    
+
     empty_generic_event.remove_argument("key")
     assert not empty_generic_event.has_argument("key")
 
@@ -81,7 +81,7 @@ def test_get_arguments(generic_event_with_data, sample_arguments):
 def test_set_arguments(empty_generic_event):
     """Test setting all arguments."""
     arguments = {"key1": "value1", "key2": "value2"}
-    
+
     empty_generic_event.set_arguments(arguments)
     assert empty_generic_event.get_arguments() == arguments
     assert empty_generic_event.get_arguments() is not arguments  # Should be a copy
@@ -102,7 +102,7 @@ def test_repr_representation(generic_event_with_data):
     assert "user" in repr_str
     assert "user_id" in repr_str
     assert "propagation_stopped=False" in repr_str
-    
+
     # Test with propagation stopped
     generic_event_with_data.stop_propagation()
     repr_str = repr(generic_event_with_data)
@@ -115,7 +115,7 @@ def test_inheritance_from_event(generic_event_with_data):
     assert not generic_event_with_data.is_propagation_stopped()
     generic_event_with_data.stop_propagation()
     assert generic_event_with_data.is_propagation_stopped()
-    
+
     # Test Event data methods
     assert generic_event_with_data.get_data("user_id") == "123"
     generic_event_with_data.set_data("new_key", "new_value")

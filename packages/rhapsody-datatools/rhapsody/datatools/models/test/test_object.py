@@ -1,23 +1,32 @@
 import pytest
+
+from ...util import fqcn
 from ..object import ObjectDefinition
 from ..property import Property
-from ...util import fqcn
 
 
-class SampleItem():
-    def __init__(self, foo: int=None, bar: str=None, quux: bool=None):
+class SampleItem:
+    def __init__(self, foo: int = None, bar: str = None, quux: bool = None):
         self.foo = foo
         self.bar = bar
         self.quux = quux
 
 
-@pytest.mark.parametrize("is_abstract, is_transient", [
-    (False, False),
-    (True, False),
-    (False, True),
-])
+@pytest.mark.parametrize(
+    "is_abstract, is_transient",
+    [
+        (False, False),
+        (True, False),
+        (False, True),
+    ],
+)
 def test_new_object_definition(is_abstract, is_transient):
-    obj = ObjectDefinition(id="test-object", obj_type=SampleItem, is_abstract=is_abstract, is_transient=is_transient)
+    obj = ObjectDefinition(
+        id="test-object",
+        obj_type=SampleItem,
+        is_abstract=is_abstract,
+        is_transient=is_transient,
+    )
 
     assert obj.id == "test-object"
     assert obj.get_type() == SampleItem
@@ -73,10 +82,7 @@ def test_add_invalid_property():
         obj.add_property(("foo", "bar"))
 
 
-@pytest.mark.parametrize("objclass", [
-    SampleItem,
-    fqcn(SampleItem)
-])
+@pytest.mark.parametrize("objclass", [SampleItem, fqcn(SampleItem)])
 def test_get_type(objclass):
     obj = ObjectDefinition(obj_type=objclass)
 
@@ -85,22 +91,30 @@ def test_get_type(objclass):
     assert actual == expected
 
 
-@pytest.mark.parametrize("parent_ref, expected", [
-    (ObjectDefinition(id="parent"), True),
-    (None, False),
-])
+@pytest.mark.parametrize(
+    "parent_ref, expected",
+    [
+        (ObjectDefinition(id="parent"), True),
+        (None, False),
+    ],
+)
 def test_has_parent(parent_ref, expected):
     obj = ObjectDefinition(id="child")
     obj.parent_ref = parent_ref
     assert obj.has_parent() == expected
 
 
-@pytest.mark.parametrize("is_abstract, is_transient, is_persistable", [
-    (True, True, False),
-    (True, False, False),
-    (False, True, False),
-    (False, False, True),
-])
+@pytest.mark.parametrize(
+    "is_abstract, is_transient, is_persistable",
+    [
+        (True, True, False),
+        (True, False, False),
+        (False, True, False),
+        (False, False, True),
+    ],
+)
 def test_is_persistable(is_abstract, is_transient, is_persistable):
-    obj = ObjectDefinition(id="test-object", is_abstract=is_abstract, is_transient=is_transient)
+    obj = ObjectDefinition(
+        id="test-object", is_abstract=is_abstract, is_transient=is_transient
+    )
     assert obj.is_persistable() == is_persistable

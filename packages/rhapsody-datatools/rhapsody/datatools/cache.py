@@ -2,8 +2,7 @@ from typing import Any
 
 
 class Cache:
-    """An in-memory cache for objects, backed by a ``dict``.
-    """
+    """An in-memory cache for objects, backed by a ``dict``."""
 
     def __init__(self):
         self._cache = dict()

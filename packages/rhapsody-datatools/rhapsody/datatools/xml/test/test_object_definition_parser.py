@@ -1,13 +1,15 @@
 import logging
-import pytest
 import xml.etree.ElementTree as ElementTree
+
+import pytest
+
 from ...util import fqcn
 from ..parser import ObjectDefinitionParser
 
 logger = logging.getLogger()
 
 
-class HelloWorldObject():
+class HelloWorldObject:
     def __init__(self) -> None:
         self.greeting = None
         self.subject = None
@@ -34,7 +36,7 @@ def test_is_valid_parent_and_ref():
 
 
 def test_is_valid_no_class_no_ref():
-    xml = '<object />'
+    xml = "<object />"
     element = ElementTree.fromstring(xml)
     parser = ObjectDefinitionParser()
 
@@ -43,7 +45,7 @@ def test_is_valid_no_class_no_ref():
 
 
 def test_is_valid_non_object_element():
-    xml = '<notanobject />'
+    xml = "<notanobject />"
     element = ElementTree.fromstring(xml)
     parser = ObjectDefinitionParser()
 
@@ -115,9 +117,9 @@ def testget_boolean_attribute():
     parser = ObjectDefinitionParser()
     parser.set_attributes(dict(abstract="true"))
 
-    actual = parser.get_boolean_attribute('abstract')
+    actual = parser.get_boolean_attribute("abstract")
     assert len(parser.get_attributes()) == 1
-    assert parser.get_attribute('abstract') == "true"
+    assert parser.get_attribute("abstract") == "true"
     assert actual is True
 
 

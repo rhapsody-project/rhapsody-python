@@ -1,13 +1,15 @@
-import pytest
 import xml.etree.ElementTree as ElementTree
+
+import pytest
+
 from ...models import ObjectDefinition, Property
+from ...test.mocks import MockAddress, MockPerson
 from ...util import fqcn
-from ...test.mocks import MockPerson, MockAddress
 from ..parser import parse_array, parse_map, parse_object, parse_value
 
 
 def test_parse_array():
-    xml = ("""
+    xml = """
 <array>
     <value>1</value>
     <value>2</value>
@@ -15,7 +17,7 @@ def test_parse_array():
     <value>4</value>
     <value>5</value>
 </array>
-""")
+"""
     element = ElementTree.fromstring(xml.strip())
 
     actual = parse_array(element)
@@ -24,13 +26,13 @@ def test_parse_array():
 
 
 def test_parse_map():
-    xml = ("""
+    xml = """
 <map>
     <value key="foo">bar</value>
     <value key="baz">123</value>
     <value key="quux">true</value>
 </map>
-""")
+"""
     element = ElementTree.fromstring(xml.strip())
 
     actual = parse_map(element)
@@ -42,13 +44,13 @@ def test_parse_map():
 
 
 def test_parse_map_raises_error_if_key_is_missing_on_value():
-    xml = ("""
+    xml = """
 <map>
     <value>bar</value>
     <value key="baz">123</value>
     <value key="quux">true</value>
 </map>
-""")
+"""
     element = ElementTree.fromstring(xml.strip())
 
     with pytest.raises(KeyError):
@@ -71,7 +73,7 @@ def test_parse_object():
 def test_parse_complex_object():
     person_class = fqcn(MockPerson)
     address_class = fqcn(MockAddress)
-    xml = (f"""
+    xml = f"""
 <object id="mockperson-1" class="{person_class}">
     <property name="name" value="John Smith" />
     <property name="address">
@@ -83,7 +85,7 @@ def test_parse_complex_object():
         </object>
     </property>
 </object>
-""")
+"""
     element = ElementTree.fromstring(xml.strip())
 
     person = parse_object(element)
@@ -137,12 +139,16 @@ def test_parse_value_for_array():
     element = ElementTree.fromstring(xml)
 
     #: Sanity check assertions:
-    assert list(element)[0] is not None, "Expected property element for array value test to have an <array> child element."
-    assert list(element)[0].tag == "array", "Expected array element to have the tag: \"array\"."
+    assert (
+        list(element)[0] is not None
+    ), "Expected property element for array value test to have an <array> child element."
+    assert (
+        list(element)[0].tag == "array"
+    ), 'Expected array element to have the tag: "array".'
 
     #: Get the value using the data source.
     actual = parse_value(element)
-    expected = [1,2]
+    expected = [1, 2]
     assert actual == expected
 
 
@@ -152,8 +158,12 @@ def test_parse_value_for_empty_array():
     element = ElementTree.fromstring(xml)
 
     #: Sanity check assertions:
-    assert list(element)[0] is not None, "Expected property element for array value test to have an <array> child element."
-    assert list(element)[0].tag == "array", "Expected array element to have the tag: \"array\"."
+    assert (
+        list(element)[0] is not None
+    ), "Expected property element for array value test to have an <array> child element."
+    assert (
+        list(element)[0].tag == "array"
+    ), 'Expected array element to have the tag: "array".'
 
     #: Get the value using the data source.
     actual = parse_value(element)
@@ -165,7 +175,7 @@ def test_parse_value_for_object():
     class_name = fqcn(MockPerson)
     xml = f'<property name="test"><object class="{class_name}"><property name="name" value="John Smith" /></object></property>'
     element = ElementTree.fromstring(xml.strip())
-    
+
     actual = parse_value(element)
     assert actual is not None
     assert isinstance(actual, ObjectDefinition)
@@ -173,17 +183,20 @@ def test_parse_value_for_object():
     assert actual.get_property("name").value == "John Smith"
 
 
-@pytest.mark.parametrize("xml, expected_value, expected_type", [
-    ('<property name="test" value="1" />', 1, int),
-    ('<property name="test" value="1.1" />', 1.1, float),
-    ('<property name="test" value="true" />', True, bool),
-    ('<property name="test" value="hello" />', "hello", str),
-    ('<property name="test" value="012345" type="string" />', "012345", str),
-    ('<property name="test" />', None, type(None)),
-])
+@pytest.mark.parametrize(
+    "xml, expected_value, expected_type",
+    [
+        ('<property name="test" value="1" />', 1, int),
+        ('<property name="test" value="1.1" />', 1.1, float),
+        ('<property name="test" value="true" />', True, bool),
+        ('<property name="test" value="hello" />', "hello", str),
+        ('<property name="test" value="012345" type="string" />', "012345", str),
+        ('<property name="test" />', None, type(None)),
+    ],
+)
 def test_parse_value_for_scalars(xml, expected_value, expected_type):
     element = ElementTree.fromstring(xml)
-    
+
     actual = parse_value(element)
     assert actual == expected_value
     assert type(actual) == expected_type

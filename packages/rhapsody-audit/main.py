@@ -13,12 +13,12 @@ from rhapsody_audit.config import get_settings
 
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application.
-    
+
     This is a template function that concrete implementations can extend
     with their own database configuration and additional middleware.
     """
     settings = get_settings()
-    
+
     app = FastAPI(
         title="Rhapsody Audit",
         description="A Python implementation of the Rhapsody Audit system",
@@ -27,7 +27,7 @@ def create_app() -> FastAPI:
         redoc_url="/redoc" if settings.debug else None,
         openapi_url="/openapi.json" if settings.debug else None,
     )
-    
+
     # Add CORS middleware
     app.add_middleware(
         CORSMiddleware,
@@ -36,16 +36,16 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    
+
     # Include API router
     app.include_router(api_router, prefix="/api/v1")
-    
+
     # Health check endpoint
     @app.get("/health")
     async def health_check() -> dict[str, str]:
         """Health check endpoint for monitoring."""
         return {"status": "healthy", "service": "rhapsody-audit"}
-    
+
     return app
 
 
@@ -55,11 +55,11 @@ app = create_app()
 
 if __name__ == "__main__":
     import uvicorn
-    
+
     uvicorn.run(
         "main:app",
         host="0.0.0.0",
         port=8000,
         reload=True,
         log_level="info",
-    ) 
+    )

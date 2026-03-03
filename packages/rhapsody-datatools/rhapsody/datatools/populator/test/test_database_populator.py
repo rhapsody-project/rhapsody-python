@@ -1,12 +1,12 @@
 import pytest
-from .. import DatabaseAdapter, DatabasePopulator
+
 from ...data_source import InMemoryDataSource, NoOpDataSource
 from ...models import ObjectDefinition, Query
+from .. import DatabaseAdapter, DatabasePopulator
 
 
 class NoopDatabaseAdapter(DatabaseAdapter):
-    """A no-operation implementation of a database adapter.
-    """
+    """A no-operation implementation of a database adapter."""
 
     def add(self, instance):
         pass
@@ -18,7 +18,7 @@ class NoopDatabaseAdapter(DatabaseAdapter):
         pass
 
 
-class PersistableObject():
+class PersistableObject:
     def __init__(self):
         self.id = None
 
@@ -57,8 +57,10 @@ def test_query(mocker, populator):
 def test_save(mocker, populator):
     def add_side_effect(instance):
         instance.id = 1
-    
-    add_mock = mocker.patch.object(populator.adapter, "add", side_effect=add_side_effect)
+
+    add_mock = mocker.patch.object(
+        populator.adapter, "add", side_effect=add_side_effect
+    )
     add_spy = mocker.spy(populator.adapter, "add")
     flush_spy = mocker.spy(populator.adapter, "flush")
 
@@ -70,7 +72,7 @@ def test_save(mocker, populator):
     populator.save()
     assert len(populator.persisted_pairs) == 1
     assert len(populator.queue) == 0
-    
+
     actual = populator.persisted_pairs[obj.id]
     assert actual[0].persisted_id == 1  # This is assigned by the side effect
     assert actual[0].is_persisted == True
@@ -93,8 +95,11 @@ def test_save_raises_error(mocker, populator):
     populator.cache.append(obj.id, instance)
     populator.queue.append((obj, instance))
 
-    _mock = mocker.patch.object(populator, "mark_as_persisted",
-        side_effect = RuntimeError('Mocked Error for Testing'))
+    _mock = mocker.patch.object(
+        populator,
+        "mark_as_persisted",
+        side_effect=RuntimeError("Mocked Error for Testing"),
+    )
     with pytest.raises(Exception):
         populator.save()
 
@@ -111,4 +116,3 @@ def test_run(mocker, populator, data_source):
     # self.finalize()
     populator.run()
     flush_spy.assert_called_once()
-

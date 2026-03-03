@@ -13,11 +13,9 @@ class MfaEnrollment:
 
 
 class MfaProvider(Protocol):
-    def enroll(self, account_name: str) -> MfaEnrollment:
-        ...
+    def enroll(self, account_name: str) -> MfaEnrollment: ...
 
-    def verify(self, secret: str, code: str) -> bool:
-        ...
+    def verify(self, secret: str, code: str) -> bool: ...
 
 
 class TotpProvider:

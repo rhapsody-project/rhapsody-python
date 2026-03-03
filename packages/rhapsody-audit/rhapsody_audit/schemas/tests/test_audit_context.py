@@ -1,15 +1,14 @@
 """Tests for audit context model."""
 
 import pytest
-from rhapsody_audit.schemas import AuditContext, AbstractAuditContext
+
+from rhapsody_audit.schemas import AbstractAuditContext, AuditContext
 
 
 def test_create_abstract_audit_context() -> None:
     """Test creating abstract audit context."""
     context = AbstractAuditContext(
-        object_type="User",
-        group="authentication",
-        data={"action": "login"}
+        object_type="User", group="authentication", data={"action": "login"}
     )
     assert context.type == "User"
     assert context.group == "authentication"
@@ -45,9 +44,10 @@ def test_create_audit_context() -> None:
 
 def test_create_audit_context_from_object() -> None:
     """Test creating audit context from object."""
+
     class TestObject:
         pass
-    
+
     obj = TestObject()
     context = AuditContext.from_object(obj, group="test")
     assert context.type == "TestObject"
@@ -56,9 +56,10 @@ def test_create_audit_context_from_object() -> None:
 
 def test_create_audit_context_from_object_no_group() -> None:
     """Test creating audit context from object without group."""
+
     class TestObject:
         pass
-    
+
     obj = TestObject()
     context = AuditContext.from_object(obj)
     assert context.type == "TestObject"
@@ -70,9 +71,9 @@ def test_audit_context_with_data() -> None:
     context = AuditContext(
         object_type="User",
         group="auth",
-        data={"permissions": ["read", "write"], "role": "admin"}
+        data={"permissions": ["read", "write"], "role": "admin"},
     )
-    
+
     assert context.type == "User"
     assert context.group == "auth"
     assert context.data["permissions"] == ["read", "write"]
@@ -82,11 +83,9 @@ def test_audit_context_with_data() -> None:
 def test_audit_context_repr() -> None:
     """Test detailed string representation of audit context."""
     context = AuditContext(
-        object_type="TestObject",
-        group="test_group",
-        data={"key": "value"}
+        object_type="TestObject", group="test_group", data={"key": "value"}
     )
-    
+
     repr_str = repr(context)
     assert "AuditContext(" in repr_str
     assert "type='TestObject'" in repr_str
@@ -96,13 +95,14 @@ def test_audit_context_repr() -> None:
 
 def test_audit_context_from_object_with_custom_class() -> None:
     """Test creating context from custom class with specific name."""
+
     class CustomUser:
         def __init__(self, name: str):
             self.name = name
-    
+
     user = CustomUser("John")
     context = AuditContext.from_object(user, group="users")
-    
+
     assert context.type == "CustomUser"
     assert context.group == "users"
 
@@ -113,12 +113,12 @@ def test_audit_context_from_object_with_builtin_types() -> None:
     context = AuditContext.from_object("test_string", group="strings")
     assert context.type == "str"
     assert context.group == "strings"
-    
+
     # Test with integer
     context = AuditContext.from_object(42, group="numbers")
     assert context.type == "int"
     assert context.group == "numbers"
-    
+
     # Test with list
     context = AuditContext.from_object([1, 2, 3], group="collections")
     assert context.type == "list"
@@ -130,7 +130,7 @@ def test_audit_context_equality() -> None:
     context1 = AuditContext(object_type="User", group="auth")
     context2 = AuditContext(object_type="User", group="auth")
     context3 = AuditContext(object_type="User", group="different")
-    
+
     assert context1 == context2
     assert context1 != context3
 
@@ -141,11 +141,11 @@ def test_audit_context_data_validation() -> None:
     valid_data = {"key": "value", "number": 42, "list": [1, 2, 3]}
     context = AuditContext(object_type="Test", data=valid_data)
     assert context.data == valid_data
-    
+
     # Test with None data
     context = AuditContext(object_type="Test", data=None)
     assert context.data is None
-    
+
     # Test with empty dict
     context = AuditContext(object_type="Test", data={})
     assert context.data == {}
@@ -154,14 +154,12 @@ def test_audit_context_data_validation() -> None:
 def test_audit_context_model_dump() -> None:
     """Test that audit context can be serialized to dict."""
     context = AuditContext(
-        object_type="TestObject",
-        group="test_group",
-        data={"nested": {"key": "value"}}
+        object_type="TestObject", group="test_group", data={"nested": {"key": "value"}}
     )
-    
+
     # Test model_dump (Pydantic v2)
     context_dict = context.model_dump()
-    
+
     assert context_dict["type"] == "TestObject"
     assert context_dict["group"] == "test_group"
     assert context_dict["data"]["nested"]["key"] == "value"
@@ -172,12 +170,12 @@ def test_audit_context_model_validate() -> None:
     context_data = {
         "object_type": "FromDict",  # Use object_type instead of type
         "group": "dict_group",
-        "data": {"source": "dict"}
+        "data": {"source": "dict"},
     }
-    
+
     # Test model_validate (Pydantic v2)
     context = AuditContext.model_validate(context_data)
-    
+
     assert context.type == "FromDict"
     assert context.group == "dict_group"
     assert context.data["source"] == "dict"
@@ -194,4 +192,4 @@ def test_audit_context_with_whitespace_group() -> None:
     """Test audit context with whitespace-only group."""
     context = AuditContext(object_type="Test", group="   \t\n  ")
     assert context.type == "Test"
-    assert context.group == "   \t\n  " 
+    assert context.group == "   \t\n  "

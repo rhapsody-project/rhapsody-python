@@ -1,11 +1,14 @@
-import pytest
 from collections import deque
-from .. import BasePopulator
+
+import pytest
+
 from ...cache import Cache
 from ...data_source import NoOpDataSource
 from ...models import ObjectDefinition
+from .. import BasePopulator
 
-class SimpleObject():
+
+class SimpleObject:
     pass
 
 

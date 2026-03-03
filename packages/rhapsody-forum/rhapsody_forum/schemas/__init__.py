@@ -1,16 +1,16 @@
 """Rhapsody Forum schemas."""
 
-from .forum import Forum, ForumCreate, ForumResponse
 from .category import Category, CategoryCreate, CategoryResponse
-from .topic import Topic, TopicCreate, TopicResponse
-from .post import Post, PostCreate, PostResponse
+from .forum import Forum, ForumCreate, ForumResponse
 from .poll import Poll, PollCreate, PollResponse
+from .post import Post, PostCreate, PostResponse
 from .post_revision import (
     PostRevision,
     PostRevisionCreate,
     PostRevisionResponse,
 )
 from .search import Search
+from .topic import Topic, TopicCreate, TopicResponse
 
 __all__ = [
     "Forum",

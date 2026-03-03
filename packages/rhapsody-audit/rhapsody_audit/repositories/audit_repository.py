@@ -5,7 +5,7 @@ This module contains the abstract AuditRepository interface for data access oper
 
 from abc import ABC, abstractmethod
 from datetime import datetime
-from typing import List, Optional, Dict, Any
+from typing import Any, Dict, List, Optional
 
 from ..schemas import Audit
 
@@ -36,7 +36,7 @@ class AuditRepository(ABC):
         filters: Dict[str, Any],
         order_by: Optional[str] = None,
         limit: Optional[int] = None,
-        offset: Optional[int] = None
+        offset: Optional[int] = None,
     ) -> List[Audit]:
         """Find audit records with filters.
 
@@ -53,9 +53,7 @@ class AuditRepository(ABC):
 
     @abstractmethod
     def find_all_by_context_group(
-        self,
-        group: str,
-        limit: Optional[int] = None
+        self, group: str, limit: Optional[int] = None
     ) -> List[Audit]:
         """Find all audit records by context group.
 

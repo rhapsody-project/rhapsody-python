@@ -1,7 +1,7 @@
 """Post repository interface."""
 
 from abc import ABC, abstractmethod
-from typing import List, Optional, Any
+from typing import Any, List, Optional
 
 from ..schemas import Post, Topic
 
@@ -37,7 +37,9 @@ class PostRepository(ABC):
         pass
 
     @abstractmethod
-    def find_position_by_topic_and_post(self, topic: Topic, post: Post) -> Optional[int]:
+    def find_position_by_topic_and_post(
+        self, topic: Topic, post: Post
+    ) -> Optional[int]:
         """Find the position of a post in a topic."""
         pass
 
@@ -47,7 +49,9 @@ class PostRepository(ABC):
         pass
 
     @abstractmethod
-    def find_recent_by_topic(self, topic: Topic, limit: Optional[int] = None) -> List[Post]:
+    def find_recent_by_topic(
+        self, topic: Topic, limit: Optional[int] = None
+    ) -> List[Post]:
         """Find recent posts for a topic."""
         pass
 

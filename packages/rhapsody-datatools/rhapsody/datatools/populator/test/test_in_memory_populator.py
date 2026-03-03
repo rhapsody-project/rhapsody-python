@@ -1,9 +1,10 @@
 import pytest
-from .. import InMemoryPopulator
+
 from ...models import ObjectDefinition, Query
+from .. import InMemoryPopulator
 
 
-class SimpleObject():
+class SimpleObject:
     pass
 
 
@@ -81,7 +82,10 @@ def test_save_raises_error(mocker, populator):
     populator.cache.append(obj.id, instance)
     populator.queue.append((obj, instance))
 
-    mocker.patch.object(populator, "mark_as_persisted",
-        side_effect = RuntimeError('Mocked Error for Testing'))
+    mocker.patch.object(
+        populator,
+        "mark_as_persisted",
+        side_effect=RuntimeError("Mocked Error for Testing"),
+    )
     with pytest.raises(Exception):
         populator.save()

@@ -3,8 +3,9 @@
 This module contains the Pydantic schemas for audit context operations.
 """
 
-from typing import Any, ClassVar, Optional
 import traceback
+from typing import Any, ClassVar, Optional
+
 from pydantic import BaseModel, Field
 
 
@@ -23,13 +24,12 @@ class AuditContext(BaseModel):
     )
 
     group: Optional[str] = Field(
-        default=None,
-        description="The name of a group that this context belongs to"
+        default=None, description="The name of a group that this context belongs to"
     )
 
     data: Optional[dict[str, Any]] = Field(
         default=None,
-        description="Optional additional data associated with this audit context"
+        description="Optional additional data associated with this audit context",
     )
 
     def __str__(self) -> str:
@@ -38,7 +38,9 @@ class AuditContext(BaseModel):
 
     def __repr__(self) -> str:
         """Return detailed string representation."""
-        return f"AuditContext(type='{self.type}', group='{self.group}', data={self.data})"
+        return (
+            f"AuditContext(type='{self.type}', group='{self.group}', data={self.data})"
+        )
 
     def __init__(
         self,
@@ -208,41 +210,34 @@ class ErrorAuditContext(AuditContext):
 class AuditContextCreate(BaseModel):
     """Schema for creating an audit context."""
 
-    type: str = Field(
-        description="The type of the object underlying this context"
-    )
+    type: str = Field(description="The type of the object underlying this context")
 
     group: Optional[str] = Field(
-        default=None,
-        description="The name of a group that this context belongs to"
+        default=None, description="The name of a group that this context belongs to"
     )
 
     data: Optional[dict[str, Any]] = Field(
         default=None,
-        description="Optional additional data associated with this audit context"
+        description="Optional additional data associated with this audit context",
     )
 
 
 class AuditContextResponse(BaseModel):
     """Schema for audit context responses."""
 
-    type: str = Field(
-        description="The type of the object underlying this context"
-    )
+    type: str = Field(description="The type of the object underlying this context")
 
     group: Optional[str] = Field(
-        default=None,
-        description="The name of a group that this context belongs to"
+        default=None, description="The name of a group that this context belongs to"
     )
 
     data: Optional[dict[str, Any]] = Field(
         default=None,
-        description="Optional additional data associated with this audit context"
+        description="Optional additional data associated with this audit context",
     )
 
-    model_config = {
-        "from_attributes": True
-    }
+    model_config = {"from_attributes": True}
+
 
 # Alias for backward compatibility
 AbstractAuditContext = AuditContext

@@ -3,7 +3,6 @@ from .database_populator import DatabaseAdapter, DatabasePopulator
 from .inmemory_populator import InMemoryPopulator
 from .noop_populator import NoopPopulator
 
-
 __all__ = [
     BasePopulator.__name__,
     DatabaseAdapter.__name__,

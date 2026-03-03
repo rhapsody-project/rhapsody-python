@@ -5,6 +5,7 @@ This module contains the Pydantic schemas for audit message operations.
 
 from datetime import datetime
 from typing import Optional
+
 from pydantic import BaseModel, Field
 
 
@@ -17,8 +18,7 @@ class AuditMessage(BaseModel):
     """
 
     text: Optional[str] = Field(
-        default=None,
-        description="The text content of the audit message"
+        default=None, description="The text content of the audit message"
     )
 
     def __str__(self) -> str:
@@ -43,8 +43,7 @@ class AuditMessageCreate(BaseModel):
     """Schema for creating an audit message."""
 
     text: Optional[str] = Field(
-        default=None,
-        description="The text content of the audit message"
+        default=None, description="The text content of the audit message"
     )
 
 
@@ -52,10 +51,10 @@ class AuditMessageResponse(BaseModel):
     """Schema for audit message responses."""
 
     text: Optional[str] = Field(
-        default=None,
-        description="The text content of the audit message"
+        default=None, description="The text content of the audit message"
     )
 
     class Config:
         """Pydantic configuration."""
+
         from_attributes = True

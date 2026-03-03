@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import random
+from dataclasses import dataclass, field
 from typing import Iterable
 
 
@@ -19,6 +19,8 @@ class ProfilingConfig:
             return False
         if self.exclude_paths and any(path.startswith(p) for p in self.exclude_paths):
             return False
-        if self.include_paths and not any(path.startswith(p) for p in self.include_paths):
+        if self.include_paths and not any(
+            path.startswith(p) for p in self.include_paths
+        ):
             return False
         return random.random() <= self.sample_rate

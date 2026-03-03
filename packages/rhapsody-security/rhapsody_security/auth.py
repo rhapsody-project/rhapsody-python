@@ -3,18 +3,19 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping, Protocol
 
-from rhapsody_security.credentials import BearerTokenCredentials, UsernamePasswordCredentials
+from rhapsody_security.credentials import (
+    BearerTokenCredentials,
+    UsernamePasswordCredentials,
+)
 from rhapsody_security.errors import AuthenticationError
 from rhapsody_security.identity import Identity
 from rhapsody_security.passwords import PasswordHasher
 
 
 class Authenticator(Protocol):
-    def authenticate(self, credentials: object) -> "AuthenticationResult":
-        ...
+    def authenticate(self, credentials: object) -> "AuthenticationResult": ...
 
-    def supports(self, credentials: object) -> bool:
-        ...
+    def supports(self, credentials: object) -> bool: ...
 
 
 @dataclass(frozen=True)
@@ -104,8 +105,7 @@ class UserRecord:
 
 
 class UserStore(Protocol):
-    def get_by_username(self, username: str) -> UserRecord | None:
-        ...
+    def get_by_username(self, username: str) -> UserRecord | None: ...
 
 
 class PasswordAuthenticator:
@@ -118,12 +118,18 @@ class PasswordAuthenticator:
 
     def authenticate(self, credentials: object) -> AuthenticationResult:
         if not isinstance(credentials, UsernamePasswordCredentials):
-            return AuthenticationResult.failure(credentials=credentials, auth_method="password")
+            return AuthenticationResult.failure(
+                credentials=credentials, auth_method="password"
+            )
         user = self._user_store.get_by_username(credentials.username)
         if user is None or not user.is_active:
-            return AuthenticationResult.failure(credentials=credentials, auth_method="password")
+            return AuthenticationResult.failure(
+                credentials=credentials, auth_method="password"
+            )
         if not self._hasher.verify(credentials.password, user.password_hash):
-            return AuthenticationResult.failure(credentials=credentials, auth_method="password")
+            return AuthenticationResult.failure(
+                credentials=credentials, auth_method="password"
+            )
         return AuthenticationResult.success(
             identity=user.to_identity(),
             credentials=credentials,
@@ -140,10 +146,14 @@ class BearerTokenAuthenticator:
 
     def authenticate(self, credentials: object) -> AuthenticationResult:
         if not isinstance(credentials, BearerTokenCredentials):
-            return AuthenticationResult.failure(credentials=credentials, auth_method="bearer")
+            return AuthenticationResult.failure(
+                credentials=credentials, auth_method="bearer"
+            )
         identity = self._token_validator.validate(credentials.token)
         if identity is None:
-            return AuthenticationResult.failure(credentials=credentials, auth_method="bearer")
+            return AuthenticationResult.failure(
+                credentials=credentials, auth_method="bearer"
+            )
         return AuthenticationResult.success(
             identity=identity,
             credentials=credentials,
@@ -152,5 +162,4 @@ class BearerTokenAuthenticator:
 
 
 class TokenValidator(Protocol):
-    def validate(self, token: str) -> Identity | None:
-        ...
+    def validate(self, token: str) -> Identity | None: ...

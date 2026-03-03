@@ -1,4 +1,4 @@
-class Field():
+class Field:
     """A field on an object.
 
     If a field is keyed or indexed, as with a dictionary or an array, you can

@@ -1,8 +1,9 @@
 import os
+
 import pytest
+
 from ..data_source import FileDataSource
 from ..populator import NoopPopulator
-
 
 EMPTY_FILE = "test/empty"
 
@@ -13,7 +14,7 @@ def get_resource(file: str):
     :param file: The name of the file.
     :return: the real path of the resource.
     """
-    resources_dir = os.path.abspath(os.path.dirname(__file__) + '/../../resources')
+    resources_dir = os.path.abspath(os.path.dirname(__file__) + "/../../resources")
     return os.path.realpath(os.path.join(resources_dir, file))
 
 
@@ -35,10 +36,7 @@ def test_new_data_source_with_invalid_file(valid_file, noop_populator):
     assert data_source.is_prepared == False
 
 
-@pytest.mark.parametrize("invalid_file", [
-    None,
-    "some/nonexistant/path"
-])
+@pytest.mark.parametrize("invalid_file", [None, "some/nonexistant/path"])
 def test_new_data_source_with_invalid_file(invalid_file):
     with pytest.raises(RuntimeError):
         FileDataSource(file=invalid_file)

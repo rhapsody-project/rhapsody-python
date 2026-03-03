@@ -33,7 +33,9 @@ class AuthenticationMiddleware:
         self._auth_manager = auth_manager
         self._extractor = credentials_extractor or _default_credentials_extractor
 
-    def __call__(self, environ: dict, start_response: Callable[..., object]) -> Iterable[bytes]:
+    def __call__(
+        self, environ: dict, start_response: Callable[..., object]
+    ) -> Iterable[bytes]:
         credentials = self._extractor(environ)
         if credentials is not None:
             result = self._auth_manager.authenticate(credentials)

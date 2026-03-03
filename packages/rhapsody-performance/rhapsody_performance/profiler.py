@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from time import perf_counter
-from typing import Iterable, Mapping
 import contextlib
 import cProfile
 import logging
+from dataclasses import dataclass
+from time import perf_counter
+from typing import Iterable, Mapping
 
 from rhapsody_performance.spans import Span, SpanRecorder
-from rhapsody_performance.storage import ProfileStore, NullProfileStore
+from rhapsody_performance.storage import NullProfileStore, ProfileStore
 
 
 @dataclass
@@ -109,7 +109,9 @@ class ProfilerSession:
 
 
 class Profiler:
-    def __init__(self, config: ProfilerConfig | None = None, store: ProfileStore | None = None) -> None:
+    def __init__(
+        self, config: ProfilerConfig | None = None, store: ProfileStore | None = None
+    ) -> None:
         self._config = config or ProfilerConfig()
         self._store = store
 

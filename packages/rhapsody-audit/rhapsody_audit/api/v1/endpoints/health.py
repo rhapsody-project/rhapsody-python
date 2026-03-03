@@ -13,5 +13,5 @@ async def health_check() -> dict[str, str]:
         "status": "healthy",
         "service": "{{ project_name_kebab }}",
         "version": "{{ version }}",
-        "timestamp": "{{ '{% now \"utc\" %}' }}"
+        "timestamp": "{{ '{% now \"utc\" %}' }}",
     }

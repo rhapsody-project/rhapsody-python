@@ -10,11 +10,9 @@ from typing import Protocol
 
 
 class PasswordHasher(Protocol):
-    def hash(self, password: str) -> str:
-        ...
+    def hash(self, password: str) -> str: ...
 
-    def verify(self, password: str, password_hash: str) -> bool:
-        ...
+    def verify(self, password: str, password_hash: str) -> bool: ...
 
 
 @dataclass
@@ -47,7 +45,7 @@ class Pbkdf2PasswordHasher:
             iterations_int = int(iterations)
             salt = base64.urlsafe_b64decode(salt_b64.encode("ascii"))
             expected = base64.urlsafe_b64decode(digest_b64.encode("ascii"))
-        except (ValueError, binascii.Error):
+        except ValueError, binascii.Error:
             return False
         actual = hashlib.pbkdf2_hmac(
             algorithm,
@@ -59,7 +57,9 @@ class Pbkdf2PasswordHasher:
 
 
 class PasslibPasswordHasher:
-    def __init__(self, schemes: tuple[str, ...] = ("bcrypt",), deprecated: str = "auto"):
+    def __init__(
+        self, schemes: tuple[str, ...] = ("bcrypt",), deprecated: str = "auto"
+    ):
         try:
             from passlib.context import CryptContext
         except ImportError as exc:

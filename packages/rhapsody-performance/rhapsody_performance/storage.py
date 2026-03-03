@@ -1,15 +1,14 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import os
 import pathlib
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Protocol
 
 
 class ProfileStore(Protocol):
-    def save(self, profile, name: str) -> str | None:
-        ...
+    def save(self, profile, name: str) -> str | None: ...
 
 
 @dataclass

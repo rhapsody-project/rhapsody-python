@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+import uuid
 from dataclasses import dataclass, field
 from time import perf_counter
 from typing import Any, Iterable, Mapping
-import uuid
 
 
 @dataclass
@@ -59,7 +59,9 @@ class SpanRecorder:
 
 
 class SpanContext:
-    def __init__(self, recorder: SpanRecorder, name: str, tags: Mapping[str, Any] | None = None) -> None:
+    def __init__(
+        self, recorder: SpanRecorder, name: str, tags: Mapping[str, Any] | None = None
+    ) -> None:
         self._recorder = recorder
         self._name = name
         self._tags = tags or {}

@@ -7,7 +7,6 @@ name = "rhapsody-social"
 version = "1.0.0"
 description = "Social networking primitives and base models for building social features"
 authors = [{name = "Sean Quinn", email = "sean.quinn@alkaemic.com"}]
-readme = "README.md"
 keywords = ["rhapsody", "social", "framework"]
 classifiers = [
     "Development Status :: 3 - Alpha",

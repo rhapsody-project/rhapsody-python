@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from typing import Callable, Iterable
 import logging
+from typing import Callable, Iterable
 
 from rhapsody_performance.config import ProfilingConfig
 from rhapsody_performance.profiler import Profiler, ProfilerConfig
@@ -23,7 +23,9 @@ class ProfilingMiddleware:
         self._store = store
         self._logger = logger or logging.getLogger(__name__)
 
-    def __call__(self, environ: dict, start_response: Callable[..., object]) -> Iterable[bytes]:
+    def __call__(
+        self, environ: dict, start_response: Callable[..., object]
+    ) -> Iterable[bytes]:
         path = environ.get("PATH_INFO", "")
         if not self._config.should_profile(path):
             return self._app(environ, start_response)

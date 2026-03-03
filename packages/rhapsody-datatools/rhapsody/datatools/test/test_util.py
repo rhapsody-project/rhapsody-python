@@ -1,19 +1,15 @@
 import pytest
-from ..util import (
-    extract_object_properties,
-    fqcn,
-    is_numeric,
-    strtotype
-)
+
+from ..util import extract_object_properties, fqcn, is_numeric, strtotype
 
 
-class SimpleClass():
-    class EmbeddedClass():
+class SimpleClass:
+    class EmbeddedClass:
         pass
 
 
 def test_extract_object_properties():
-    class ExtractionObject():
+    class ExtractionObject:
         def __init__(self, foo) -> None:
             self.foo = foo
 
@@ -30,48 +26,57 @@ def test_extract_object_properties():
         assert ignored_object_property not in actual.keys()
 
 
-@pytest.mark.parametrize("obj, expected", [
-    (object, "object"),
-    (SimpleClass, f"{__name__}.SimpleClass"),
-    (SimpleClass.EmbeddedClass, f"{__name__}.SimpleClass.EmbeddedClass"),
-])
+@pytest.mark.parametrize(
+    "obj, expected",
+    [
+        (object, "object"),
+        (SimpleClass, f"{__name__}.SimpleClass"),
+        (SimpleClass.EmbeddedClass, f"{__name__}.SimpleClass.EmbeddedClass"),
+    ],
+)
 def test_fqcn(obj, expected):
     assert fqcn(obj) == expected
 
 
-@pytest.mark.parametrize("value, expected", [
-    (1, True),
-    ("1", True),
-    (1.5, True),
-    ("1.5", True),
-    (-20, True),
-    ("-20", True),
-    ("nan", True),
-    ("inf", True),
-    ("-inf", True),
-    ("test", False),
-])
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (1, True),
+        ("1", True),
+        (1.5, True),
+        ("1.5", True),
+        (-20, True),
+        ("-20", True),
+        ("nan", True),
+        ("inf", True),
+        ("-inf", True),
+        ("test", False),
+    ],
+)
 def test_is_numeric(value, expected):
     assert is_numeric(value) == expected
 
 
-@pytest.mark.parametrize("value, expected", [
-    (bool, bool),
-    ("bool", bool),
-    ("boolean", bool),
-    ("double", float),
-    (float, float),
-    ("float", float),
-    (int, int),
-    ("int", int),
-    ("integer", int),
-    (None, None),
-    (None, None),
-    ("none", None),
-    ("null", None),
-    (str, str),
-    ("string", str),
-    ("text", str),
-])
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (bool, bool),
+        ("bool", bool),
+        ("boolean", bool),
+        ("double", float),
+        (float, float),
+        ("float", float),
+        (int, int),
+        ("int", int),
+        ("integer", int),
+        (None, None),
+        (None, None),
+        ("none", None),
+        ("null", None),
+        (str, str),
+        ("string", str),
+        ("text", str),
+    ],
+)
 def test_strtotype(value, expected):
     assert strtotype(value) == expected

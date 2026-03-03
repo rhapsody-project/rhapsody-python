@@ -8,4 +8,4 @@ from .audit import RhapsodyAuditBase
 
 __all__ = [
     "RhapsodyAuditBase",
-] 
+]

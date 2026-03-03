@@ -29,23 +29,19 @@ class JwtSettings:
 
 
 class JwtManager(Protocol):
-    def create_token(self, identity: Subject, extra_claims: Mapping[str, Any] | None = None) -> str:
-        ...
+    def create_token(
+        self, identity: Subject, extra_claims: Mapping[str, Any] | None = None
+    ) -> str: ...
 
-    def decode(self, token: str) -> Mapping[str, Any]:
-        ...
+    def decode(self, token: str) -> Mapping[str, Any]: ...
 
-    def create_refresh_token(self, identity_id: str) -> RefreshToken:
-        ...
+    def create_refresh_token(self, identity_id: str) -> RefreshToken: ...
 
-    def get_identity_from_payload(self, payload: Mapping[str, Any]) -> Identity:
-        ...
+    def get_identity_from_payload(self, payload: Mapping[str, Any]) -> Identity: ...
 
-    def get_claim(self, name: str) -> JwtClaim | None:
-        ...
+    def get_claim(self, name: str) -> JwtClaim | None: ...
 
-    def get_claims(self) -> Iterable[JwtClaim]:
-        ...
+    def get_claims(self) -> Iterable[JwtClaim]: ...
 
 
 class JoseJwtManager:
@@ -71,12 +67,16 @@ class JoseJwtManager:
             ) from exc
         self._jwt = jwt
 
-    def create_token(self, identity: Subject, extra_claims: Mapping[str, Any] | None = None) -> str:
+    def create_token(
+        self, identity: Subject, extra_claims: Mapping[str, Any] | None = None
+    ) -> str:
         now = self._now_provider()
         payload: dict[str, Any] = {
             "jti": uuid.uuid4().hex,
             "iat": int(now.timestamp()),
-            "exp": int((now + timedelta(seconds=self._settings.expires_in)).timestamp()),
+            "exp": int(
+                (now + timedelta(seconds=self._settings.expires_in)).timestamp()
+            ),
             self._identity_claim: identity.id,
         }
         if self._settings.issuer:
@@ -99,7 +99,9 @@ class JoseJwtManager:
                     f"Missing required claim '{claim.name}' for JWT creation."
                 )
 
-        return self._jwt.encode(payload, self._settings.secret, algorithm=self._settings.algorithm)
+        return self._jwt.encode(
+            payload, self._settings.secret, algorithm=self._settings.algorithm
+        )
 
     def decode(self, token: str) -> Mapping[str, Any]:
         try:

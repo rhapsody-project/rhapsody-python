@@ -1,18 +1,31 @@
 import logging
-import pytest
 import xml.etree.ElementTree as ElementTree
+
+import pytest
+
 from ...models import Property
 from ..parser import PropertyParser
 
 logger = logging.getLogger()
 
 
-@pytest.mark.parametrize("xml, attrs, attrs_map", [
-    ('<property />', dict(), dict()),
-    ('<property></property>', dict(), dict()),
-    ('<property name="bar" value="puyo"/>', dict(name="bar", value="puyo"), dict(name="name", value="value")),
-    ('<property Name="bar" VALUE="puyo"/>', dict(Name="bar", VALUE="puyo"), dict(name="Name", value="VALUE")),
-])
+@pytest.mark.parametrize(
+    "xml, attrs, attrs_map",
+    [
+        ("<property />", dict(), dict()),
+        ("<property></property>", dict(), dict()),
+        (
+            '<property name="bar" value="puyo"/>',
+            dict(name="bar", value="puyo"),
+            dict(name="name", value="value"),
+        ),
+        (
+            '<property Name="bar" VALUE="puyo"/>',
+            dict(Name="bar", VALUE="puyo"),
+            dict(name="Name", value="VALUE"),
+        ),
+    ],
+)
 def test_parse_attributes(xml, attrs, attrs_map):
     parser = PropertyParser()
 
@@ -23,14 +36,26 @@ def test_parse_attributes(xml, attrs, attrs_map):
     assert parser.attributes_map == attrs_map
 
 
-@pytest.mark.parametrize("xml, expected", [
-    ('<property name="myprop"/>', ("myprop", None, None, None, None)),
-    ('<property name="myprop"></property>', ("myprop", None, None, None, None)),
-    ('<property name="myprop" value="foo"/>', ("myprop", str, "foo", None, None)),
-    ('<property name="myprop" value="123" type="int"/>', ("myprop", int, 123, None, None)),
-    ('<property name="myprop" ref="some-other-object" />', ("myprop", None, None, "some-other-object", None)),
-    ('<property name="myprop" query="./some/xpath/query[0]" />', ("myprop", None, None, None, "./some/xpath/query[0]")),
-])
+@pytest.mark.parametrize(
+    "xml, expected",
+    [
+        ('<property name="myprop"/>', ("myprop", None, None, None, None)),
+        ('<property name="myprop"></property>', ("myprop", None, None, None, None)),
+        ('<property name="myprop" value="foo"/>', ("myprop", str, "foo", None, None)),
+        (
+            '<property name="myprop" value="123" type="int"/>',
+            ("myprop", int, 123, None, None),
+        ),
+        (
+            '<property name="myprop" ref="some-other-object" />',
+            ("myprop", None, None, "some-other-object", None),
+        ),
+        (
+            '<property name="myprop" query="./some/xpath/query[0]" />',
+            ("myprop", None, None, None, "./some/xpath/query[0]"),
+        ),
+    ],
+)
 def test_parse(xml, expected):
     parser = PropertyParser()
 

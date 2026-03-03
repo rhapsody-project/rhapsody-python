@@ -1,7 +1,7 @@
 """Category repository interface."""
 
 from abc import ABC, abstractmethod
-from typing import List, Optional, Any
+from typing import Any, List, Optional
 
 from ..schemas import Category
 

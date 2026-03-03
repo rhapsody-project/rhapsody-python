@@ -6,7 +6,10 @@ from rhapsody_security.auth import AuthenticationManager, AuthenticationResult
 from rhapsody_security.credentials import BearerTokenCredentials
 from rhapsody_security.tokens import bearer_token_from_headers
 
-ASGIApp = Callable[[dict[str, Any], Callable[..., Awaitable[Any]], Callable[..., Awaitable[Any]]], Awaitable[Any]]
+ASGIApp = Callable[
+    [dict[str, Any], Callable[..., Awaitable[Any]], Callable[..., Awaitable[Any]]],
+    Awaitable[Any],
+]
 CredentialsExtractor = Callable[[dict[str, Any]], object | None]
 
 

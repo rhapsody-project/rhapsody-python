@@ -1,5 +1,4 @@
-
-class Property():
+class Property:
     """A property of a data object.
 
     Properties are an abstraction over values assigned to object fields,
@@ -12,7 +11,7 @@ class Property():
 
     A simple property, assigning an object reference (``harvard-address``) the
     address field: ::
-    
+
       <property name="address" ref="harvard-address" />
 
     A property, in expanded property notation, that assigns a reference to
@@ -23,7 +22,9 @@ class Property():
       </property>
     """
 
-    def __init__(self, name, prop_type=None, field=None, query=None, ref=None, value=None):
+    def __init__(
+        self, name, prop_type=None, field=None, query=None, ref=None, value=None
+    ):
         """
 
         :param name: The name of the property, and by default the name of the
@@ -47,7 +48,7 @@ class Property():
 
         #: The name of the object that this property references.
         self._ref = ref
-        
+
         #: For complex properties, the embedded field to evaluate as the value of
         #: the property.
         self._field = field
@@ -55,11 +56,11 @@ class Property():
     @property
     def field(self):
         return self._field
-    
+
     @property
     def query(self):
         return self._query
-    
+
     @property
     def ref(self):
         return self._ref
@@ -79,9 +80,11 @@ class Property():
         return self._ref is not None
 
     def __repr__(self) -> str:
-        return (f"<{self.__class__.__name__}("
+        return (
+            f"<{self.__class__.__name__}("
             f"name={self.name}, "
             f"value={repr(self.value)} "
             f"prop_type={self.prop_type} "
             f"ref={self.ref} "
-        ")>")
+            ")>"
+        )

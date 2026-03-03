@@ -11,18 +11,10 @@ from lorecall_core.uuid import uuid7
 from sqlalchemy import JSON, Column, DateTime, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
 
-from rhapsody_audit.schemas import (
-    Audit as AuditSchema,
-)
-from rhapsody_audit.schemas import (
-    AuditContext as AuditContextSchema,
-)
-from rhapsody_audit.schemas import (
-    AuditMessage as AuditMessageSchema,
-)
-from rhapsody_audit.schemas import (
-    AuditSubject as AuditSubjectSchema,
-)
+from rhapsody_audit.schemas import Audit as AuditSchema
+from rhapsody_audit.schemas import AuditContext as AuditContextSchema
+from rhapsody_audit.schemas import AuditMessage as AuditMessageSchema
+from rhapsody_audit.schemas import AuditSubject as AuditSubjectSchema
 
 
 class RhapsodyAuditBase:

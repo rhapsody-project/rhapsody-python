@@ -2,4 +2,4 @@
 
 __version__ = "{{ version }}"
 __author__ = "{{ author_name }}"
-__email__ = "{{ author_email }}" 
+__email__ = "{{ author_email }}"
