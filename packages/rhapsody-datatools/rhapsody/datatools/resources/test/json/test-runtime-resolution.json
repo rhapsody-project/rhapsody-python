@@ -1,0 +1,44 @@
+{
+  "objects": [
+    {
+      "id": "user-a",
+      "class": "rhapsody.datatools.test.mocks.MockPerson",
+      "properties": {
+        "name": "Alice"
+      }
+    },
+    {
+      "id": "user-b",
+      "class": "rhapsody.datatools.test.mocks.MockPerson",
+      "properties": {
+        "name": "Bob"
+      }
+    },
+    {
+      "id": "container-1",
+      "class": "rhapsody.datatools.test.mocks.MockPerson",
+      "properties": {
+        "name": "Container",
+        "owner_from_query": {
+          "query": "owner-query",
+          "type": "rhapsody.datatools.test.mocks.MockPerson"
+        },
+        "owner_name": {
+          "ref": "user-a",
+          "field": "name"
+        },
+        "members": [
+          { "ref": "user-a" },
+          { "ref": "user-b" }
+        ],
+        "metadata": {
+          "lead": { "ref": "user-a" },
+          "roster": [
+            { "ref": "user-a" },
+            { "ref": "user-b" }
+          ]
+        }
+      }
+    }
+  ]
+}

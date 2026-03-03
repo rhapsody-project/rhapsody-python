@@ -23,6 +23,7 @@ rhapsody-performance = { workspace = true }
 rhapsody-security = { workspace = true }
 rhapsody-signal = { workspace = true }
 rhapsody-social = { workspace = true }
+rhapsody-datatools = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -65,6 +66,7 @@ known_first_party = [
     "rhapsody_security",
     "rhapsody_signal",
     "rhapsody_social",
+    "rhapsody_datatools",
 ]
 
 [tool.mypy]

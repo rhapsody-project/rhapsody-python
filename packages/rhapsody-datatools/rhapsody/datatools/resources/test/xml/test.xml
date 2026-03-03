@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<rhapsody:data
+  xmlns:rhapsody="http://rhapsody-project.github.io/datafixtures">
+  
+  <object id="mockperson-1" name="John Smith" class="rhapsody.datatools.test.mocks.MockPerson">
+    <property name="name" value="John Smith" />
+    <property name="address">
+      <object class="rhapsody.datatools.test.mocks.MockAddress">
+        <property name="address1" value="77 Massachusetts Ave." />
+        <property name="city" value="Cambridge" />
+        <property name="state" value="MA" />
+        <property name="zipCode" value="02139" />
+      </object>
+    </property>
+  </object>
+  
+  <object id="mockperson-2" name="Jane Smith" class="rhapsody.datatools.test.mocks.MockPerson">
+    <property name="name" value="Jane Smith" />
+    <property name="address">
+      <object class="rhapsody.datatools.test.mocks.MockAddress">
+        <property name="address1" value="Massachusetts Hall" />
+        <property name="city" value="Cambridge" />
+        <property name="state" value="MA" />
+        <property name="zipCode" value="02138" />
+      </object>
+    </property>
+  </object>
+</rhapsody:data>

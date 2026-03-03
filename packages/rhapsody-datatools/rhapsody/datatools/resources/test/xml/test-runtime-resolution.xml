@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<rhapsody:data
+  xmlns:rhapsody="http://rhapsody-project.github.io/datafixtures">
+
+  <object id="user-a" class="rhapsody.datatools.test.mocks.MockPerson">
+    <property name="name" value="Alice" />
+  </object>
+
+  <object id="user-b" class="rhapsody.datatools.test.mocks.MockPerson">
+    <property name="name" value="Bob" />
+  </object>
+
+  <object id="container-1" class="rhapsody.datatools.test.mocks.MockPerson">
+    <property name="name" value="Container" />
+    <property name="owner_from_query"
+              query="owner-query"
+              type="rhapsody.datatools.test.mocks.MockPerson" />
+    <property name="owner_name" ref="user-a" field="name" />
+    <property name="members">
+      <array>
+        <value><object ref="user-a" /></value>
+        <value><object ref="user-b" /></value>
+      </array>
+    </property>
+    <property name="metadata">
+      <map>
+        <value key="lead"><object ref="user-a" /></value>
+        <value key="roster">
+          <array>
+            <value><object ref="user-a" /></value>
+            <value><object ref="user-b" /></value>
+          </array>
+        </value>
+      </map>
+    </property>
+  </object>
+</rhapsody:data>

@@ -1,0 +1,22 @@
+objects:
+  - id: mockperson-compact-1
+    class: rhapsody.datatools.test.mocks.MockPerson
+    properties:
+      name: John Smith
+      address:
+        class: rhapsody.datatools.test.mocks.MockAddress
+        address1: "77 Massachusetts Ave."
+        city: Cambridge
+        state: MA
+        zipCode: "02139"
+
+  - id: mockperson-compact-2
+    class: rhapsody.datatools.test.mocks.MockPerson
+    properties:
+      name: Jane Smith
+      address:
+        class: rhapsody.datatools.test.mocks.MockAddress
+        address1: Massachusetts Hall
+        city: Cambridge
+        state: MA
+        zipCode: "02138"

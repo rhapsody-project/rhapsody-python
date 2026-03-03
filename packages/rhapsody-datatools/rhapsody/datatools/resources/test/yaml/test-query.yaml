@@ -1,0 +1,43 @@
+queries:
+  - id: mockperson-3
+    statement: mock-query-can-be-ignored
+    type: rhapsody.datatools.test.mocks.MockPerson
+
+objects:
+  - id: mockperson-1
+    class: rhapsody.datatools.test.mocks.MockPerson
+    properties:
+      - name: name
+        value: John Smith
+      - name: address
+        value:
+          object:
+            class: rhapsody.datatools.test.mocks.MockAddress
+            properties:
+              - name: address1
+                value: "77 Massachusetts Ave."
+              - name: city
+                value: Cambridge
+              - name: state
+                value: MA
+              - name: zipCode
+                value: "02139"
+
+  - id: mockperson-2
+    class: rhapsody.datatools.test.mocks.MockPerson
+    properties:
+      - name: name
+        value: Jane Smith
+      - name: address
+        value:
+          object:
+            class: rhapsody.datatools.test.mocks.MockAddress
+            properties:
+              - name: address1
+                value: Massachusetts Hall
+              - name: city
+                value: Cambridge
+              - name: state
+                value: MA
+              - name: zipCode
+                value: "02138"
