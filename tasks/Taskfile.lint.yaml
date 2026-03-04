@@ -1,0 +1,30 @@
+version: "3"
+
+vars:
+    MYPY: uv run mypy
+    BLACK: uv run black
+    ISORT: uv run isort
+    FLAKE8: uv run flake8
+
+tasks:
+    default:
+        desc: Run all linters
+        cmds:
+            - task: flake8
+            - task: mypy
+
+    flake8:
+        desc: Run flake8 linter
+        cmds:
+            - "{{.FLAKE8}} packages/"
+
+    mypy:
+        desc: Run mypy type checker across all packages
+        cmds:
+            - "{{.MYPY}} packages/rhapsody-audit/rhapsody_audit"
+            - "{{.MYPY}} packages/rhapsody-datatools/rhapsody"
+            - "{{.MYPY}} packages/rhapsody-forum/rhapsody_forum"
+            - "{{.MYPY}} packages/rhapsody-performance/rhapsody_performance"
+            - "{{.MYPY}} packages/rhapsody-security/rhapsody_security"
+            - "{{.MYPY}} packages/rhapsody-signal/rhapsody_signal"
+            - "{{.MYPY}} packages/rhapsody-social/rhapsody_social"

@@ -1,0 +1,53 @@
+version: "3"
+
+includes:
+    test: ./tasks/Taskfile.test.yaml
+    lint: ./tasks/Taskfile.lint.yaml
+    format: ./tasks/Taskfile.format.yaml
+
+tasks:
+    # ── Dependency Management ─────────────────────────────────────────────────
+
+    sync:
+        desc: Install all workspace dependencies
+        cmds:
+            - uv sync --all-packages --all-groups
+
+    sync:prod:
+        desc: Install production dependencies only
+        cmds:
+            - uv sync --all-packages
+
+    # ── Pre-commit ────────────────────────────────────────────────────────────
+
+    pre-commit:install:
+        desc: Install pre-commit hooks
+        cmds:
+            - uv run pre-commit install
+
+    pre-commit:run:
+        desc: Run pre-commit hooks against all files
+        cmds:
+            - uv run pre-commit run --all-files
+
+    # ── CI ────────────────────────────────────────────────────────────────────
+
+    ci:
+        desc: Run full CI pipeline (format check, flake8, tests with coverage)
+        cmds:
+            - task: format:check
+            - task: lint:flake8
+            - task: test:cov
+
+    # ── Utilities ─────────────────────────────────────────────────────────────
+
+    clean:
+        desc: Remove build artifacts and cache files
+        cmds:
+            - find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+            - find . -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null || true
+            - find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
+            - find . -type d -name ".mypy_cache" -exec rm -rf {} + 2>/dev/null || true
+            - find . -type f -name "*.pyc" -delete 2>/dev/null || true
+            - find . -type f -name "coverage.xml" -delete 2>/dev/null || true
+            - find . -type d -name "htmlcov" -exec rm -rf {} + 2>/dev/null || true

@@ -1,0 +1,27 @@
+version: "3"
+
+vars:
+    PYTEST: uv run pytest
+
+tasks:
+    default:
+        desc: Run all tests across all packages
+        cmds:
+            - "{{.PYTEST}} --tb=short"
+
+    cov:
+        desc: Run all tests with coverage report
+        cmds:
+            - "{{.PYTEST}} --tb=short --cov --cov-report=term-missing --cov-report=xml"
+
+    pkg:
+        desc: Run tests for a specific package (usage - task test:pkg PKG=rhapsody-audit)
+        vars:
+            PKG: '{{.PKG | default "rhapsody-audit"}}'
+        cmds:
+            - "{{.PYTEST}} packages/{{.PKG}} --tb=short"
+
+    watch:
+        desc: Run tests in watch mode (requires pytest-watch)
+        cmds:
+            - uv run ptw -- --tb=short

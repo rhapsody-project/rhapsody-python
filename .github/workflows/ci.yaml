@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_CACHE_DIR: /tmp/.uv-cache
+
+jobs:
+  test:
+    name: Test (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --all-packages --all-groups --frozen
+
+      - name: Run tests
+        run: |
+          uv run pytest \
+            --tb=short \
+            --cov \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            -q
+
+      - name: Upload coverage report
+        uses: codecov/codecov-action@v5
+        if: matrix.python-version == '3.13'
+        with:
+          files: ./coverage.xml
+          fail_ci_if_error: false
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --all-packages --all-groups --frozen
+
+      - name: Check formatting (black)
+        run: uv run black packages/ --check
+
+      - name: Check import ordering (isort)
+        run: uv run isort packages/ --check-only
+
+      - name: Lint (flake8)
+        run: uv run flake8 packages/
+
+  typecheck:
+    name: Type Check
+    runs-on: ubuntu-latest
+    # mypy has pre-existing errors; run as informational only
+    continue-on-error: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --all-packages --all-groups --frozen
+
+      - name: Run mypy
+        run: |
+          uv run mypy packages/rhapsody-audit/rhapsody_audit
+          uv run mypy packages/rhapsody-datatools/rhapsody
+          uv run mypy packages/rhapsody-forum/rhapsody_forum
+          uv run mypy packages/rhapsody-performance/rhapsody_performance
+          uv run mypy packages/rhapsody-security/rhapsody_security
+          uv run mypy packages/rhapsody-signal/rhapsody_signal
+          uv run mypy packages/rhapsody-social/rhapsody_social

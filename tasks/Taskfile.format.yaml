@@ -1,0 +1,28 @@
+version: "3"
+
+vars:
+    BLACK: uv run black
+    ISORT: uv run isort
+
+tasks:
+    default:
+        desc: Format all code
+        cmds:
+            - task: isort
+            - task: black
+
+    black:
+        desc: Run black formatter
+        cmds:
+            - "{{.BLACK}} packages/"
+
+    isort:
+        desc: Run isort import sorter
+        cmds:
+            - "{{.ISORT}} packages/"
+
+    check:
+        desc: Check formatting without modifying files
+        cmds:
+            - "{{.BLACK}} packages/ --check"
+            - "{{.ISORT}} packages/ --check-only"
