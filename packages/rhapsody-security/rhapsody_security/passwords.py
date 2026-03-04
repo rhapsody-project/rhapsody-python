@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import base64
-import binascii
 import hashlib
 import hmac
 import secrets
@@ -45,7 +44,7 @@ class Pbkdf2PasswordHasher:
             iterations_int = int(iterations)
             salt = base64.urlsafe_b64decode(salt_b64.encode("ascii"))
             expected = base64.urlsafe_b64decode(digest_b64.encode("ascii"))
-        except ValueError, binascii.Error:
+        except ValueError:
             return False
         actual = hashlib.pbkdf2_hmac(
             algorithm,
