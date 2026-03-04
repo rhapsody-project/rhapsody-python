@@ -1,12 +1,10 @@
 [project]
-name = "rhapsody-project"
+name = "rhapsody-python"
 version = "1.0.0"
-description = "Rhapsody shared library packages"
+description = "Rhapsody shared library packages for Python"
 authors = [{name = "Sean Quinn", email = "sean.quinn@alkaemic.com"}]
 requires-python = ">=3.13,<4.0"
-dependencies = [
-    "rhapsody-audit",
-]
+dependencies = []
 
 [tool.uv]
 package = false

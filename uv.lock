@@ -9,7 +9,7 @@ members = [
     "rhapsody-datatools",
     "rhapsody-forum",
     "rhapsody-performance",
-    "rhapsody-project",
+    "rhapsody-python",
     "rhapsody-security",
     "rhapsody-signal",
     "rhapsody-social",
@@ -1261,12 +1261,9 @@ requires-dist = [
 provides-extras = ["pyinstrument", "yappi"]
 
 [[package]]
-name = "rhapsody-project"
+name = "rhapsody-python"
 version = "1.0.0"
 source = { virtual = "." }
-dependencies = [
-    { name = "rhapsody-audit" },
-]
 
 [package.dev-dependencies]
 dev = [
@@ -1282,7 +1279,6 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "rhapsody-audit", editable = "packages/rhapsody-audit" }]
 
 [package.metadata.requires-dev]
 dev = [
