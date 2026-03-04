@@ -59,7 +59,7 @@ class JoseJwtManager:
         self._refresh_token_store = refresh_token_store
         self._now_provider = now_provider or (lambda: datetime.now(timezone.utc))
         try:
-            from jose import jwt
+            from jose import jwt  # type: ignore[import-untyped]
         except ImportError as exc:
             raise ImportError(
                 "python-jose is required for JoseJwtManager. "
@@ -99,13 +99,13 @@ class JoseJwtManager:
                     f"Missing required claim '{claim.name}' for JWT creation."
                 )
 
-        return self._jwt.encode(
+        return self._jwt.encode(  # type: ignore[no-any-return]
             payload, self._settings.secret, algorithm=self._settings.algorithm
         )
 
     def decode(self, token: str) -> Mapping[str, Any]:
         try:
-            return self._jwt.decode(
+            return self._jwt.decode(  # type: ignore[no-any-return]
                 token,
                 self._settings.secret,
                 algorithms=[self._settings.algorithm],

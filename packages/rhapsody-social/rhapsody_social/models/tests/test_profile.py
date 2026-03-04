@@ -1,6 +1,7 @@
 """Tests for Profile model mixin."""
 
 import uuid
+from typing import Optional
 
 import pytest
 from sqlalchemy import create_engine
@@ -11,7 +12,7 @@ from rhapsody_social.models.profile import ProfileMixin
 Base = declarative_base()
 
 
-class TestProfile(ProfileMixin, Base):
+class TestProfile(ProfileMixin, Base):  # type: ignore[misc,valid-type]
     """Test implementation of ProfileMixin."""
 
     __tablename__ = "test_profiles"
@@ -20,7 +21,7 @@ class TestProfile(ProfileMixin, Base):
 class MockActivitySource:
     """Mock activity source for testing follow functionality."""
 
-    def __init__(self, id: uuid.UUID = None):
+    def __init__(self, id: Optional[uuid.UUID] = None):
         self._id = id or uuid.uuid4()
 
     @property
@@ -29,7 +30,7 @@ class MockActivitySource:
 
 
 @pytest.fixture(scope="function")
-def db_engine():
+def db_engine():  # type: ignore[no-untyped-def]
     """Create an in-memory SQLite engine for testing."""
     engine = create_engine(
         "sqlite:///:memory:",
@@ -41,7 +42,7 @@ def db_engine():
 
 
 @pytest.fixture(scope="function")
-def db_session(db_engine):
+def db_session(db_engine):  # type: ignore[no-untyped-def]
     """Create a test database session."""
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=db_engine)
     session = SessionLocal()
@@ -54,7 +55,7 @@ def db_session(db_engine):
 class TestProfileMixin:
     """Tests for ProfileMixin."""
 
-    def test_create_profile(self, db_session):
+    def test_create_profile(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test creating a profile with mixin."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -64,7 +65,7 @@ class TestProfileMixin:
         assert profile.id is not None
         assert profile.user_id == user_id
 
-    def test_profile_default_values(self, db_session):
+    def test_profile_default_values(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test profile default values."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -75,7 +76,7 @@ class TestProfileMixin:
         assert profile.created is not None
         assert profile.last_modified is not None
 
-    def test_follow(self, db_session):
+    def test_follow(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test following an activity source."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -89,7 +90,7 @@ class TestProfileMixin:
         assert profile.following is not None
         assert source.id in profile.following
 
-    def test_follow_multiple(self, db_session):
+    def test_follow_multiple(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test following multiple sources."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -107,7 +108,7 @@ class TestProfileMixin:
         assert source1.id in profile.following
         assert source2.id in profile.following
 
-    def test_follow_duplicate_prevention(self, db_session):
+    def test_follow_duplicate_prevention(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test that following the same source twice doesn't duplicate."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -121,7 +122,7 @@ class TestProfileMixin:
 
         assert len(profile.following) == 1
 
-    def test_unfollow(self, db_session):
+    def test_unfollow(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test unfollowing an activity source."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -139,7 +140,7 @@ class TestProfileMixin:
 
         assert source.id not in profile.following
 
-    def test_unfollow_nonexistent(self, db_session):
+    def test_unfollow_nonexistent(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test unfollowing a source not being followed."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -152,7 +153,7 @@ class TestProfileMixin:
 
         # Should not raise any errors
 
-    def test_is_following(self, db_session):
+    def test_is_following(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test checking if following a source."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)
@@ -170,7 +171,7 @@ class TestProfileMixin:
         assert profile.is_following(source.id) is True
         assert profile.is_following(other_source_id) is False
 
-    def test_profile_repr(self, db_session):
+    def test_profile_repr(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test profile string representation."""
         user_id = uuid.uuid4()
         profile = TestProfile(user_id=user_id)

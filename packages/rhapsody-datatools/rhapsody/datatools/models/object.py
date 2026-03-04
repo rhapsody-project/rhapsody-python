@@ -1,4 +1,4 @@
-from typing import Union
+from typing import Any, Union
 
 from ..util import extract_object_properties, import_from_string
 from .property import Property
@@ -6,7 +6,7 @@ from .property import Property
 EXTRA_IGNORED_PROPS = ["__dict__", "__module__", "__weakref__"]
 
 
-def _get_props(obj) -> dict:
+def _get_props(obj: Any) -> dict:
     raw_props = extract_object_properties(obj)
 
     props = dict()
@@ -17,7 +17,7 @@ def _get_props(obj) -> dict:
     return props
 
 
-def _get_object_type(class_name_or_type: Union[str, type]):
+def _get_object_type(class_name_or_type: Union[str, type]) -> Any:
     """Return the object type.
 
     Given eiher a ``str`` representation of a type, e.g. ``path.to.MyClass``,
@@ -43,15 +43,15 @@ class ObjectDefinition:
 
     def __init__(
         self,
-        id: str = None,
-        name: str = None,
-        obj_type: Union[str, type] = object,
+        id: str | None = None,
+        name: str | None = None,
+        obj_type: Union[str, type, None] = object,
         properties: dict | None = None,
-        parent_ref: str = None,
-        ref: str = None,
+        parent_ref: str | None = None,
+        ref: str | None = None,
         is_abstract: bool = False,
         is_transient: bool = False,
-    ):
+    ) -> None:
         #: The ID which identifies this object from others.
         self.id = id
 
@@ -70,7 +70,7 @@ class ObjectDefinition:
         self.persisted_id = None
 
         #: The type of the defined object.
-        self._type = _get_object_type(obj_type)
+        self._type = _get_object_type(obj_type) if obj_type is not None else None
 
         #: Whether the ``ObjectDefinition`` is abstract or not. An abstract object
         #: should not be persisted, but it should be added to the cache.
@@ -93,12 +93,12 @@ class ObjectDefinition:
         self.ref = ref
 
         #: The properties of the object.
-        self.properties = dict()
+        self.properties: dict[str, Property] = dict()
         for property in (properties or {}).values():
             self.add_property(property)
 
     @property
-    def is_persisted(self):
+    def is_persisted(self) -> bool:
         """Whether the instance this object definition has been persisted.
 
         Whether an instance has been persisted or not is a derived computation,
@@ -111,11 +111,11 @@ class ObjectDefinition:
     @classmethod
     def from_instance(
         cls,
-        id: str = None,
+        id: str | None = None,
         instance: object = None,
         is_abstract: bool = False,
         is_transient: bool = False,
-    ):
+    ) -> "ObjectDefinition":
         props = _get_props(instance)
         return ObjectDefinition(
             id=id,
@@ -125,7 +125,7 @@ class ObjectDefinition:
             is_transient=is_transient,
         )
 
-    def add_property(self, prop: Property):
+    def add_property(self, prop: Property) -> None:
         """ """
         if not isinstance(prop, Property):
             raise TypeError(
@@ -133,22 +133,22 @@ class ObjectDefinition:
             )
         self.properties[prop.name] = prop
 
-    def get_properties(self):
+    def get_properties(self) -> dict[str, Property]:
         return self.properties
 
-    def get_property(self, property_name: str):
+    def get_property(self, property_name: str) -> Property:
         return self.properties[property_name]
 
-    def get_type(self):
+    def get_type(self) -> Any:
         return self._type
 
-    def has_parent(self):
-        return self.parent_ref != None
+    def has_parent(self) -> bool:
+        return self.parent_ref is not None
 
-    def is_persistable(self):
+    def is_persistable(self) -> bool:
         if self.is_abstract or self.is_transient:
             return False
         return True
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"<{self.__class__.__name__}(id={self.id}, obj_type={self.get_type()})>"

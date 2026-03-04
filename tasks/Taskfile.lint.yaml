@@ -22,7 +22,7 @@ tasks:
         desc: Run mypy type checker across all packages
         cmds:
             - "{{.MYPY}} packages/rhapsody-audit/rhapsody_audit"
-            - "{{.MYPY}} packages/rhapsody-datatools/rhapsody"
+            - "MYPYPATH=packages/rhapsody-datatools {{.MYPY}} --package rhapsody.datatools"
             - "{{.MYPY}} packages/rhapsody-forum/rhapsody_forum"
             - "{{.MYPY}} packages/rhapsody-performance/rhapsody_performance"
             - "{{.MYPY}} packages/rhapsody-security/rhapsody_security"

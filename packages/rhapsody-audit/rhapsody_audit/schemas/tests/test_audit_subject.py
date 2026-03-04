@@ -57,6 +57,7 @@ def test_audit_subject_with_complex_data() -> None:
 
     assert subject.id == "user_123"
     assert subject.type == "User"
+    assert subject.data is not None
     assert subject.data["user_info"]["name"] == "John Doe"
     assert subject.data["user_info"]["roles"] == ["admin", "user"]
     assert subject.data["session_data"]["ip_address"] == "192.168.1.1"
@@ -97,6 +98,7 @@ def test_audit_subject_validation() -> None:
     subject = AuditSubject(id="123", type="User", data={"key": "value"})
     assert subject.id == "123"
     assert subject.type == "User"
+    assert subject.data is not None
     assert subject.data["key"] == "value"
 
     # Test with None values
@@ -129,6 +131,7 @@ def test_audit_subject_model_validate() -> None:
 
     assert subject.id == "from_dict"
     assert subject.type == "DictType"
+    assert subject.data is not None
     assert subject.data["source"] == "dict"
 
 
@@ -169,6 +172,7 @@ def test_audit_subject_with_special_characters() -> None:
 
     subject = AuditSubject(id="special_123", type="Special", data=special_data)
 
+    assert subject.data is not None
     assert subject.data["special_chars"] == "!@#$%^&*()_+-=[]{}|;':\",./<>?"
     assert subject.data["unicode"] == "café, naïve, résumé, 你好, こんにちは"
 
@@ -183,6 +187,7 @@ def test_audit_subject_with_nested_lists() -> None:
 
     subject = AuditSubject(id="nested_123", type="Nested", data=nested_data)
 
+    assert subject.data is not None
     assert subject.data["categories"] == ["primary", "secondary"]
     assert subject.data["tags"] == [["tag1", "tag2"], ["tag3", "tag4"]]
     assert subject.data["numbers"] == [[1, 2, 3], [4, 5, 6]]

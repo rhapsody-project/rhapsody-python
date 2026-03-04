@@ -22,9 +22,9 @@ class ForumManager:
         self, forum: Forum, topic: Topic, post: Post
     ) -> Forum:
         """Update forum stats based on recent topic/post activity."""
-        forum.last_topic_id = topic.id
+        forum.last_topic_id = topic.id  # type: ignore[attr-defined]
         forum.updated_at = datetime.utcnow()
         forum.last_indexed = datetime.utcnow()
         if self.topic_repository is not None:
-            forum.topic_count = self.topic_repository.count_topics_by_forum(forum.id)
+            forum.topic_count = self.topic_repository.count_topics_by_forum(forum.id)  # type: ignore[attr-defined]
         return self.repository.save(forum)

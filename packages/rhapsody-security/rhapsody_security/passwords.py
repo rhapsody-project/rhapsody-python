@@ -61,7 +61,7 @@ class PasslibPasswordHasher:
         self, schemes: tuple[str, ...] = ("bcrypt",), deprecated: str = "auto"
     ):
         try:
-            from passlib.context import CryptContext
+            from passlib.context import CryptContext  # type: ignore[import-untyped]
         except ImportError as exc:
             raise ImportError(
                 "Passlib is required for PasslibPasswordHasher. "
@@ -70,7 +70,7 @@ class PasslibPasswordHasher:
         self._context = CryptContext(schemes=schemes, deprecated=deprecated)
 
     def hash(self, password: str) -> str:
-        return self._context.hash(password)
+        return self._context.hash(password)  # type: ignore[no-any-return]
 
     def verify(self, password: str, password_hash: str) -> bool:
-        return self._context.verify(password, password_hash)
+        return self._context.verify(password, password_hash)  # type: ignore[no-any-return]

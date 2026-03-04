@@ -25,9 +25,9 @@ def test_rhapsody_audit_base_has_columns() -> None:
 def test_rhapsody_audit_base_column_types() -> None:
     """Test that RhapsodyAuditBase columns have correct types."""
     # Check column types
-    assert RhapsodyAuditBase.name.type.length == 255
-    assert RhapsodyAuditBase.ip.type.length == 45
-    assert RhapsodyAuditBase.username.type.length == 255
+    assert RhapsodyAuditBase.name.type.length == 255  # type: ignore[attr-defined]
+    assert RhapsodyAuditBase.ip.type.length == 45  # type: ignore[attr-defined]
+    assert RhapsodyAuditBase.username.type.length == 255  # type: ignore[attr-defined]
 
     # Check nullable constraints
     assert RhapsodyAuditBase.name.nullable is False
@@ -71,14 +71,14 @@ def test_rhapsody_audit_base_column_properties() -> None:
     name_col = RhapsodyAuditBase.name
     assert hasattr(name_col, "type")
     assert hasattr(name_col, "nullable")
-    assert name_col.type.length == 255
+    assert name_col.type.length == 255  # type: ignore[attr-defined]
     assert name_col.nullable is False
 
     # Test ip column properties
     ip_col = RhapsodyAuditBase.ip
     assert hasattr(ip_col, "type")
     assert hasattr(ip_col, "nullable")
-    assert ip_col.type.length == 45
+    assert ip_col.type.length == 45  # type: ignore[attr-defined]
     assert ip_col.nullable is True
 
     # Test date column properties
@@ -106,14 +106,14 @@ def test_rhapsody_audit_base_serialize_method() -> None:
         __abstract__ = False
 
     mock_audit = MockAudit()
-    mock_audit.id = 1
-    mock_audit.name = "Test Audit"
-    mock_audit.username = "test_user"
-    mock_audit.ip = "127.0.0.1"
-    mock_audit.date = datetime(2023, 1, 1, 12, 0, 0)
-    mock_audit.context = {"object_type": "Test", "group": "test_group"}
-    mock_audit.message = {"text": "Test message"}
-    mock_audit.subject = {"id": "123", "type": "Test"}
+    mock_audit.id = 1  # type: ignore[assignment]
+    mock_audit.name = "Test Audit"  # type: ignore[assignment]
+    mock_audit.username = "test_user"  # type: ignore[assignment]
+    mock_audit.ip = "127.0.0.1"  # type: ignore[assignment]
+    mock_audit.date = datetime(2023, 1, 1, 12, 0, 0)  # type: ignore[assignment]
+    mock_audit.context = {"object_type": "Test", "group": "test_group"}  # type: ignore[assignment]
+    mock_audit.message = {"text": "Test message"}  # type: ignore[assignment]
+    mock_audit.subject = {"id": "123", "type": "Test"}  # type: ignore[assignment]
 
     # Test serialization
     result = mock_audit.serialize()
@@ -138,14 +138,14 @@ def test_rhapsody_audit_base_serialize_method_with_none_fields() -> None:
         __abstract__ = False
 
     mock_audit = MockAudit()
-    mock_audit.id = 1
-    mock_audit.name = "Test Audit"
-    mock_audit.username = None
-    mock_audit.ip = None
-    mock_audit.date = datetime(2023, 1, 1, 12, 0, 0)
-    mock_audit.context = None
-    mock_audit.message = None
-    mock_audit.subject = None
+    mock_audit.id = 1  # type: ignore[assignment]
+    mock_audit.name = "Test Audit"  # type: ignore[assignment]
+    mock_audit.username = None  # type: ignore[assignment]
+    mock_audit.ip = None  # type: ignore[assignment]
+    mock_audit.date = datetime(2023, 1, 1, 12, 0, 0)  # type: ignore[assignment]
+    mock_audit.context = None  # type: ignore[assignment]
+    mock_audit.message = None  # type: ignore[assignment]
+    mock_audit.subject = None  # type: ignore[assignment]
 
     # Test serialization
     result = mock_audit.serialize()
@@ -184,7 +184,7 @@ def test_rhapsody_audit_base_deserialize_method() -> None:
     class MockAudit(RhapsodyAuditBase):
         __abstract__ = False
 
-        def __init__(self, **kwargs):
+        def __init__(self, **kwargs: object) -> None:
             for key, value in kwargs.items():
                 setattr(self, key, value)
 
@@ -223,7 +223,7 @@ def test_rhapsody_audit_base_deserialize_method_with_none_fields() -> None:
     class MockAudit(RhapsodyAuditBase):
         __abstract__ = False
 
-        def __init__(self, **kwargs):
+        def __init__(self, **kwargs: object) -> None:
             for key, value in kwargs.items():
                 setattr(self, key, value)
 
@@ -232,7 +232,7 @@ def test_rhapsody_audit_base_deserialize_method_with_none_fields() -> None:
     assert result.id == 1
     assert result.name == "Test Audit"
     assert result.username is None
-    assert result.ip is None
+    assert result.ip is None  # type: ignore[unreachable]
     assert result.date == datetime(2023, 1, 1, 12, 0, 0)
     assert result.context is None
     assert result.message is None
@@ -246,9 +246,9 @@ def test_rhapsody_audit_base_repr_method() -> None:
         __abstract__ = False
 
     mock_audit = MockAudit()
-    mock_audit.name = "Test Audit"
-    mock_audit.username = "test_user"
-    mock_audit.date = datetime(2023, 1, 1, 12, 0, 0)
+    mock_audit.name = "Test Audit"  # type: ignore[assignment]
+    mock_audit.username = "test_user"  # type: ignore[assignment]
+    mock_audit.date = datetime(2023, 1, 1, 12, 0, 0)  # type: ignore[assignment]
 
     # Test string representation
     repr_str = repr(mock_audit)

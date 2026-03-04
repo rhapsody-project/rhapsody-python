@@ -1,3 +1,6 @@
+from typing import Any, Optional
+
+
 class Query:
     """A data object query.
 
@@ -7,7 +10,9 @@ class Query:
 
     """
 
-    def __init__(self, name, statement: str = None, result_type: str = None):
+    def __init__(
+        self, name: Any, statement: Optional[str] = None, result_type: Any = None
+    ) -> None:
         self.name = name
 
         #: The query operation to run; if a property references an element that
@@ -19,12 +24,12 @@ class Query:
         self._type = result_type
 
     @property
-    def statement(self):
+    def statement(self) -> Optional[str]:
         return self._statement
 
     @property
-    def result_type(self):
+    def result_type(self) -> Any:
         return self._type
 
-    def has_name(self):
+    def has_name(self) -> bool:
         return self.name is not None

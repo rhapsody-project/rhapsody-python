@@ -28,7 +28,7 @@ class InProcessBackend(BackendInterface):
     - Event propagation control
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the in-process backend."""
         # Dictionary mapping event classes to lists of (priority, listener) tuples
         self._listeners: Dict[Type[Event], List[tuple[int, Callable[[Event], Any]]]] = (
@@ -129,11 +129,9 @@ class InProcessBackend(BackendInterface):
                 # Add listeners for this class with their priorities
                 for priority, listener in self._listeners[current_class]:
                     all_listeners.append((priority, listener))
-            current_class = (
-                current_class.__bases__[0] if current_class.__bases__ else None
-            )
+            current_class = current_class.__bases__[0] if current_class.__bases__ else None  # type: ignore[assignment]
 
-        if not all_listeners:
+        if not all_listeners:  # type: ignore[unreachable]
             return event
 
         # Sort by priority (highest first)

@@ -74,6 +74,7 @@ def test_audit_context_with_data() -> None:
 
     assert context.type == "User"
     assert context.group == "auth"
+    assert context.data is not None
     assert context.data["permissions"] == ["read", "write"]
     assert context.data["role"] == "admin"
 
@@ -176,6 +177,7 @@ def test_audit_context_model_validate() -> None:
 
     assert context.type == "FromDict"
     assert context.group == "dict_group"
+    assert context.data is not None
     assert context.data["source"] == "dict"
 
 

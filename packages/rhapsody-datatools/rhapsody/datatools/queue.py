@@ -3,14 +3,14 @@ from .models.object import ObjectDefinition
 
 class Queue:
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.position = 0
-        self._queue = []
+        self._queue: list[ObjectDefinition] = []
 
-    def add(self, obj: ObjectDefinition):
+    def add(self, obj: ObjectDefinition) -> None:
         self._queue.append(obj)
 
-    def clear(self):
+    def clear(self) -> None:
         self._queue.clear()
         self.position = 0
 
@@ -20,11 +20,11 @@ class Queue:
     def current(self) -> ObjectDefinition:
         return self._queue[self.position]
 
-    def key(self):
+    def key(self) -> int:
         return self.position
 
-    def next(self):
+    def next(self) -> None:
         self.position = self.position + 1
 
-    def rewind(self):
+    def rewind(self) -> None:
         self.position = 0

@@ -112,7 +112,7 @@ jobs:
       - name: Run mypy
         run: |
           uv run mypy packages/rhapsody-audit/rhapsody_audit
-          uv run mypy packages/rhapsody-datatools/rhapsody
+          MYPYPATH=packages/rhapsody-datatools uv run mypy --package rhapsody.datatools
           uv run mypy packages/rhapsody-forum/rhapsody_forum
           uv run mypy packages/rhapsody-performance/rhapsody_performance
           uv run mypy packages/rhapsody-security/rhapsody_security

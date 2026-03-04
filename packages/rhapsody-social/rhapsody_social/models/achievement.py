@@ -1,6 +1,7 @@
 """Base Achievement model."""
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import Column, DateTime, String, Text
 from sqlalchemy.dialects.postgresql import UUID
@@ -21,35 +22,35 @@ class AchievementMixin:
     """
 
     @declared_attr
-    def uuid(cls):
+    def uuid(cls) -> Any:
         return Column(
             UUID(as_uuid=True), nullable=False, unique=True, index=True, default=uuid7
         )
 
     @declared_attr
-    def key(cls):
+    def key(cls) -> Any:
         return Column(
             String(16), nullable=False, unique=True, index=True, default=generate_key
         )
 
     @declared_attr
-    def name(cls):
+    def name(cls) -> Any:
         return Column(String(255), nullable=False)
 
     @declared_attr
-    def description(cls):
+    def description(cls) -> Any:
         return Column(Text, nullable=True)
 
     @declared_attr
-    def icon(cls):
+    def icon(cls) -> Any:
         return Column(String(512), nullable=True)
 
     @declared_attr
-    def created(cls):
+    def created(cls) -> Any:
         return Column(DateTime, nullable=False, default=datetime.utcnow)
 
     def __repr__(self) -> str:
-        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}', name='{self.name}')>"
+        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}', name='{self.name}')>"  # type: ignore[attr-defined]
 
 
 class Achievement(AchievementMixin):

@@ -18,30 +18,30 @@ TEST_RUNTIME_RESOLUTION_DATA_FILE = "test/yaml/test-runtime-resolution.yaml"
 
 
 @pytest.fixture
-def inmemory_populator():
+def inmemory_populator() -> InMemoryPopulator:
     return InMemoryPopulator()
 
 
 @pytest.fixture
-def noop_populator():
+def noop_populator() -> NoopPopulator:
     return NoopPopulator()
 
 
 @pytest.fixture
-def data_source(noop_populator):
+def data_source(noop_populator: NoopPopulator) -> YamlDataSource:
     file_resource = get_resource(TEST_DATA_FILE)
     data_source = YamlDataSource(file=file_resource)
     data_source.populator = noop_populator
     return data_source
 
 
-def get_resource(file: str):
+def get_resource(file: str) -> str:
     """Returns the path to the resource file."""
     resources_dir = os.path.abspath(os.path.dirname(__file__) + "/../../resources")
     return os.path.realpath(os.path.join(resources_dir, file))
 
 
-def test_new_yaml_data_source():
+def test_new_yaml_data_source() -> None:
     resource = get_resource(TEST_DATA_FILE)
     data_source = YamlDataSource(file=resource)
 
@@ -50,7 +50,7 @@ def test_new_yaml_data_source():
     assert data_source.file == resource
 
 
-def test_prepare(data_source):
+def test_prepare(data_source: YamlDataSource) -> None:
     data_source.prepare()
 
     assert data_source.data is not None
@@ -60,7 +60,7 @@ def test_prepare(data_source):
     assert data_source.contains("mockperson-2") is True
 
 
-def test_prepare_duplicate_ids():
+def test_prepare_duplicate_ids() -> None:
     resource = get_resource(TEST_COLLISION_DATA_FILE)
     data_source = YamlDataSource(file=resource)
     data_source.populator = NoopPopulator()
@@ -69,7 +69,7 @@ def test_prepare_duplicate_ids():
         data_source.prepare()
 
 
-def test_find_object(data_source):
+def test_find_object(data_source: YamlDataSource) -> None:
     person_class = fqcn(MockPerson)
     data = {
         "objects": [
@@ -91,7 +91,9 @@ def test_find_object(data_source):
     assert actual.get_property("name").value == "John Smith"
 
 
-def test_process(data_source, inmemory_populator: InMemoryPopulator):
+def test_process(
+    data_source: YamlDataSource, inmemory_populator: InMemoryPopulator
+) -> None:
     data_source.populator = inmemory_populator
     data_source.process()
 
@@ -128,13 +130,13 @@ def test_process(data_source, inmemory_populator: InMemoryPopulator):
     assert actual[1] == inmemory_populator.memory_store[actual[0].persisted_id]
 
 
-def test_repr(data_source):
+def test_repr(data_source: YamlDataSource) -> None:
     result = repr(data_source)
     assert "YamlDataSource" in result
     assert "test.yaml" in result
 
 
-def test_process_shorthand_syntax(inmemory_populator: InMemoryPopulator):
+def test_process_shorthand_syntax(inmemory_populator: InMemoryPopulator) -> None:
     """End-to-end test: a YAML file using compact/shorthand property syntax
     produces the same result as the equivalent verbose syntax."""
     resource = get_resource(TEST_SHORTHAND_DATA_FILE)
@@ -151,20 +153,20 @@ def test_process_shorthand_syntax(inmemory_populator: InMemoryPopulator):
     actual = inmemory_populator.persisted_pairs[object_id]
     assert isinstance(actual[1], MockPerson)
     assert actual[1].name == "John Smith"
-    assert actual[1].address.address1 == "77 Massachusetts Ave."
-    assert actual[1].address.city == "Cambridge"
-    assert actual[1].address.state == "MA"
+    assert actual[1].address.address1 == "77 Massachusetts Ave."  # type: ignore[attr-defined]
+    assert actual[1].address.city == "Cambridge"  # type: ignore[attr-defined]
+    assert actual[1].address.state == "MA"  # type: ignore[attr-defined]
 
     # mockperson-2
     object_id = "mockperson-2"
     actual = inmemory_populator.persisted_pairs[object_id]
     assert isinstance(actual[1], MockPerson)
     assert actual[1].name == "Jane Smith"
-    assert actual[1].address.address1 == "Massachusetts Hall"
-    assert actual[1].address.city == "Cambridge"
+    assert actual[1].address.address1 == "Massachusetts Hall"  # type: ignore[attr-defined]
+    assert actual[1].address.city == "Cambridge"  # type: ignore[attr-defined]
 
 
-def test_process_concise_syntax(inmemory_populator: InMemoryPopulator):
+def test_process_concise_syntax(inmemory_populator: InMemoryPopulator) -> None:
     """End-to-end test: YAML native mapping/list conventions normalize and resolve."""
     resource = get_resource(TEST_CONCISE_DATA_FILE)
     data_source = YamlDataSource(file=resource)
@@ -178,24 +180,26 @@ def test_process_concise_syntax(inmemory_populator: InMemoryPopulator):
     actual = inmemory_populator.persisted_pairs["mockperson-compact-1"]
     assert isinstance(actual[1], MockPerson)
     assert actual[1].name == "John Smith"
-    assert actual[1].address.address1 == "77 Massachusetts Ave."
-    assert actual[1].address.city == "Cambridge"
-    assert actual[1].address.state == "MA"
+    assert actual[1].address.address1 == "77 Massachusetts Ave."  # type: ignore[attr-defined]
+    assert actual[1].address.city == "Cambridge"  # type: ignore[attr-defined]
+    assert actual[1].address.state == "MA"  # type: ignore[attr-defined]
 
     actual = inmemory_populator.persisted_pairs["mockperson-compact-2"]
     assert isinstance(actual[1], MockPerson)
     assert actual[1].name == "Jane Smith"
-    assert actual[1].address.address1 == "Massachusetts Hall"
-    assert actual[1].address.city == "Cambridge"
+    assert actual[1].address.address1 == "Massachusetts Hall"  # type: ignore[attr-defined]
+    assert actual[1].address.city == "Cambridge"  # type: ignore[attr-defined]
 
 
-def test_process_runtime_resolution_features(inmemory_populator: InMemoryPopulator):
+def test_process_runtime_resolution_features(
+    inmemory_populator: InMemoryPopulator,
+) -> None:
     resource = get_resource(TEST_RUNTIME_RESOLUTION_DATA_FILE)
     data_source = YamlDataSource(file=resource)
     data_source.populator = inmemory_populator
 
     captain = MockPerson()
-    captain.name = "Captain"
+    captain.name = "Captain"  # type: ignore[assignment]
     inmemory_populator.queries["owner-query"] = captain
 
     data_source.process()

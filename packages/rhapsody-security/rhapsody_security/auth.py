@@ -72,7 +72,7 @@ class AuthenticationManager:
                 if result.is_authenticated:
                     return result
                 continue
-            if isinstance(result, Identity):
+            if isinstance(result, Identity):  # type: ignore[unreachable]
                 return AuthenticationResult.success(
                     identity=result,
                     credentials=credentials,

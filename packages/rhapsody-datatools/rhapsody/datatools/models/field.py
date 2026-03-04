@@ -1,3 +1,6 @@
+from typing import Any
+
+
 class Field:
     """A field on an object.
 
@@ -12,11 +15,11 @@ class Field:
     :param key: If a field is keyed/indexed, the key to the value for the field.
     """
 
-    def __init__(self, name, key=None):
+    def __init__(self, name: str, key: Any = None) -> None:
         self.name = name
         self.key = key
 
-    def resolve(self, obj: object):
+    def resolve(self, obj: object) -> Any:
         value = getattr(obj, self.name)
         if self.key and (isinstance(value, dict) or isinstance(value, list)):
             if self.key not in value:

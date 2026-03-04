@@ -41,25 +41,25 @@ class DataSource:
 
     SCALAR = ["int", "string", "boolean"]
 
-    def __init__(self):
-        self._log = None
+    def __init__(self) -> None:
+        self._log: logging.Logger | None = None
 
         #: An index of object identifiers. The object identifier index is
         #: compiled at the time a data source is prepared.
-        self.known_object_ids = []
+        self.known_object_ids: list = []
 
         #: The populator reference, by default ``None``. This should be set
         #: whenever the data source is assigned to a populator.
-        self.populator = None
+        self.populator: Any = None
 
         #: Whether the data source has been prepared or not.
         self.is_prepared = False
 
     @property
-    def log(self):
+    def log(self) -> logging.Logger:
         return logger
 
-    def cache(self, key: str, obj: object):
+    def cache(self, key: str, obj: object) -> None:
         """Adds an object to the populator's cache."""
         if isinstance(obj, ObjectDefinition):
             raise TypeError(
@@ -76,7 +76,7 @@ class DataSource:
         _key = str(key).lower().strip()
         return _key in self.known_object_ids
 
-    def find_object(self, id):
+    def find_object(self, id: Any) -> Any:
         """Find an object among the data source's records."""
         raise RuntimeError(
             "Did you implement the DataSource.find_object() "
@@ -84,11 +84,11 @@ class DataSource:
             "`find_object` method."
         )
 
-    def get(self, key) -> Any:
+    def get(self, key: Any) -> Any:
         """Returns an object from the cache."""
         return self.populator.cache.get(key)
 
-    def get_object_definition_reference(self, obj_id) -> ObjectDefinition:
+    def get_object_definition_reference(self, obj_id: Any) -> ObjectDefinition:
         """Resolve a reference to an ``ObjectDefinition`` by its ID.
 
         This method attempts to resolve the reference to an ``ObjectDefinition``
@@ -113,27 +113,27 @@ class DataSource:
             raise TypeError(
                 f"Unable to find reference: {obj_id}. Does this object exist in your included data sources?"
             )
-        return ref
+        return ref  # type: ignore[no-any-return]
 
-    def handle(self):
+    def handle(self) -> None:
         raise RuntimeError(
             "Did you implement the DataSource.handle() method? "
             "The DataSource base class does nothing in its handle method."
         )
 
-    def index(self, object_id):
+    def index(self, object_id: Any) -> None:
         self.known_object_ids.append(object_id)
 
-    def is_cached(self, key: str):
-        return self.populator.cache.has(key)
+    def is_cached(self, key: str) -> bool:
+        return bool(self.populator.cache.has(key))
 
-    def is_in_flight(self, key: str):
+    def is_in_flight(self, key: str) -> bool:
         return key in self.populator.in_flight
 
-    def prepare(self):
+    def prepare(self) -> None:
         self.is_prepared = True
 
-    def process(self):
+    def process(self) -> None:
         self.prepare()
         self.handle()
 
@@ -256,7 +256,7 @@ class DataSource:
 
         return value
 
-    def resolve_property_query(self, property: Property):
+    def resolve_property_query(self, property: Property) -> Any:
         """Resolve a query-based property and return its query result."""
         statement = property.query
         if statement is None:
@@ -284,7 +284,7 @@ class DataSource:
             }
         return value
 
-    def resolve_property_values(self, object_definition: ObjectDefinition) -> dict():
+    def resolve_property_values(self, object_definition: ObjectDefinition) -> dict:
         """ """
         object_properties = object_definition.properties
         context = _object_context(object_definition)
@@ -307,7 +307,7 @@ class DataSource:
                 raise RuntimeError(message) from exc
         return resolved_properties
 
-    def resolve_query(self, query: Query):
+    def resolve_query(self, query: Query) -> Any:
         result = self.populator.query(query)
         if result is None:
             raise TypeError(
@@ -317,11 +317,11 @@ class DataSource:
             self.cache(query.name, result)
         return result
 
-    def query(self, query: Query):
+    def query(self, query: Query) -> Any:
         """Execute a query and cache named results."""
         return self.resolve_query(query)
 
-    def resolve_reference(self, reference):
+    def resolve_reference(self, reference: Any) -> Any:
         if self.is_in_flight(reference):
             return self.populator.in_flight[reference]
         object_definition = self.get_object_definition_reference(reference)
@@ -329,7 +329,7 @@ class DataSource:
 
 
 class FileDataSource(DataSource):
-    def __init__(self, file=None):
+    def __init__(self, file: Any = None) -> None:
         super().__init__()
         #: The file containing the data to be read, and transformed into objects,
         #: by the populator.
@@ -340,14 +340,14 @@ class FileDataSource(DataSource):
 
 
 class InMemoryDataSource(DataSource):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
 
         #: The collection of objects, in-memory, that are present on this data
         #: source.
-        self.data = list()
+        self.data: list[ObjectDefinition] = list()
 
-    def add(self, object_definition: ObjectDefinition):
+    def add(self, object_definition: ObjectDefinition) -> None:
         """Adds an object definition, ``object_definition``, to the data source.
 
         If the record has an identifier and it is not already indexed in the
@@ -361,7 +361,7 @@ class InMemoryDataSource(DataSource):
             self.index(obj_name)
         self.data.append(object_definition)
 
-    def find_object(self, obj_id):
+    def find_object(self, obj_id: Any) -> ObjectDefinition | None:
         """Find an object among the data source's records.
 
         This is the simplest implementation of the ``find_object`` method. Data
@@ -379,14 +379,14 @@ class InMemoryDataSource(DataSource):
                 return obj
         return None
 
-    def get_object_definition_reference(self, obj_id) -> ObjectDefinition:
+    def get_object_definition_reference(self, obj_id: Any) -> ObjectDefinition:
         if self.contains(obj_id):
             ref = self.find_object(obj_id)
             if ref is not None:
                 return ref
         return super().get_object_definition_reference(obj_id)
 
-    def handle(self):
+    def handle(self) -> None:
         for obj in self.data:
             resolved_obj = self.resolve_object_definition(obj)
             self.queue(obj, resolved_obj)
@@ -394,8 +394,8 @@ class InMemoryDataSource(DataSource):
 
 
 class NoOpDataSource(DataSource):
-    def prepare(self):
+    def prepare(self) -> None:
         pass
 
-    def handle(self):
+    def handle(self) -> None:
         pass

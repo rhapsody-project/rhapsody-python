@@ -10,7 +10,7 @@ from rhapsody_social.interfaces.activity import ActivitySourceInterface
 class MockActivitySource:
     """Mock implementation of ActivitySourceInterface."""
 
-    def __init__(self, id: uuid.UUID = None):
+    def __init__(self, id: Optional[uuid.UUID] = None):
         self._id = id or uuid.uuid4()
 
     @property
@@ -23,15 +23,15 @@ class MockActivity:
 
     def __init__(
         self,
-        id: uuid.UUID = None,
-        text: str = None,
+        id: Optional[uuid.UUID] = None,
+        text: Optional[str] = None,
         activity_type: str = "post",
         source: Optional[MockActivitySource] = None,
-        user_id: uuid.UUID = None,
+        user_id: Optional[uuid.UUID] = None,
         endorsement_count: int = 0,
         share_count: int = 0,
-        created: datetime = None,
-        last_modified: datetime = None,
+        created: Optional[datetime] = None,
+        last_modified: Optional[datetime] = None,
     ):
         self._id = id or uuid.uuid4()
         self._text = text
@@ -83,12 +83,12 @@ class MockActivity:
 class TestActivitySourceInterface:
     """Tests for ActivitySourceInterface protocol."""
 
-    def test_activity_source_implements_protocol(self):
+    def test_activity_source_implements_protocol(self) -> None:
         """Test that MockActivitySource implements the protocol."""
         source = MockActivitySource()
         assert isinstance(source, ActivitySourceInterface)
 
-    def test_activity_source_has_id(self):
+    def test_activity_source_has_id(self) -> None:
         """Test that activity source has an ID."""
         source_id = uuid.uuid4()
         source = MockActivitySource(id=source_id)
@@ -98,13 +98,13 @@ class TestActivitySourceInterface:
 class TestActivityInterface:
     """Tests for ActivityInterface protocol."""
 
-    def test_activity_implements_protocol(self):
+    def test_activity_implements_protocol(self) -> None:
         """Test that MockActivity implements the protocol."""
         activity = MockActivity()
         # ActivityInterface is a Protocol; check structural compatibility instead
         assert hasattr(activity, "id")
 
-    def test_activity_has_required_properties(self):
+    def test_activity_has_required_properties(self) -> None:
         """Test that activity has all required properties."""
         activity_id = uuid.uuid4()
         user_id = uuid.uuid4()
@@ -130,7 +130,7 @@ class TestActivityInterface:
         assert activity.created == now
         assert activity.last_modified == now
 
-    def test_activity_with_source(self):
+    def test_activity_with_source(self) -> None:
         """Test activity with an activity source."""
         source = MockActivitySource()
         activity = MockActivity(source=source)
@@ -138,12 +138,12 @@ class TestActivityInterface:
         assert activity.source is not None
         assert activity.source.id == source.id
 
-    def test_activity_without_source(self):
+    def test_activity_without_source(self) -> None:
         """Test activity without an activity source."""
         activity = MockActivity(source=None)
         assert activity.source is None
 
-    def test_activity_text_optional(self):
+    def test_activity_text_optional(self) -> None:
         """Test that activity text is optional."""
         activity = MockActivity(text=None)
         assert activity.text is None

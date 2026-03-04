@@ -71,6 +71,6 @@ class SpanContext:
         self._span = self._recorder.start(self._name, self._tags)
         return self._span
 
-    def __exit__(self, exc_type, exc, tb) -> None:
+    def __exit__(self, exc_type: object, exc: object, tb: object) -> None:
         if self._span:
             self._recorder.stop(self._span)

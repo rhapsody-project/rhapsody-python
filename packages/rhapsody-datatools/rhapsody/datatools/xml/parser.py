@@ -10,6 +10,7 @@ validation layer can be applied.
 """
 
 import logging
+from typing import Any
 from xml.etree.ElementTree import Element, tostring
 
 from ..converter import ConverterFactory
@@ -47,16 +48,16 @@ def xml_object_to_dict(el: Element) -> dict:
 
     abstract = el.get("abstract")
     if abstract is not None:
-        data["abstract"] = abstract.strip().lower() in ("true", "yes")
+        data["abstract"] = abstract.strip().lower() in ("true", "yes")  # type: ignore[assignment]
 
     transient = el.get("transient")
     if transient is not None:
-        data["transient"] = transient.strip().lower() in ("true", "yes")
+        data["transient"] = transient.strip().lower() in ("true", "yes")  # type: ignore[assignment]
 
     # Convert child <property> elements
     property_elements = el.findall("./property")
     if property_elements:
-        data["properties"] = [xml_property_to_dict(p) for p in property_elements]
+        data["properties"] = [xml_property_to_dict(p) for p in property_elements]  # type: ignore[assignment]
 
     return data
 
@@ -114,15 +115,15 @@ class ObjectDefinitionParser(BaseParser):
     shared ``ObjectSchema``, and builds the ``ObjectDefinition``.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.elements = ["object"]
 
-    def parse(self, xml):
+    def parse(self, xml: Any) -> ObjectDefinition:  # type: ignore[override]
         self.is_valid(xml)
         return self.make_object_definition(xml)
 
-    def make_object_definition(self, xml: Element):
+    def make_object_definition(self, xml: Element) -> ObjectDefinition:
         # Convert XML element to a dict and validate through shared schema
         data = xml_object_to_dict(xml)
         schema = ObjectSchema.model_validate(data)
@@ -142,7 +143,7 @@ class ObjectDefinitionParser(BaseParser):
             is_transient=schema.transient,
         )
 
-    def is_valid(self, xml):
+    def is_valid(self, xml: Any) -> None:
         """Asserts that the supplied ``xml`` is valid.
 
         The XML will be valid if it represents a data object.
@@ -185,11 +186,11 @@ class PropertyParser(BaseParser):
     inspection for embedded objects/arrays/maps, and text content fallback.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.elements = ["property"]
 
-    def is_valid(self, xml):
+    def is_valid(self, xml: Any) -> None:
         if xml is None:
             raise TypeError("Unable to parse: None.")
 
@@ -202,19 +203,19 @@ class PropertyParser(BaseParser):
                 f"not be parsed by {type(self).__name__}."
             )
 
-    def parse(self, xml: Element):
+    def parse(self, xml: Element) -> Property:  # type: ignore[override]
         self.is_valid(xml)
         self.parse_attributes(xml)
         prop = self.make_property(xml)
         return prop
 
-    def parse_attributes(self, xml: Element):
+    def parse_attributes(self, xml: Element) -> None:
         self.attributes = xml.attrib
         for name in self.attributes.keys():
             key = str(name).lower().strip()
             self.attributes_map[key] = name
 
-    def make_property(self, xml: Element):
+    def make_property(self, xml: Element) -> Property:
         """Return a property instance.
 
         Every property must have a name. The property dict is validated
@@ -227,12 +228,13 @@ class PropertyParser(BaseParser):
 
         name = schema.name
 
-        prop_type = schema.type
+        prop_type_str = schema.type
+        prop_type: type | str | None = prop_type_str
         try:
-            if prop_type is not None:
-                prop_type = strtotype(prop_type)
+            if prop_type_str is not None:
+                prop_type = strtotype(prop_type_str)
         except Exception:
-            pass
+            pass  # prop_type remains as the original string
 
         # [SWQ] XML value parsing is done via parse_value which handles
         # XML-specific structures (child elements, text content). The schema
@@ -267,25 +269,25 @@ class QueryParser(BaseParser):
 # ---------------------------------------------------------------------------
 
 
-def parse_array(el: Element):
+def parse_array(el: Element) -> list[Any]:
     """Parse an ``<array>`` and ``<value>`` elements into a list."""
-    arr = list()
+    arr: list[Any] = list()
 
     children = el.findall("./value")
     for child in iter(children):
         value = parse_value(child)
         key = child.get("key")
         if key:
-            key = key + 0 if is_numeric(key) else str(key).strip()
-            arr[key] = value
+            int_key: Any = int(key) if is_numeric(key) else str(key).strip()
+            arr[int_key] = value
         else:
             arr.append(value)
     return arr
 
 
-def parse_map(el: Element):
+def parse_map(el: Element) -> dict[str, Any]:
     """Parse a ``<map>`` and ``<value>`` elements into a dict."""
-    _map = dict()
+    _map: dict[str, Any] = dict()
 
     children = el.findall("./value")
     for child in iter(children):
@@ -294,14 +296,14 @@ def parse_map(el: Element):
         if not key:
             raise KeyError(
                 f"A map must specify a key on its values. No key found on "
-                f"value element: {tostring(child)}"
+                f"value element: {tostring(child)!r}"
             )
         key = str(key).strip()
         _map[key] = value
     return _map
 
 
-def parse_object(el: Element):
+def parse_object(el: Element) -> ObjectDefinition:
     """Parses an ``ObjectDefinition`` from the passed XML element.
 
     Validates the element structure through the shared schema, then builds
@@ -314,9 +316,9 @@ def parse_object(el: Element):
     return object_definition
 
 
-def parse_properties(el: Element):
+def parse_properties(el: Element) -> dict[str, Property]:
     """Parses object definition properties from child ``<property>`` elements."""
-    props = dict()
+    props: dict[str, Property] = dict()
     children = el.findall("./property")
     for child in iter(children):
         prop = parse_property(child)
@@ -324,14 +326,14 @@ def parse_properties(el: Element):
     return props
 
 
-def parse_property(el: Element):
+def parse_property(el: Element) -> Property:
     """Parse a ``<property>`` XML element and return a ``Property`` object."""
     parser = PropertyParser()
     prop = parser.parse(el)
     return prop
 
 
-def parse_query(el: Element):
+def parse_query(el: Element) -> Query | None:
     """Parse a ``<query>`` XML element and return a ``Query`` object.
 
     Converts the XML element to a dict via ``xml_query_to_dict``, validates
@@ -341,7 +343,7 @@ def parse_query(el: Element):
     :return: A ``Query`` instance, or ``None`` if the element is ``None``.
     """
     if el is None:
-        return None
+        return None  # type: ignore[unreachable]
     data = xml_query_to_dict(el)
     schema = QuerySchema.model_validate(data)
     return Query(
@@ -351,7 +353,7 @@ def parse_query(el: Element):
     )
 
 
-def parse_value(el: Element):
+def parse_value(el: Element) -> Any:
     """Interprets the value of a property element.
 
     XML values require format-specific handling because all attribute values

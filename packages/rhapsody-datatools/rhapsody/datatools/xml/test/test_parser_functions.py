@@ -1,4 +1,5 @@
 import xml.etree.ElementTree as ElementTree
+from typing import Any
 
 import pytest
 
@@ -8,7 +9,7 @@ from ...util import fqcn
 from ..parser import parse_array, parse_map, parse_object, parse_value
 
 
-def test_parse_array():
+def test_parse_array() -> None:
     xml = """
 <array>
     <value>1</value>
@@ -25,7 +26,7 @@ def test_parse_array():
     assert len(actual) == 5
 
 
-def test_parse_map():
+def test_parse_map() -> None:
     xml = """
 <map>
     <value key="foo">bar</value>
@@ -43,7 +44,7 @@ def test_parse_map():
     assert actual["quux"] == True
 
 
-def test_parse_map_raises_error_if_key_is_missing_on_value():
+def test_parse_map_raises_error_if_key_is_missing_on_value() -> None:
     xml = """
 <map>
     <value>bar</value>
@@ -57,7 +58,7 @@ def test_parse_map_raises_error_if_key_is_missing_on_value():
         parse_map(element)
 
 
-def test_parse_object():
+def test_parse_object() -> None:
     class_name = fqcn(MockPerson)
     xml = f'<object class="{class_name}"><property name="name" value="John Smith" /></object>'
     element = ElementTree.fromstring(xml.strip())
@@ -70,7 +71,7 @@ def test_parse_object():
     assert actual.get_property("name").value == "John Smith"
 
 
-def test_parse_complex_object():
+def test_parse_complex_object() -> None:
     person_class = fqcn(MockPerson)
     address_class = fqcn(MockAddress)
     xml = f"""
@@ -103,38 +104,7 @@ def test_parse_complex_object():
     assert address.get_property("zipCode").value == "02139"
 
 
-# def test_ParseObject():
-#     $file = get_resource(TEST_DATA_FILE)
-#     $dataSource = new XmlDataSource($file, $this->getPopulator());
-
-#     // ** Assert type derivation for object...
-#     $xml = <<<EOT
-# <object class="Rhapsody/SetupBundle/Test/Mocks/MockPerson">
-# <property name="name" value="John Smith" />
-# <property name="address">
-#     <object class="Rhapsody/SetupBundle/Test/Mocks/MockAddress">
-#         <property name="address1" value="1 Main St." />
-#         <property name="city" value="Boston" />
-#         <property name="state" value="MA" />
-#     </object>
-# </property>
-# </object>
-# EOT;
-#     $element = new XmlElement($xml);
-#     $ObjectDefinition = data_source.parseObject($element)
-#     assert NotNull($ObjectDefinition);
-
-#     $object = $ObjectDefinition->getInstance();
-#     assert NotNull($object);
-#     assert Equals('Rhapsody\SetupBundle\Test\Mocks\MockPerson', get_class($object));
-#     assert Equals('John Smith', $object->getName());
-#     assert NotNull($object->getAddress());
-#     assert Equals('1 Main St.', $object->getAddress()->getAddress1());
-#     assert Equals('Boston', $object->getAddress()->getCity());
-#     assert Equals('MA', $object->getAddress()->getState());
-
-
-def test_parse_value_for_array():
+def test_parse_value_for_array() -> None:
     xml = '<property name="test"><array><value>1</value><value>2</value></array></property>'
     element = ElementTree.fromstring(xml)
 
@@ -152,7 +122,7 @@ def test_parse_value_for_array():
     assert actual == expected
 
 
-def test_parse_value_for_empty_array():
+def test_parse_value_for_empty_array() -> None:
 
     xml = '<property name="test"><array></array></property>'
     element = ElementTree.fromstring(xml)
@@ -167,11 +137,11 @@ def test_parse_value_for_empty_array():
 
     #: Get the value using the data source.
     actual = parse_value(element)
-    expected = []
+    expected: list[Any] = []
     assert actual == expected
 
 
-def test_parse_value_for_object():
+def test_parse_value_for_object() -> None:
     class_name = fqcn(MockPerson)
     xml = f'<property name="test"><object class="{class_name}"><property name="name" value="John Smith" /></object></property>'
     element = ElementTree.fromstring(xml.strip())
@@ -194,7 +164,9 @@ def test_parse_value_for_object():
         ('<property name="test" />', None, type(None)),
     ],
 )
-def test_parse_value_for_scalars(xml, expected_value, expected_type):
+def test_parse_value_for_scalars(
+    xml: str, expected_value: Any, expected_type: type
+) -> None:
     element = ElementTree.fromstring(xml)
 
     actual = parse_value(element)

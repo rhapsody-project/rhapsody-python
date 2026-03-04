@@ -6,7 +6,7 @@ with audit events, similar to what might be needed in the rhapsody-audit module.
 """
 
 from datetime import datetime
-from typing import Any, Dict
+from typing import Any, Callable, Dict, List, Optional, Type
 from unittest.mock import Mock
 
 import pytest
@@ -21,18 +21,25 @@ from ..generic_event import GenericEvent
 class MockBackend(BackendInterface):
     """Mock backend for testing multiple backend scenarios."""
 
-    def __init__(self, name="mock"):
+    def __init__(self, name: str = "mock") -> None:
         self.name = name
-        self.listeners = {}
-        self.dispatched_events = []
+        self.listeners: dict = {}
+        self.dispatched_events: list = []
 
-    def add_listener(self, event_class, listener, priority=0):
+    def add_listener(
+        self,
+        event_class: Type[Event],
+        listener: Callable[[Event], Any],
+        priority: int = 0,
+    ) -> None:
         if event_class not in self.listeners:
             self.listeners[event_class] = []
         self.listeners[event_class].append((listener, priority))
         self.listeners[event_class].sort(key=lambda x: x[1], reverse=True)
 
-    def remove_listener(self, event_class, listener):
+    def remove_listener(
+        self, event_class: Type[Event], listener: Callable[[Event], Any]
+    ) -> None:
         if event_class in self.listeners:
             self.listeners[event_class] = [
                 (lstnr, p)
@@ -40,15 +47,15 @@ class MockBackend(BackendInterface):
                 if lstnr != listener
             ]
 
-    def get_listeners(self, event_class):
+    def get_listeners(self, event_class: Type[Event]) -> List[Callable[[Event], Any]]:
         if event_class in self.listeners:
             return [listener for listener, _ in self.listeners[event_class]]
         return []
 
-    def has_listeners(self, event_class):
+    def has_listeners(self, event_class: Type[Event]) -> bool:
         return event_class in self.listeners and len(self.listeners[event_class]) > 0
 
-    def dispatch(self, event):
+    def dispatch(self, event: Event) -> Event:
         self.dispatched_events.append(event)
 
         # Check for listeners registered to the exact event type and all parent classes
@@ -56,10 +63,12 @@ class MockBackend(BackendInterface):
         event_classes_to_check = [event_type]
 
         # Add all parent classes
-        current_class = event_type.__bases__[0]
-        while current_class != object:
+        current_class: Optional[type] = event_type.__bases__[0]
+        while current_class is not None and current_class != object:
             event_classes_to_check.append(current_class)
-            current_class = current_class.__bases__[0]
+            current_class = (
+                current_class.__bases__[0] if current_class.__bases__ else None
+            )
 
         # Call listeners for all matching event classes
         for event_class in event_classes_to_check:
@@ -69,14 +78,14 @@ class MockBackend(BackendInterface):
 
         return event
 
-    def clear_listeners(self, event_class):
+    def clear_listeners(self, event_class: Type[Event]) -> None:
         if event_class in self.listeners:
             del self.listeners[event_class]
 
-    def clear_all_listeners(self):
+    def clear_all_listeners(self) -> None:
         self.listeners.clear()
 
-    def get_all_event_classes(self):
+    def get_all_event_classes(self) -> List[Type[Event]]:
         """Get all event classes that have listeners registered."""
         return list(self.listeners.keys())
 
@@ -84,7 +93,7 @@ class MockBackend(BackendInterface):
 class FailingBackend(MockBackend):
     """Mock backend that fails during dispatch for testing error handling."""
 
-    def dispatch(self, event):
+    def dispatch(self, event: Event) -> Event:
         raise Exception(f"Backend {self.name} failed to dispatch event")
 
 
@@ -100,9 +109,9 @@ class AuditEvent(Event):
         self,
         action: str,
         resource: str,
-        user_id: str = None,
-        metadata: Dict[str, Any] = None,
-    ):
+        user_id: Optional[str] = None,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> None:
         super().__init__(metadata or {})
         self.action = action
         self.resource = resource
@@ -115,8 +124,12 @@ class UserActionAuditEvent(AuditEvent):
     """Audit event for user actions."""
 
     def __init__(
-        self, action: str, user_id: str, resource: str, metadata: Dict[str, Any] = None
-    ):
+        self,
+        action: str,
+        user_id: str,
+        resource: str,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> None:
         super().__init__(action, resource, user_id, metadata)
         self.event_type = "user_action"
 
@@ -124,7 +137,9 @@ class UserActionAuditEvent(AuditEvent):
 class SystemAuditEvent(AuditEvent):
     """Audit event for system activities."""
 
-    def __init__(self, action: str, resource: str, metadata: Dict[str, Any] = None):
+    def __init__(
+        self, action: str, resource: str, metadata: Optional[Dict[str, Any]] = None
+    ) -> None:
         super().__init__(action, resource, None, metadata)
         self.event_type = "system"
 
@@ -132,13 +147,13 @@ class SystemAuditEvent(AuditEvent):
 class SimpleAuditLogger(EventSubscriberInterface):
     """Simple subscriber that logs audit events."""
 
-    def __init__(self):
-        self.logged_events = []
+    def __init__(self) -> None:
+        self.logged_events: list = []
 
-    def get_subscribed_events(self):
+    def get_subscribed_events(self) -> dict:
         return {AuditEvent: [self.log_event]}
 
-    def log_event(self, event: AuditEvent):
+    def log_event(self, event: AuditEvent) -> None:
         """Log any audit event."""
         self.logged_events.append(event)
 
@@ -146,17 +161,17 @@ class SimpleAuditLogger(EventSubscriberInterface):
 class AuditLogger(EventSubscriberInterface):
     """Subscriber that logs audit events to a file or database."""
 
-    def __init__(self):
-        self.logged_events = []
+    def __init__(self) -> None:
+        self.logged_events: list = []
 
-    def get_subscribed_events(self):
+    def get_subscribed_events(self) -> dict:
         return {
             UserActionAuditEvent: [self.log_user_action],
             SystemAuditEvent: [self.log_system_event],
             GenericEvent: [self.log_generic_event],
         }
 
-    def log_user_action(self, event: UserActionAuditEvent):
+    def log_user_action(self, event: UserActionAuditEvent) -> None:
         """Log user action events with special handling."""
         self.logged_events.append(
             {
@@ -167,13 +182,13 @@ class AuditLogger(EventSubscriberInterface):
             }
         )
 
-    def log_system_event(self, event: SystemAuditEvent):
+    def log_system_event(self, event: SystemAuditEvent) -> None:
         """Log system events with special handling."""
         self.logged_events.append(
             {"type": "system", "event": event, "timestamp": event.timestamp}
         )
 
-    def log_generic_event(self, event: GenericEvent):
+    def log_generic_event(self, event: GenericEvent) -> None:
         """Log generic events."""
         self.logged_events.append(
             {"type": "generic", "event": event, "timestamp": datetime.now()}
@@ -183,13 +198,13 @@ class AuditLogger(EventSubscriberInterface):
 class DatabaseAuditLogger(EventSubscriberInterface):
     """Subscriber that logs audit events to a database."""
 
-    def __init__(self):
-        self.logged_events = []
+    def __init__(self) -> None:
+        self.logged_events: list = []
 
-    def get_subscribed_events(self):
+    def get_subscribed_events(self) -> dict:
         return {AuditEvent: [self.log_to_database]}
 
-    def log_to_database(self, event: AuditEvent):
+    def log_to_database(self, event: AuditEvent) -> None:
         """Log audit event to database."""
         self.logged_events.append(
             {
@@ -204,13 +219,13 @@ class DatabaseAuditLogger(EventSubscriberInterface):
 class MessageQueueAuditLogger(EventSubscriberInterface):
     """Subscriber that publishes audit events to message queues."""
 
-    def __init__(self):
-        self.published_events = []
+    def __init__(self) -> None:
+        self.published_events: list = []
 
-    def get_subscribed_events(self):
+    def get_subscribed_events(self) -> dict:
         return {AuditEvent: [self.publish_to_queue]}
 
-    def publish_to_queue(self, event: AuditEvent):
+    def publish_to_queue(self, event: AuditEvent) -> None:
         """Publish audit event to message queue."""
         self.published_events.append(
             {
@@ -225,13 +240,13 @@ class MessageQueueAuditLogger(EventSubscriberInterface):
 class CacheAuditLogger(EventSubscriberInterface):
     """Subscriber that caches audit events."""
 
-    def __init__(self):
-        self.cached_events = []
+    def __init__(self) -> None:
+        self.cached_events: list = []
 
-    def get_subscribed_events(self):
+    def get_subscribed_events(self) -> dict:
         return {AuditEvent: [self.cache_event]}
 
-    def cache_event(self, event: AuditEvent):
+    def cache_event(self, event: AuditEvent) -> None:
         """Cache audit event."""
         self.cached_events.append(
             {
@@ -245,7 +260,7 @@ class CacheAuditLogger(EventSubscriberInterface):
 
 # Test fixtures
 @pytest.fixture
-def multi_backend_dispatcher():
+def multi_backend_dispatcher() -> EventDispatcher:
     """EventDispatcher with multiple backends for integration testing."""
     dispatcher = EventDispatcher()
 
@@ -259,7 +274,7 @@ def multi_backend_dispatcher():
 
 
 @pytest.fixture
-def audit_loggers():
+def audit_loggers() -> Dict[str, Any]:
     """Collection of different audit loggers."""
     return {
         "simple": SimpleAuditLogger(),
@@ -271,7 +286,7 @@ def audit_loggers():
 
 
 @pytest.fixture
-def test_events():
+def test_events() -> Dict[str, Any]:
     """Collection of test events."""
     return {
         "user_action": UserActionAuditEvent("login", "user123", "auth_system"),
@@ -281,7 +296,9 @@ def test_events():
 
 
 # Basic integration tests
-def test_multi_backend_initialization(multi_backend_dispatcher):
+def test_multi_backend_initialization(
+    multi_backend_dispatcher: EventDispatcher,
+) -> None:
     """Test that multiple backends are properly initialized."""
     dispatcher = multi_backend_dispatcher
 
@@ -292,7 +309,9 @@ def test_multi_backend_initialization(multi_backend_dispatcher):
     assert "cache" in dispatcher.backends
 
 
-def test_add_loggers_to_all_backends(multi_backend_dispatcher, audit_loggers):
+def test_add_loggers_to_all_backends(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test adding audit loggers to all backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -308,7 +327,9 @@ def test_add_loggers_to_all_backends(multi_backend_dispatcher, audit_loggers):
         assert dispatcher.has_listeners(GenericEvent, backends=backend_name)
 
 
-def test_add_loggers_to_specific_backends(multi_backend_dispatcher, audit_loggers):
+def test_add_loggers_to_specific_backends(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test adding audit loggers to specific backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -330,7 +351,11 @@ def test_add_loggers_to_specific_backends(multi_backend_dispatcher, audit_logger
     assert not dispatcher.has_listeners(AuditEvent, backends="default")
 
 
-def test_dispatch_to_all_backends(multi_backend_dispatcher, audit_loggers, test_events):
+def test_dispatch_to_all_backends(
+    multi_backend_dispatcher: EventDispatcher,
+    audit_loggers: Dict[str, Any],
+    test_events: Dict[str, Any],
+) -> None:
     """Test dispatching events to all backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -345,8 +370,8 @@ def test_dispatch_to_all_backends(multi_backend_dispatcher, audit_loggers, test_
     # Verify all backends received the event
     for backend_name in dispatcher.backends:
         backend = dispatcher.get_backend(backend_name)
-        assert len(backend.dispatched_events) == 1
-        assert backend.dispatched_events[0] == user_event
+        assert len(backend.dispatched_events) == 1  # type: ignore[union-attr]
+        assert backend.dispatched_events[0] == user_event  # type: ignore[union-attr]
 
     # Verify all loggers processed the event
     # Since each logger is registered to all backends, they should receive the event once per backend
@@ -359,8 +384,10 @@ def test_dispatch_to_all_backends(multi_backend_dispatcher, audit_loggers, test_
 
 
 def test_dispatch_to_specific_backends(
-    multi_backend_dispatcher, audit_loggers, test_events
-):
+    multi_backend_dispatcher: EventDispatcher,
+    audit_loggers: Dict[str, Any],
+    test_events: Dict[str, Any],
+) -> None:
     """Test dispatching events to specific backends only."""
     dispatcher = multi_backend_dispatcher
 
@@ -378,10 +405,10 @@ def test_dispatch_to_specific_backends(
     default_backend = dispatcher.get_backend("default")
     cache_backend = dispatcher.get_backend("cache")
 
-    assert len(database_backend.dispatched_events) == 1
-    assert len(message_queue_backend.dispatched_events) == 1
-    assert len(default_backend.dispatched_events) == 0
-    assert len(cache_backend.dispatched_events) == 0
+    assert len(database_backend.dispatched_events) == 1  # type: ignore[union-attr]
+    assert len(message_queue_backend.dispatched_events) == 1  # type: ignore[union-attr]
+    assert len(default_backend.dispatched_events) == 0  # type: ignore[union-attr]
+    assert len(cache_backend.dispatched_events) == 0  # type: ignore[union-attr]
 
     # Verify only specified loggers processed the event
     # Each logger should receive the event once per backend they're registered to
@@ -390,8 +417,10 @@ def test_dispatch_to_specific_backends(
 
 
 def test_dispatch_to_single_backend(
-    multi_backend_dispatcher, audit_loggers, test_events
-):
+    multi_backend_dispatcher: EventDispatcher,
+    audit_loggers: Dict[str, Any],
+    test_events: Dict[str, Any],
+) -> None:
     """Test dispatching events to a single backend."""
     dispatcher = multi_backend_dispatcher
 
@@ -408,15 +437,19 @@ def test_dispatch_to_single_backend(
     cache_backend = dispatcher.get_backend("cache")
     default_backend = dispatcher.get_backend("default")
 
-    assert len(cache_backend.dispatched_events) == 1
-    assert len(default_backend.dispatched_events) == 0
+    assert len(cache_backend.dispatched_events) == 1  # type: ignore[union-attr]
+    assert len(default_backend.dispatched_events) == 0  # type: ignore[union-attr]
 
     # Verify only cache logger processed the event
     # Cache logger should receive the event once since it's only registered to one backend
     assert len(audit_loggers["cache"].cached_events) == 1
 
 
-def test_backend_failure_handling(multi_backend_dispatcher, audit_loggers, test_events):
+def test_backend_failure_handling(
+    multi_backend_dispatcher: EventDispatcher,
+    audit_loggers: Dict[str, Any],
+    test_events: Dict[str, Any],
+) -> None:
     """Test that dispatch continues when one backend fails."""
     dispatcher = multi_backend_dispatcher
 
@@ -443,7 +476,9 @@ def test_backend_failure_handling(multi_backend_dispatcher, audit_loggers, test_
     assert result == user_event
 
 
-def test_selective_logger_registration(multi_backend_dispatcher, audit_loggers):
+def test_selective_logger_registration(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test registering different loggers to different backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -459,7 +494,9 @@ def test_selective_logger_registration(multi_backend_dispatcher, audit_loggers):
     assert not dispatcher.has_listeners(AuditEvent, backends="default")
 
 
-def test_mixed_logger_registration(multi_backend_dispatcher, audit_loggers):
+def test_mixed_logger_registration(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test mixing global and backend-specific logger registration."""
     dispatcher = multi_backend_dispatcher
 
@@ -481,12 +518,14 @@ def test_mixed_logger_registration(multi_backend_dispatcher, audit_loggers):
     assert dispatcher.has_listeners(AuditEvent, backends="cache")
 
 
-def test_event_propagation_across_backends(multi_backend_dispatcher, test_events):
+def test_event_propagation_across_backends(
+    multi_backend_dispatcher: EventDispatcher, test_events: Dict[str, Any]
+) -> None:
     """Test that event propagation works correctly across multiple backends."""
     dispatcher = multi_backend_dispatcher
 
     # Create a listener that stops propagation
-    def stop_propagation_listener(event):
+    def stop_propagation_listener(event: Event) -> None:
         event.stop_propagation()
 
     # Add the stopping listener to the first backend
@@ -505,20 +544,22 @@ def test_event_propagation_across_backends(multi_backend_dispatcher, test_events
 
     # Verify that the stopping listener was called
     default_backend = dispatcher.get_backend("default")
-    assert len(default_backend.dispatched_events) == 1
+    assert len(default_backend.dispatched_events) == 1  # type: ignore[union-attr]
 
     # Verify that other backends still received the event
     # Note: Even though propagation is stopped, the event is still dispatched to all backends
     # The stopping only affects whether listeners are called, not whether the event reaches the backend
     database_backend = dispatcher.get_backend("database")
-    assert len(database_backend.dispatched_events) == 1
+    assert len(database_backend.dispatched_events) == 1  # type: ignore[union-attr]
 
     # The regular listener should still be called because it's in a different backend
     # and the propagation stopping only affects the current backend's listeners
     regular_listener.assert_called_once_with(user_event)
 
 
-def test_backend_removal_and_cleanup(multi_backend_dispatcher, audit_loggers):
+def test_backend_removal_and_cleanup(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test removing backends and cleanup."""
     dispatcher = multi_backend_dispatcher
 
@@ -539,7 +580,9 @@ def test_backend_removal_and_cleanup(multi_backend_dispatcher, audit_loggers):
     assert dispatcher.has_listeners(AuditEvent, backends="message_queue")
 
 
-def test_backend_replacement(multi_backend_dispatcher, audit_loggers):
+def test_backend_replacement(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test replacing a backend with a new one."""
     dispatcher = multi_backend_dispatcher
 
@@ -566,7 +609,11 @@ def test_backend_replacement(multi_backend_dispatcher, audit_loggers):
     assert dispatcher.has_listeners(AuditEvent, backends="cache")
 
 
-def test_complex_event_flow(multi_backend_dispatcher, audit_loggers, test_events):
+def test_complex_event_flow(
+    multi_backend_dispatcher: EventDispatcher,
+    audit_loggers: Dict[str, Any],
+    test_events: Dict[str, Any],
+) -> None:
     """Test a complex event flow with multiple backends and event types."""
     dispatcher = multi_backend_dispatcher
 
@@ -592,7 +639,7 @@ def test_complex_event_flow(multi_backend_dispatcher, audit_loggers, test_events
     # Verify all backends received all events
     for backend_name in dispatcher.backends:
         backend = dispatcher.get_backend(backend_name)
-        assert len(backend.dispatched_events) == 3
+        assert len(backend.dispatched_events) == 3  # type: ignore[union-attr]
 
     # Verify loggers processed events correctly
     # Simple logger subscribes to AuditEvent, so it only processes UserActionAuditEvent and SystemAuditEvent
@@ -617,7 +664,9 @@ def test_complex_event_flow(multi_backend_dispatcher, audit_loggers, test_events
     assert len(audit_loggers["cache"].cached_events) == 2
 
 
-def test_backend_specific_operations(multi_backend_dispatcher, audit_loggers):
+def test_backend_specific_operations(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test backend-specific operations like clearing listeners."""
     dispatcher = multi_backend_dispatcher
 
@@ -646,7 +695,9 @@ def test_backend_specific_operations(multi_backend_dispatcher, audit_loggers):
     assert not dispatcher.has_listeners(AuditEvent, backends="database")
 
 
-def test_listener_count_across_backends(multi_backend_dispatcher, audit_loggers):
+def test_listener_count_across_backends(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test getting listener counts across different backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -673,7 +724,9 @@ def test_listener_count_across_backends(multi_backend_dispatcher, audit_loggers)
     assert total_count == 3
 
 
-def test_event_class_discovery_across_backends(multi_backend_dispatcher, audit_loggers):
+def test_event_class_discovery_across_backends(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test discovering event classes across different backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -702,7 +755,9 @@ def test_event_class_discovery_across_backends(multi_backend_dispatcher, audit_l
 
 
 # Performance and stress tests
-def test_high_volume_event_dispatching(multi_backend_dispatcher):
+def test_high_volume_event_dispatching(
+    multi_backend_dispatcher: EventDispatcher,
+) -> None:
     """Test dispatching high volumes of events to multiple backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -721,13 +776,15 @@ def test_high_volume_event_dispatching(multi_backend_dispatcher):
     # Verify all backends received all events
     for backend_name in dispatcher.backends:
         backend = dispatcher.get_backend(backend_name)
-        assert len(backend.dispatched_events) == num_events
+        assert len(backend.dispatched_events) == num_events  # type: ignore[union-attr]
 
     # Verify listener was called for each event
     assert listener.call_count == num_events * len(dispatcher.backends)
 
 
-def test_concurrent_backend_operations(multi_backend_dispatcher, audit_loggers):
+def test_concurrent_backend_operations(
+    multi_backend_dispatcher: EventDispatcher, audit_loggers: Dict[str, Any]
+) -> None:
     """Test concurrent operations on different backends."""
     dispatcher = multi_backend_dispatcher
 
@@ -751,10 +808,10 @@ def test_concurrent_backend_operations(multi_backend_dispatcher, audit_loggers):
 
     # Verify database backend received all events
     database_backend = dispatcher.get_backend("database")
-    assert len(database_backend.dispatched_events) == 10
+    assert len(database_backend.dispatched_events) == 10  # type: ignore[union-attr]
 
     # Verify other backends were not affected
     message_queue_backend = dispatcher.get_backend("message_queue")
     cache_backend = dispatcher.get_backend("cache")
-    assert len(message_queue_backend.dispatched_events) == 0
-    assert len(cache_backend.dispatched_events) == 0
+    assert len(message_queue_backend.dispatched_events) == 0  # type: ignore[union-attr]
+    assert len(cache_backend.dispatched_events) == 0  # type: ignore[union-attr]

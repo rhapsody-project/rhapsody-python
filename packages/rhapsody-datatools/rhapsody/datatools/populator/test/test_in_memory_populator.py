@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 
 from ...models import ObjectDefinition, Query
@@ -9,11 +11,11 @@ class SimpleObject:
 
 
 @pytest.fixture
-def populator():
+def populator() -> InMemoryPopulator:
     return InMemoryPopulator()
 
 
-def test_mark_as_persisted(populator):
+def test_mark_as_persisted(populator: InMemoryPopulator) -> None:
     obj = ObjectDefinition(id="test-obj", obj_type=SimpleObject)
     instance = SimpleObject()
     populator.cache.append(obj.id, instance)
@@ -31,7 +33,7 @@ def test_mark_as_persisted(populator):
     assert actual[0].persisted_id == "deadbeef"
 
 
-def test_query(populator):
+def test_query(populator: InMemoryPopulator) -> None:
     query_statement = "SELECT * FROM something WHERE id = 1"
     query_result = SimpleObject()
     populator.queries[query_statement] = query_result
@@ -41,7 +43,7 @@ def test_query(populator):
     assert actual == query_result
 
 
-def test_query_returns_none_if_query_not_found(populator):
+def test_query_returns_none_if_query_not_found(populator: InMemoryPopulator) -> None:
     query_statement = "SELECT * FROM something WHERE id = 1"
     query_result = SimpleObject()
     populator.queries[query_statement] = query_result
@@ -51,7 +53,7 @@ def test_query_returns_none_if_query_not_found(populator):
     assert actual is None
 
 
-def test_save(populator):
+def test_save(populator: InMemoryPopulator) -> None:
     obj = ObjectDefinition(id="test-obj", obj_type=SimpleObject)
     instance = SimpleObject()
     populator.cache.append(obj.id, instance)
@@ -69,14 +71,16 @@ def test_save(populator):
     assert populator.memory_store[0] == instance
 
 
-def test_save_does_not_persist_any_objects_when_queue_is_empty(populator):
+def test_save_does_not_persist_any_objects_when_queue_is_empty(
+    populator: InMemoryPopulator,
+) -> None:
     populator.save()
     assert len(populator.memory_store) == 0
     assert len(populator.persisted_pairs) == 0
     assert len(populator.queue) == 0
 
 
-def test_save_raises_error(mocker, populator):
+def test_save_raises_error(mocker: Any, populator: InMemoryPopulator) -> None:
     obj = ObjectDefinition(id="test-obj", obj_type=SimpleObject)
     instance = SimpleObject()
     populator.cache.append(obj.id, instance)

@@ -9,14 +9,14 @@ from rhapsody_social.models.achievement import AchievementMixin
 Base = declarative_base()
 
 
-class TestAchievement(AchievementMixin, Base):
+class TestAchievement(AchievementMixin, Base):  # type: ignore[misc,valid-type]
     """Test implementation of AchievementMixin."""
 
     __tablename__ = "test_achievements"
 
 
 @pytest.fixture(scope="function")
-def db_engine():
+def db_engine():  # type: ignore[no-untyped-def]
     """Create an in-memory SQLite engine for testing."""
     engine = create_engine(
         "sqlite:///:memory:",
@@ -28,7 +28,7 @@ def db_engine():
 
 
 @pytest.fixture(scope="function")
-def db_session(db_engine):
+def db_session(db_engine):  # type: ignore[no-untyped-def]
     """Create a test database session."""
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=db_engine)
     session = SessionLocal()
@@ -41,7 +41,7 @@ def db_session(db_engine):
 class TestAchievementMixin:
     """Tests for AchievementMixin."""
 
-    def test_create_achievement(self, db_session):
+    def test_create_achievement(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test creating an achievement with mixin."""
         achievement = TestAchievement(
             name="First Post",
@@ -54,7 +54,7 @@ class TestAchievementMixin:
         assert achievement.name == "First Post"
         assert achievement.description == "Create your first post"
 
-    def test_achievement_default_values(self, db_session):
+    def test_achievement_default_values(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test achievement default values."""
         achievement = TestAchievement(name="Test")
         db_session.add(achievement)
@@ -62,7 +62,7 @@ class TestAchievementMixin:
 
         assert achievement.created is not None
 
-    def test_achievement_with_icon(self, db_session):
+    def test_achievement_with_icon(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test achievement with icon."""
         achievement = TestAchievement(
             name="Gold Star",
@@ -73,7 +73,7 @@ class TestAchievementMixin:
 
         assert achievement.icon == "/images/badges/gold-star.png"
 
-    def test_achievement_optional_fields(self, db_session):
+    def test_achievement_optional_fields(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test achievement with optional fields as None."""
         achievement = TestAchievement(
             name="Basic Badge",
@@ -86,7 +86,7 @@ class TestAchievementMixin:
         assert achievement.description is None
         assert achievement.icon is None
 
-    def test_achievement_repr(self, db_session):
+    def test_achievement_repr(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test achievement string representation."""
         achievement = TestAchievement(name="Master Poster")
         db_session.add(achievement)

@@ -11,7 +11,7 @@ import json
 import xml.etree.ElementTree as ET
 from typing import Any
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 
 
 def xml_element_to_value(el: ET.Element) -> Any:
@@ -77,7 +77,7 @@ def _convert_array(el: ET.Element) -> list:
 
 def _convert_map(el: ET.Element) -> dict:
     """Convert a <map> element to a dict."""
-    result = {}
+    result: dict[str, Any] = {}
     for child in el.findall("value"):
         key = child.get("key")
         if key is None:
@@ -94,7 +94,7 @@ def _convert_map(el: ET.Element) -> dict:
 
 def _convert_object_element(el: ET.Element) -> dict:
     """Convert an <object> XML element to a dict (for embedding)."""
-    data = {}
+    data: dict[str, Any] = {}
     if el.get("id"):
         data["id"] = el.get("id")
     if el.get("class"):
@@ -140,7 +140,7 @@ def xml_file_to_dict(xml_path: str) -> dict:
     tree = ET.parse(xml_path)
     root = tree.getroot()
 
-    result = {"objects": []}
+    result: dict[str, Any] = {"objects": []}
 
     # Parse queries
     queries = []

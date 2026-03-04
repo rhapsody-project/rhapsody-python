@@ -1,5 +1,6 @@
 import logging
 import xml.etree.ElementTree as ElementTree
+from typing import Any
 
 from ..data_source import FileDataSource
 from ..models import ObjectDefinition, Property, Query
@@ -13,20 +14,20 @@ logger = logging.getLogger("rhapsody.datatools.xml")
 
 class XmlDataSource(FileDataSource):
     @property
-    def log(self):
+    def log(self) -> logging.Logger:
         return logger
 
-    def __init__(self, file=None):
+    def __init__(self, file: Any = None) -> None:
         super().__init__(file=file)
 
         #: The parsed <tt>XML</tt>.
-        self.xml = None
+        self.xml: ElementTree.Element | None = None
 
         #: The list of elements that have been processed.
-        self.processed_elements = list()
+        self.processed_elements: list[Any] = list()
 
         #: The list of elements that we failed to process.
-        self.failed_elements = list()
+        self.failed_elements: list[Any] = list()
 
         #: Any errors that occur when loading the XML file are moved into this
         #: error string.
@@ -53,8 +54,9 @@ class XmlDataSource(FileDataSource):
                 return ref
         return super().get_object_definition_reference(key)
 
-    def handle(self):
+    def handle(self) -> None:
         """Resolves all of the root-level ``<object>`` and ``<query>`` elements."""
+        assert self.xml is not None
         queries = self.xml.findall("./query")
         self.log.debug(
             f"Processing queries. Found {len(queries)} queries in: {self.file}"
@@ -76,7 +78,7 @@ class XmlDataSource(FileDataSource):
             self.queue(parsed_obj_def, resolved_obj)
             self.populator.save()
 
-    def prepare(self):
+    def prepare(self) -> None:
         self.log.info("Preparing data source.")
         if self.xml is not None:
             self.log.warning(
@@ -115,8 +117,9 @@ class XmlDataSource(FileDataSource):
 
         self.is_prepared = True
 
-    def find_object(self, id):
+    def find_object(self, id: Any) -> ObjectDefinition | None:
         """Find an object by id or name."""
+        assert self.xml is not None
         results = self.xml.findall(f'object[@id = "{id}"]')
         if isinstance(results, list) and len(results) >= 1:
             return parse_object(results[0])
@@ -127,7 +130,7 @@ class XmlDataSource(FileDataSource):
             return parse_object(results[0])
         return None
 
-    def resolve_property_query(self, property: Property):
+    def resolve_property_query(self, property: Property) -> Any:
         statement = property.query
         if statement is not None:
             if not property.prop_type:
@@ -144,7 +147,7 @@ class XmlDataSource(FileDataSource):
             return self.resolve_query(query)
         return None
 
-    def _parse(self):
+    def _parse(self) -> ElementTree.Element:
         """Parses the data source's raw file into XML for further processing."""
         self.log.info(f"Parsing data source XML from: {self.file}")
         xml = ElementTree.parse(self.file)

@@ -1,6 +1,7 @@
 """Base Endorsement model."""
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, String
 from sqlalchemy.dialects.postgresql import UUID
@@ -22,36 +23,36 @@ class EndorsementMixin:
     """
 
     @declared_attr
-    def uuid(cls):
+    def uuid(cls) -> Any:
         return Column(
             UUID(as_uuid=True), nullable=False, unique=True, index=True, default=uuid7
         )
 
     @declared_attr
-    def key(cls):
+    def key(cls) -> Any:
         return Column(
             String(16), nullable=False, unique=True, index=True, default=generate_key
         )
 
     @declared_attr
-    def user_id(cls):
+    def user_id(cls) -> Any:
         return Column(BigInteger, ForeignKey("users.id"), nullable=False, index=True)
 
     @declared_attr
-    def endorsed_id(cls):
+    def endorsed_id(cls) -> Any:
         """Polymorphic reference to the endorsed entity (stored as UUID)."""
         return Column(UUID(as_uuid=True), nullable=False, index=True)
 
     @declared_attr
-    def endorsed_type(cls):
+    def endorsed_type(cls) -> Any:
         return Column(String(100), nullable=False, index=True)
 
     @declared_attr
-    def date(cls):
+    def date(cls) -> Any:
         return Column(DateTime, nullable=False, default=datetime.utcnow)
 
     def __repr__(self) -> str:
-        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"
+        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"  # type: ignore[attr-defined]
 
 
 class Endorsement(EndorsementMixin):

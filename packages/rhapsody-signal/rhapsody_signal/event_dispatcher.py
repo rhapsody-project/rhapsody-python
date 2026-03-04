@@ -55,7 +55,7 @@ class EventDispatcher:
         dispatcher.dispatch(event, backends='redis')
     """
 
-    def __init__(self, default_backend: BackendInterface = None):
+    def __init__(self, default_backend: Optional[BackendInterface] = None):
         """
         Initialize the event dispatcher.
 
@@ -203,7 +203,7 @@ class EventDispatcher:
 
                 for event_class, listeners in subscribed_events.items():
                     if not isinstance(listeners, list):
-                        listeners = [listeners]
+                        listeners = [listeners]  # type: ignore[unreachable]
 
                     for listener in listeners:
                         if not callable(listener):
@@ -244,7 +244,7 @@ class EventDispatcher:
 
                 for event_class, listeners in subscribed_events.items():
                     if not isinstance(listeners, list):
-                        listeners = [listeners]
+                        listeners = [listeners]  # type: ignore[unreachable]
 
                     for listener in listeners:
                         if hasattr(listener, "__self__") and listener.__self__ is None:

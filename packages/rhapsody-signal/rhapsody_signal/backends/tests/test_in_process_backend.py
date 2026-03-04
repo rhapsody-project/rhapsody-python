@@ -17,12 +17,12 @@ class MockEvent(Event):
 class TestInProcessBackend:
     """Test cases for InProcessBackend."""
 
-    def test_init(self):
+    def test_init(self) -> None:
         """Test backend initialization."""
         backend = InProcessBackend()
         assert backend is not None
 
-    def test_add_listener(self):
+    def test_add_listener(self) -> None:
         """Test adding a listener."""
         backend = InProcessBackend()
         mock_listener = Mock()
@@ -32,7 +32,7 @@ class TestInProcessBackend:
         assert backend.has_listeners(MockEvent)
         assert mock_listener in backend.get_listeners(MockEvent)
 
-    def test_add_listener_with_priority(self):
+    def test_add_listener_with_priority(self) -> None:
         """Test adding listeners with different priorities."""
         backend = InProcessBackend()
         low_priority = Mock()
@@ -45,14 +45,14 @@ class TestInProcessBackend:
         assert listeners[0] == high_priority
         assert listeners[1] == low_priority
 
-    def test_add_listener_invalid(self):
+    def test_add_listener_invalid(self) -> None:
         """Test adding invalid listener raises error."""
         backend = InProcessBackend()
 
         with pytest.raises(ValueError, match="Listener must be callable"):
-            backend.add_listener(MockEvent, "not_callable")
+            backend.add_listener(MockEvent, "not_callable")  # type: ignore[arg-type]
 
-    def test_remove_listener(self):
+    def test_remove_listener(self) -> None:
         """Test removing a listener."""
         backend = InProcessBackend()
         mock_listener = Mock()
@@ -63,7 +63,7 @@ class TestInProcessBackend:
         backend.remove_listener(MockEvent, mock_listener)
         assert not backend.has_listeners(MockEvent)
 
-    def test_remove_listener_multiple_instances(self):
+    def test_remove_listener_multiple_instances(self) -> None:
         """Test removing listener that was added multiple times."""
         backend = InProcessBackend()
         mock_listener = Mock()
@@ -78,7 +78,7 @@ class TestInProcessBackend:
         backend.remove_listener(MockEvent, mock_listener)
         assert not backend.has_listeners(MockEvent)
 
-    def test_get_listeners(self):
+    def test_get_listeners(self) -> None:
         """Test getting listeners for an event."""
         backend = InProcessBackend()
         mock_listener1 = Mock()
@@ -92,14 +92,14 @@ class TestInProcessBackend:
         assert listeners[0] == mock_listener2  # Higher priority first
         assert listeners[1] == mock_listener1  # Lower priority second
 
-    def test_get_listeners_no_listeners(self):
+    def test_get_listeners_no_listeners(self) -> None:
         """Test getting listeners when none exist."""
         backend = InProcessBackend()
 
         listeners = backend.get_listeners(MockEvent)
         assert listeners == []
 
-    def test_has_listeners(self):
+    def test_has_listeners(self) -> None:
         """Test checking if event has listeners."""
         backend = InProcessBackend()
 
@@ -115,7 +115,7 @@ class TestInProcessBackend:
         backend.remove_listener(MockEvent, mock_listener)
         assert not backend.has_listeners(MockEvent)
 
-    def test_dispatch_event(self):
+    def test_dispatch_event(self) -> None:
         """Test dispatching an event."""
         backend = InProcessBackend()
         mock_listener = Mock()
@@ -127,7 +127,7 @@ class TestInProcessBackend:
         mock_listener.assert_called_once_with(event)
         assert result == event
 
-    def test_dispatch_event_no_listeners(self):
+    def test_dispatch_event_no_listeners(self) -> None:
         """Test dispatching an event with no listeners."""
         backend = InProcessBackend()
         event = MockEvent()
@@ -136,21 +136,21 @@ class TestInProcessBackend:
 
         assert result == event
 
-    def test_dispatch_invalid_event(self):
+    def test_dispatch_invalid_event(self) -> None:
         """Test dispatching invalid event raises error."""
         backend = InProcessBackend()
 
         with pytest.raises(ValueError, match="Event must be an instance of Event"):
-            backend.dispatch("invalid")
+            backend.dispatch("invalid")  # type: ignore[arg-type]
 
-    def test_event_propagation_stop(self):
+    def test_event_propagation_stop(self) -> None:
         """Test that event propagation can be stopped."""
         backend = InProcessBackend()
 
-        def first_listener(event):
+        def first_listener(event: Event) -> None:
             event.stop_propagation()
 
-        def second_listener(event):
+        def second_listener(event: Event) -> None:
             # This should not be called
             assert False, "Second listener should not be called"
 
@@ -162,14 +162,14 @@ class TestInProcessBackend:
 
         assert result.is_propagation_stopped()
 
-    def test_dispatch_with_exception(self):
+    def test_dispatch_with_exception(self) -> None:
         """Test that exceptions in listeners don't stop other listeners."""
         backend = InProcessBackend()
 
-        def failing_listener(event):
+        def failing_listener(event: Event) -> None:
             raise Exception("Listener failed")
 
-        def working_listener(event):
+        def working_listener(event: Event) -> None:
             event.set_data("processed", True)
 
         backend.add_listener(MockEvent, failing_listener, priority=10)
@@ -181,7 +181,7 @@ class TestInProcessBackend:
         # Both listeners should be called despite the exception
         assert result.get_data("processed") is True
 
-    def test_clear_listeners(self):
+    def test_clear_listeners(self) -> None:
         """Test clearing listeners for a specific event."""
         backend = InProcessBackend()
         mock_listener = Mock()
@@ -192,7 +192,7 @@ class TestInProcessBackend:
         backend.clear_listeners(MockEvent)
         assert not backend.has_listeners(MockEvent)
 
-    def test_clear_all_listeners(self):
+    def test_clear_all_listeners(self) -> None:
         """Test clearing all listeners."""
         backend = InProcessBackend()
         mock_listener1 = Mock()
@@ -209,7 +209,7 @@ class TestInProcessBackend:
         assert not backend.has_listeners(MockEvent)
         assert not backend.has_listeners(Event)
 
-    def test_get_listener_count(self):
+    def test_get_listener_count(self) -> None:
         """Test getting listener count."""
         backend = InProcessBackend()
         mock_listener1 = Mock()
@@ -223,7 +223,7 @@ class TestInProcessBackend:
         backend.add_listener(MockEvent, mock_listener2)
         assert backend.get_listener_count(MockEvent) == 2
 
-    def test_get_all_event_classes(self):
+    def test_get_all_event_classes(self) -> None:
         """Test getting all event classes with listeners."""
         backend = InProcessBackend()
         mock_listener = Mock()
@@ -240,16 +240,16 @@ class TestInProcessBackend:
         assert Event in event_classes
         assert len(event_classes) == 2
 
-    def test_priority_ordering(self):
+    def test_priority_ordering(self) -> None:
         """Test that listeners are properly ordered by priority."""
         backend = InProcessBackend()
 
         # Create listeners with different priorities
-        listeners = []
+        listeners: list = []
         for i in range(5):
 
-            def create_listener(index):
-                def listener(event):
+            def create_listener(index: int):  # type: ignore[no-untyped-def]
+                def listener(event: Event) -> None:
                     listeners.append(index)
 
                 return listener
@@ -263,7 +263,7 @@ class TestInProcessBackend:
         # Check that listeners were called in priority order (highest first)
         assert listeners == [4, 3, 2, 1, 0]
 
-    def test_negative_priority(self):
+    def test_negative_priority(self) -> None:
         """Test that negative priorities work correctly."""
         backend = InProcessBackend()
         mock_listener1 = Mock()

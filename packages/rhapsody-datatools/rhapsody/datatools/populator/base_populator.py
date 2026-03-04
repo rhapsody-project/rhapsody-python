@@ -1,5 +1,6 @@
 import logging
 from collections import deque
+from typing import Any
 
 from ..cache import Cache
 from ..data_source import DataSource
@@ -11,12 +12,12 @@ logger = logging.getLogger("rhapsody.datatools")
 class BasePopulator:
     """A base populator class that defines common behavior for all populators."""
 
-    def __init__(self, data_sources: list | None = None):
+    def __init__(self, data_sources: list | None = None) -> None:
         self.batch_size = 50
 
         #: The collection of data sources that this populator knows about and is
         #: able to prepare and process.
-        self.data_sources = list()
+        self.data_sources: list[DataSource] = list()
 
         #: The cache of instantiated objects. This cache contains all objects
         #: that have been instantiated from ``ObjectDefinitions`` mapped by the
@@ -27,15 +28,15 @@ class BasePopulator:
         #: has already begun on them. Once an object is fully processed (i.e.
         #: resolved), it is removed from the ``in_flight`` map. Only objects
         #: with IDs are added to this map.
-        self.in_flight = dict()
+        self.in_flight: dict[Any, Any] = dict()
 
         #: A collection of ``ObjectDefinition`` and ``ObjectDefinition``
         #: instance pairs, indexed by the object definition's ID.
-        self.persisted_pairs = dict()
+        self.persisted_pairs: dict[Any, Any] = dict()
 
         #: A queue of ``ObjectDefinition`` and instantiated object pairs waiting
         #: to be saved.
-        self.queue = deque()
+        self.queue: deque[Any] = deque()
 
         #: Add each data source to the populator, assigning the populator
         #: reference to the data source so there can be bidirectional
@@ -44,23 +45,23 @@ class BasePopulator:
             self.add_data_source(data_source)
 
     @property
-    def log(self):
+    def log(self) -> logging.Logger:
         return logger
 
-    def add_data_source(self, data_source: DataSource):
+    def add_data_source(self, data_source: DataSource) -> None:
         """Add a data source to the list of data sources"""
         data_source.populator = self
         self.data_sources.append(data_source)
 
-    def add_data_sources(self, data_sources: list):
+    def add_data_sources(self, data_sources: list) -> None:
         """Add multiple data sources to this populator's list of data sources."""
         for data_source in data_sources:
             self.add_data_source(data_source)
 
-    def configure(self):
+    def configure(self) -> None:
         return None
 
-    def lookup(self, obj_id):
+    def lookup(self, obj_id: Any) -> Any:
         """Returns a ``ObjectDefinition`` by its ``obj_id``.
 
         A ``ObjectDefinition`` is retrieved either from the cache or one of the other
@@ -112,7 +113,9 @@ class BasePopulator:
                 return obj
         return None
 
-    def mark_as_persisted(self, persisted_id, object_definition, persisted_instance):
+    def mark_as_persisted(
+        self, persisted_id: Any, object_definition: Any, persisted_instance: Any
+    ) -> None:
         """Marks an instance of an ``ObjectDefinition`` as persisted.
 
         Updates an the ``persisted_id`` on an ``ObjectDefinition`` and adds the
@@ -129,12 +132,12 @@ class BasePopulator:
         index = object_definition.id
         self.persisted_pairs[index] = (object_definition, persisted_instance)
 
-    def query(self, query: Query):
+    def query(self, query: Query) -> Any:
         raise NotImplementedError(
             f"{type(self).__name__} must implement query(query: Query)."
         )
 
-    def run(self):
+    def run(self) -> None:
         """Runs the populator, preparing and processing all data sources."""
         if not self.data_sources:
             #: Nothing to do.

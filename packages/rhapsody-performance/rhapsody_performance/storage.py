@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import cProfile
 import os
 import pathlib
 from dataclasses import dataclass
@@ -8,7 +9,7 @@ from typing import Protocol
 
 
 class ProfileStore(Protocol):
-    def save(self, profile, name: str) -> str | None: ...
+    def save(self, profile: cProfile.Profile | None, name: str) -> str | None: ...
 
 
 @dataclass
@@ -17,7 +18,7 @@ class FileProfileStore:
     prefix: str = "profile"
     suffix: str = ".prof"
 
-    def save(self, profile, name: str) -> str | None:
+    def save(self, profile: cProfile.Profile | None, name: str) -> str | None:
         if profile is None:
             return None
         output_path = pathlib.Path(self.output_dir)
@@ -33,5 +34,5 @@ class FileProfileStore:
 
 
 class NullProfileStore:
-    def save(self, profile, name: str) -> str | None:
+    def save(self, profile: cProfile.Profile | None, name: str) -> str | None:
         return None

@@ -15,7 +15,7 @@ class HelloWorldObject:
         self.subject = None
 
 
-def test_is_valid():
+def test_is_valid() -> None:
     xml = '<object class="my.test.Clazz" />'
     element = ElementTree.fromstring(xml)
 
@@ -26,7 +26,7 @@ def test_is_valid():
         pytest.fail(f"Failed to validated XML: {element}")
 
 
-def test_is_valid_parent_and_ref():
+def test_is_valid_parent_and_ref() -> None:
     xml = '<object parent="MyParent" ref="ThatOtherClass" />'
     element = ElementTree.fromstring(xml)
     parser = ObjectDefinitionParser()
@@ -35,7 +35,7 @@ def test_is_valid_parent_and_ref():
         parser.is_valid(element)
 
 
-def test_is_valid_no_class_no_ref():
+def test_is_valid_no_class_no_ref() -> None:
     xml = "<object />"
     element = ElementTree.fromstring(xml)
     parser = ObjectDefinitionParser()
@@ -44,7 +44,7 @@ def test_is_valid_no_class_no_ref():
         parser.is_valid(element)
 
 
-def test_is_valid_non_object_element():
+def test_is_valid_non_object_element() -> None:
     xml = "<notanobject />"
     element = ElementTree.fromstring(xml)
     parser = ObjectDefinitionParser()
@@ -53,67 +53,14 @@ def test_is_valid_non_object_element():
         parser.is_valid(element)
 
 
-def test_is_valid_none():
+def test_is_valid_none() -> None:
     parser = ObjectDefinitionParser()
 
     with pytest.raises(TypeError):
         parser.is_valid(None)
 
 
-# def testApplyAttributes():
-#     // NOTE: This XML is actually invalid, we're using it solely to make sure we're getting all possible attributes correctly!
-#     xml = '<object abstract="true" class="My\Class\Object" id="myobj" parent="myparent" ref="myref" transient="true" />'
-
-#     $metadata = new ObjectMetadata()
-#     parser = ObjectDefinitionParser()
-#     element = ElementTree.fromstring(xml)
-#     parser.parseAttributes(element)
-
-#     parser.applyAttributes($metadata)
-
-#     assert Equals('My\Class\Object', $metadata->getClassName())
-#     assert Equals('myobj', $metadata->getName())
-#     assert Equals('myparent', $metadata->getParentRef())
-#     assert Equals('myref', $metadata->getRef('ref'))
-#     assert True($metadata->isAbstract())
-#     assert True($metadata->isTransient())
-
-
-# def testApplyAttributeAbstract():
-#     // NOTE: This XML is actually invalid, we're using it solely to make sure we're getting all possible attributes correctly!
-#     $xml = '<object abstract="true" />'
-
-#     $metadata = new ObjectMetadata()
-#     parser = ObjectDefinitionParser()
-#     element = ElementTree.fromstring(xml)
-
-#     parser.parseAttributes(element)
-#     parser.applyAttributes($metadata)
-
-#     assert Equals(1, count(parser.get_attributes()))
-#     assert Equals('true', parser.get_attribute('abstract'))
-#     assert True($metadata->isAbstract())
-
-
-# def testGet_attributes():
-#     // NOTE: This XML is actually invalid, we're using it solely to make sure we're getting all possible attributes correctly!
-#     $xml = '<object abstract="true" class="My\Class\Object" id="myobj" parent="myparent" ref="myref" transient="true" />'
-
-#     parser = ObjectDefinitionParser()
-#     element = ElementTree.fromstring(xml)
-#     parser.parseAttributes(element)
-
-#     $attrs = parser.get_attributes()
-#     assert Equals(6, count($attrs))
-#     assert Equals('true', $attrs['abstract'])
-#     assert Equals('My\Class\Object', $attrs['class'])
-#     assert Equals('myobj', $attrs['name'])
-#     assert Equals('myparent', $attrs['parent'])
-#     assert Equals('myref', $attrs['ref'])
-#     assert Equals('true', $attrs['transient'])
-
-
-def testget_boolean_attribute():
+def testget_boolean_attribute() -> None:
     parser = ObjectDefinitionParser()
     parser.set_attributes(dict(abstract="true"))
 
@@ -123,7 +70,7 @@ def testget_boolean_attribute():
     assert actual is True
 
 
-def test_parse():
+def test_parse() -> None:
     class_name = fqcn(HelloWorldObject)
     xml = f"""
 <object id="myobj" class="{class_name}" transient="true">

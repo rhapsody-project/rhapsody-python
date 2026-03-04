@@ -143,11 +143,15 @@ def test_create_complete_audit_workflow() -> None:
     assert audit.name == "User login"
     assert audit.username == "john_doe"
     assert audit.ip == "192.168.1.1"
+    assert audit.context is not None
     assert audit.context.type == "User"  # context.type should be "User"
     assert audit.context.group == "authentication"
+    assert audit.message is not None
     assert audit.message.text == "User logged in successfully"
+    assert audit.subject is not None
     assert audit.subject.id == "user_123"
     assert audit.subject.type == "User"
+    assert audit.subject.data is not None
     assert audit.subject.data["email"] == "john@example.com"
 
 
@@ -175,7 +179,7 @@ def test_audit_validation_errors() -> None:
     """Test that audit validation works correctly."""
     # Test that name is required
     with pytest.raises(ValueError):
-        Audit()  # Missing required name field
+        Audit(name=None)  # type: ignore[arg-type]  # Missing required name field
 
 
 def test_audit_context_workflow() -> None:
@@ -220,4 +224,5 @@ def test_audit_subject_workflow() -> None:
     assert audit.subject is not None
     assert audit.subject.id == "test_id"
     assert audit.subject.type == "TestType"
+    assert audit.subject.data is not None
     assert audit.subject.data["key"] == "value"

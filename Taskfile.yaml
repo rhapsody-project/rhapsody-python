@@ -33,11 +33,21 @@ tasks:
     # ── CI ────────────────────────────────────────────────────────────────────
 
     ci:
-        desc: Run full CI pipeline (format check, flake8, tests with coverage)
+        desc: Run full CI pipeline matching the GitHub Actions workflow
         cmds:
+            # Job: lint (mirrors the lint job — format check + flake8)
             - task: format:check
             - task: lint:flake8
+            # Job: test (mirrors the test job)
             - task: test:cov
+            # Job: typecheck (mirrors continue-on-error: true — non-blocking)
+            - task: ci:typecheck
+
+    ci:typecheck:
+        desc: Run mypy across all packages (informational — non-blocking)
+        ignore_error: true
+        cmds:
+            - task: lint:mypy
 
     # ── Utilities ─────────────────────────────────────────────────────────────
 

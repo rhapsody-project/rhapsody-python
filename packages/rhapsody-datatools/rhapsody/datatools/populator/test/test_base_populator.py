@@ -1,4 +1,5 @@
 from collections import deque
+from typing import Any
 
 import pytest
 
@@ -12,16 +13,16 @@ class SimpleObject:
 
 
 @pytest.fixture
-def noop_data_source():
+def noop_data_source() -> NoOpDataSource:
     return NoOpDataSource()
 
 
 @pytest.fixture
-def populator(noop_data_source):
+def populator(noop_data_source: NoOpDataSource) -> BasePopulator:
     return BasePopulator(data_sources=[noop_data_source])
 
 
-def test_new_populator(noop_data_source):
+def test_new_populator(noop_data_source: NoOpDataSource) -> None:
     actual = BasePopulator(data_sources=[noop_data_source])
 
     assert actual.batch_size == 50
@@ -31,7 +32,7 @@ def test_new_populator(noop_data_source):
     assert len(actual.data_sources) == 1
 
 
-def test_new_populator_without_data_sources():
+def test_new_populator_without_data_sources() -> None:
     actual = BasePopulator()
 
     assert actual.batch_size == 50
@@ -41,7 +42,9 @@ def test_new_populator_without_data_sources():
     assert len(actual.data_sources) == 0
 
 
-def test_run(mocker, populator, noop_data_source):
+def test_run(
+    mocker: Any, populator: BasePopulator, noop_data_source: NoOpDataSource
+) -> None:
     prepare_spy = mocker.spy(noop_data_source, "prepare")
     handle_spy = mocker.spy(noop_data_source, "handle")
 

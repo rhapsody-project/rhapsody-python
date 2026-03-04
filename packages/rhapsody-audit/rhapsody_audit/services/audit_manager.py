@@ -63,7 +63,7 @@ class RhapsodyAuditManagerBase(AuditManagerInterface):
     def __init__(
         self,
         repository: Optional[AuditRepository] = None,
-        audit_model: Type[AuditModelT] = Audit,
+        audit_model: Type[AuditModelT] = Audit,  # type: ignore[assignment]
     ) -> None:
         self.repository = repository
         self.audit_model = audit_model
@@ -77,7 +77,7 @@ class RhapsodyAuditManagerBase(AuditManagerInterface):
 
     def _create_audit_instance(self, name: str) -> Any:
         try:
-            return self.audit_model(name=name)
+            return self.audit_model(name=name)  # type: ignore[call-arg]
         except TypeError:
             audit = self.audit_model()
             if hasattr(audit, "name"):

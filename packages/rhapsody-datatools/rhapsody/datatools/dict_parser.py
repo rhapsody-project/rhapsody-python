@@ -184,7 +184,7 @@ def _normalize_property(data: dict) -> dict:
     :return: A normalized property dict in standard format.
     """
     if not isinstance(data, dict):
-        return data
+        return data  # type: ignore[unreachable]
 
     keys = set(data.keys())
 
@@ -217,7 +217,7 @@ def _normalize_property_list(properties: list) -> list:
     :return: A list of normalized property dicts in standard format.
     """
     if not isinstance(properties, list):
-        return properties
+        return properties  # type: ignore[unreachable]
     return [_normalize_property(p) for p in properties]
 
 
@@ -305,7 +305,7 @@ def _schema_to_property(schema: PropertySchema) -> Property:
 
     value = _resolve_value(schema.value, schema.type)
     if value is not None and prop_type is None:
-        prop_type = type(value)
+        prop_type = type(value)  # type: ignore[assignment]
 
     field = None
     if schema.field is not None:
@@ -399,7 +399,7 @@ def parse_array(data: list) -> list:
     if not isinstance(data, list):
         raise TypeError(f"Expected a list for array, got {type(data).__name__}")
 
-    result = []
+    result: list[Any] = []
     for item in data:
         if isinstance(item, dict) and "object" in item:
             result.append(parse_object(item["object"], implicit=True))
@@ -425,7 +425,7 @@ def parse_map(data: dict) -> dict:
     if not isinstance(data, dict):
         raise TypeError(f"Expected a dict for map, got {type(data).__name__}")
 
-    result = {}
+    result: dict[Any, Any] = {}
     for key, value in data.items():
         if isinstance(value, dict) and "object" in value:
             result[key] = parse_object(value["object"], implicit=True)
@@ -450,7 +450,7 @@ def parse_query(data: dict) -> Optional[Query]:
     :return: A ``Query`` instance or ``None``.
     """
     if not isinstance(data, dict):
-        return None
+        return None  # type: ignore[unreachable]
 
     schema = QuerySchema.model_validate(data)
     return Query(

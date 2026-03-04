@@ -11,14 +11,14 @@ from rhapsody_social.models.endorsement import EndorsementMixin
 Base = declarative_base()
 
 
-class TestEndorsement(EndorsementMixin, Base):
+class TestEndorsement(EndorsementMixin, Base):  # type: ignore[misc,valid-type]
     """Test implementation of EndorsementMixin."""
 
     __tablename__ = "test_endorsements"
 
 
 @pytest.fixture(scope="function")
-def db_engine():
+def db_engine():  # type: ignore[no-untyped-def]
     """Create an in-memory SQLite engine for testing."""
     engine = create_engine(
         "sqlite:///:memory:",
@@ -30,7 +30,7 @@ def db_engine():
 
 
 @pytest.fixture(scope="function")
-def db_session(db_engine):
+def db_session(db_engine):  # type: ignore[no-untyped-def]
     """Create a test database session."""
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=db_engine)
     session = SessionLocal()
@@ -43,7 +43,7 @@ def db_session(db_engine):
 class TestEndorsementMixin:
     """Tests for EndorsementMixin."""
 
-    def test_create_endorsement(self, db_session):
+    def test_create_endorsement(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test creating an endorsement with mixin."""
         user_id = uuid.uuid4()
         endorsed_id = uuid.uuid4()
@@ -60,7 +60,7 @@ class TestEndorsementMixin:
         assert endorsement.endorsed_id == endorsed_id
         assert endorsement.endorsed_type == "activity"
 
-    def test_endorsement_default_values(self, db_session):
+    def test_endorsement_default_values(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test endorsement default values."""
         user_id = uuid.uuid4()
         endorsed_id = uuid.uuid4()
@@ -74,7 +74,7 @@ class TestEndorsementMixin:
 
         assert endorsement.date is not None
 
-    def test_endorsement_different_types(self, db_session):
+    def test_endorsement_different_types(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test endorsements for different content types."""
         user_id = uuid.uuid4()
 
@@ -95,7 +95,7 @@ class TestEndorsementMixin:
         assert activity_endorsement.endorsed_type == "activity"
         assert comment_endorsement.endorsed_type == "comment"
 
-    def test_endorsement_repr(self, db_session):
+    def test_endorsement_repr(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test endorsement string representation."""
         user_id = uuid.uuid4()
         endorsed_id = uuid.uuid4()

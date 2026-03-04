@@ -18,24 +18,24 @@ TEST_RUNTIME_RESOLUTION_DATA_FILE = "test/xml/test-runtime-resolution.xml"
 
 
 @pytest.fixture
-def inmemory_populator():
+def inmemory_populator() -> InMemoryPopulator:
     return InMemoryPopulator()
 
 
 @pytest.fixture
-def noop_populator():
+def noop_populator() -> NoopPopulator:
     return NoopPopulator()
 
 
 @pytest.fixture
-def data_source(noop_populator):
+def data_source(noop_populator: NoopPopulator) -> XmlDataSource:
     file_resource = get_resource(TEST_DATA_FILE)
     data_source = XmlDataSource(file=file_resource)
     data_source.populator = noop_populator
     return data_source
 
 
-def get_resource(file: str):
+def get_resource(file: str) -> str:
     """Returns the path to  the resource file.
 
     :param file: The name of the file.
@@ -45,7 +45,7 @@ def get_resource(file: str):
     return os.path.realpath(os.path.join(resources_dir, file))
 
 
-def test_new_xml_data_source():
+def test_new_xml_data_source() -> None:
     resource = get_resource(TEST_DATA_FILE)
     data_source = XmlDataSource(file=resource)
 
@@ -54,7 +54,7 @@ def test_new_xml_data_source():
     assert data_source.file == resource
 
 
-def test_prepare(data_source):
+def test_prepare(data_source: XmlDataSource) -> None:
     data_source.prepare()
 
     assert data_source.xml is not None
@@ -66,7 +66,7 @@ def test_prepare(data_source):
     assert data_source.contains("jane smith") is True
 
 
-def test_find_object(data_source):
+def test_find_object(data_source: XmlDataSource) -> None:
     person_class = fqcn(MockPerson)
     employee_class = fqcn(MockEmployee)
     xml = f"""
@@ -91,7 +91,9 @@ def test_find_object(data_source):
     assert actual.get_property("name").value == "John Smith"
 
 
-def test_process(data_source, inmemory_populator: InMemoryPopulator):
+def test_process(
+    data_source: XmlDataSource, inmemory_populator: InMemoryPopulator
+) -> None:
     data_source.populator = inmemory_populator
     data_source.process()
 
@@ -130,13 +132,15 @@ def test_process(data_source, inmemory_populator: InMemoryPopulator):
     assert actual[1] == inmemory_populator.memory_store[actual[0].persisted_id]
 
 
-def test_process_runtime_resolution_features(inmemory_populator: InMemoryPopulator):
+def test_process_runtime_resolution_features(
+    inmemory_populator: InMemoryPopulator,
+) -> None:
     resource = get_resource(TEST_RUNTIME_RESOLUTION_DATA_FILE)
     data_source = XmlDataSource(file=resource)
     data_source.populator = inmemory_populator
 
     captain = MockPerson()
-    captain.name = "Captain"
+    captain.name = "Captain"  # type: ignore[assignment]
     inmemory_populator.queries["owner-query"] = captain
 
     data_source.process()

@@ -3,13 +3,13 @@ import pytest
 from ..cache import Cache
 
 
-def test_add():
+def test_add() -> None:
     cache = Cache()
     cache.add("foo", object())
     assert cache.count() == 1
 
 
-def test_add_raises_an_error_if_overwrite_is_false():
+def test_add_raises_an_error_if_overwrite_is_false() -> None:
     cache = Cache()
     cache.add("foo", object())
 
@@ -17,7 +17,7 @@ def test_add_raises_an_error_if_overwrite_is_false():
         cache.add("foo", "bar", overwrite=False)
 
 
-def test_contains():
+def test_contains() -> None:
     cache = Cache()
     assert "foo" not in cache
 
@@ -25,7 +25,7 @@ def test_contains():
     assert "foo" in cache
 
 
-def test_count():
+def test_count() -> None:
     cache = Cache()
 
     cache.add("foo", object())
@@ -41,7 +41,7 @@ def test_count():
     assert len(cache) == 3
 
 
-def test_get():
+def test_get() -> None:
     cache = Cache()
     expected = object()
 
@@ -49,7 +49,7 @@ def test_get():
     assert cache.get("foo") == expected
 
 
-def test_has():
+def test_has() -> None:
     cache = Cache()
     expected = object()
 

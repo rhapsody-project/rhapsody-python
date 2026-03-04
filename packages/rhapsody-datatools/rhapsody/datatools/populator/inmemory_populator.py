@@ -1,3 +1,5 @@
+from typing import Any
+
 from ..models import Query
 from .base_populator import BasePopulator
 
@@ -9,11 +11,11 @@ class InMemoryPopulator(BasePopulator):
     necessarily make changes to a persistent store.
     """
 
-    def __init__(self, data_sources: list | None = None):
+    def __init__(self, data_sources: list | None = None) -> None:
         super().__init__(data_sources=data_sources)
 
         #: The in-memory storage location of all items that have been persisted.
-        self.memory_store = list()
+        self.memory_store: list[Any] = list()
 
         #: For ``InMemoryPopulators`` we don't really have a query-language,
         #: furthermore if an ``InMemoryPopulator`` is designed to be a drop-in
@@ -23,9 +25,9 @@ class InMemoryPopulator(BasePopulator):
         #: have to configure a list of known queries with their results ahead of
         #: time, where a map's key is the query statement and the value the
         #: result to be returned. [SWQ]
-        self.queries = dict()
+        self.queries: dict[Any, Any] = dict()
 
-    def query(self, query: Query):
+    def query(self, query: Query) -> Any:
         """Returns the result of a query.
 
         For ``InMemoryPopulators`` we don't really have a query-language,
@@ -41,7 +43,7 @@ class InMemoryPopulator(BasePopulator):
                 return result
         return None
 
-    def save(self):
+    def save(self) -> None:
         try:
             if len(self.queue) <= 0:
                 self.log.debug("Queue is empty. No objects to persist.")

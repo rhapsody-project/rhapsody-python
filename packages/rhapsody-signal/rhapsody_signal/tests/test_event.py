@@ -2,30 +2,32 @@
 Tests for the Event class.
 """
 
+from typing import Any, Dict
+
 import pytest
 
 from ..event import Event
 
 
 @pytest.fixture
-def sample_data():
+def sample_data() -> Dict[str, Any]:
     """Sample data for testing events."""
     return {"key1": "value1", "key2": "value2"}
 
 
 @pytest.fixture
-def event_with_data(sample_data):
+def event_with_data(sample_data: Dict[str, Any]) -> Event:
     """Event instance with sample data."""
     return Event(sample_data)
 
 
 @pytest.fixture
-def empty_event():
+def empty_event() -> Event:
     """Empty event instance."""
     return Event()
 
 
-def test_init_with_data(event_with_data, sample_data):
+def test_init_with_data(event_with_data: Event, sample_data: Dict[str, Any]) -> None:
     """Test Event initialization with data."""
     assert event_with_data.data == sample_data
     assert event_with_data.get_data("key1") == "value1"
@@ -33,24 +35,24 @@ def test_init_with_data(event_with_data, sample_data):
     assert not event_with_data.is_propagation_stopped()
 
 
-def test_init_without_data(empty_event):
+def test_init_without_data(empty_event: Event) -> None:
     """Test Event initialization without data."""
     assert empty_event.data == {}
     assert not empty_event.is_propagation_stopped()
 
 
-def test_set_and_get_data(empty_event):
+def test_set_and_get_data(empty_event: Event) -> None:
     """Test setting and getting data values."""
     empty_event.set_data("new_key", "new_value")
     assert empty_event.get_data("new_key") == "new_value"
 
 
-def test_get_data_with_default(empty_event):
+def test_get_data_with_default(empty_event: Event) -> None:
     """Test getting data with default value."""
     assert empty_event.get_data("nonexistent", "default") == "default"
 
 
-def test_stop_propagation(empty_event):
+def test_stop_propagation(empty_event: Event) -> None:
     """Test stopping event propagation."""
     assert not empty_event.is_propagation_stopped()
 
@@ -58,7 +60,7 @@ def test_stop_propagation(empty_event):
     assert empty_event.is_propagation_stopped()
 
 
-def test_data_immutability(event_with_data):
+def test_data_immutability(event_with_data: Event) -> None:
     """Test that event.data returns a copy."""
     original_data = event_with_data.data
     returned_data = event_with_data.data
@@ -72,7 +74,7 @@ def test_data_immutability(event_with_data):
     assert "new_key" not in event_with_data.data
 
 
-def test_string_representation(event_with_data):
+def test_string_representation(event_with_data: Event) -> None:
     """Test string representation of events."""
     str_repr = str(event_with_data)
     assert "Event" in str_repr
@@ -80,7 +82,7 @@ def test_string_representation(event_with_data):
     assert "value1" in str_repr
 
 
-def test_repr_representation(event_with_data):
+def test_repr_representation(event_with_data: Event) -> None:
     """Test detailed string representation of events."""
     repr_str = repr(event_with_data)
     assert "Event" in repr_str

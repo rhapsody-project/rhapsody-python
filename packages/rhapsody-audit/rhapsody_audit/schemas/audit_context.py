@@ -117,7 +117,7 @@ class AuthenticationAuditContext(AuditContext):
         cls,
         event: Any,
         data: Optional[dict[str, Any]] = None,
-    ) -> "AuthenticationAuditContext":
+    ) -> "AuditContext":
         """Create an authentication audit context from an event."""
         return cls.from_object(event, group=cls.SECURITY_GROUP, data=data)
 
@@ -158,7 +158,7 @@ class AuthenticationFailureAuditContext(AuditContext):
                 exception.__traceback__,
             )
         )
-        return cls(
+        return cls(  # type: ignore[call-arg]
             object_type=type(source).__name__,
             group=cls.SECURITY_GROUP,
             data=data,
@@ -198,7 +198,7 @@ class ErrorAuditContext(AuditContext):
                 exception.__traceback__,
             )
         )
-        return cls(
+        return cls(  # type: ignore[call-arg]
             object_type=type(exception).__name__,
             group=cls.ERROR_GROUP,
             data=data,

@@ -15,12 +15,12 @@ class MockComment:
 
     def __init__(
         self,
-        id: uuid.UUID = None,
+        id: Optional[uuid.UUID] = None,
         text: str = "Test comment",
-        user_id: uuid.UUID = None,
-        parent_id: uuid.UUID = None,
+        user_id: Optional[uuid.UUID] = None,
+        parent_id: Optional[uuid.UUID] = None,
         endorsement_count: int = 0,
-        created: datetime = None,
+        created: Optional[datetime] = None,
     ):
         self._id = id or uuid.uuid4()
         self._text = text
@@ -57,7 +57,7 @@ class MockComment:
 class MockCommentable:
     """Mock implementation of CommentableInterface."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._comments: List[MockComment] = []
 
     @property
@@ -71,12 +71,12 @@ class MockCommentable:
 class TestCommentInterface:
     """Tests for CommentInterface protocol."""
 
-    def test_comment_implements_protocol(self):
+    def test_comment_implements_protocol(self) -> None:
         """Test that MockComment implements the protocol."""
         comment = MockComment()
         assert isinstance(comment, CommentInterface)
 
-    def test_comment_has_required_properties(self):
+    def test_comment_has_required_properties(self) -> None:
         """Test that comment has all required properties."""
         comment_id = uuid.uuid4()
         user_id = uuid.uuid4()
@@ -99,7 +99,7 @@ class TestCommentInterface:
         assert comment.endorsement_count == 10
         assert comment.created == now
 
-    def test_comment_parent_optional(self):
+    def test_comment_parent_optional(self) -> None:
         """Test that parent_id is optional (for top-level comments)."""
         comment = MockComment(parent_id=None)
         assert comment.parent_id is None
@@ -108,17 +108,17 @@ class TestCommentInterface:
 class TestCommentableInterface:
     """Tests for CommentableInterface protocol."""
 
-    def test_commentable_implements_protocol(self):
+    def test_commentable_implements_protocol(self) -> None:
         """Test that MockCommentable implements the protocol."""
         commentable = MockCommentable()
-        assert isinstance(commentable, CommentableInterface)
+        assert isinstance(commentable, CommentableInterface)  # type: ignore[unreachable]
 
-    def test_commentable_starts_empty(self):
+    def test_commentable_starts_empty(self) -> None:
         """Test that commentable starts with no comments."""
         commentable = MockCommentable()
         assert commentable.comments == []
 
-    def test_add_comment(self):
+    def test_add_comment(self) -> None:
         """Test adding a comment to a commentable."""
         commentable = MockCommentable()
         comment = MockComment(text="First comment")
@@ -128,7 +128,7 @@ class TestCommentableInterface:
         assert len(commentable.comments) == 1
         assert commentable.comments[0].text == "First comment"
 
-    def test_add_multiple_comments(self):
+    def test_add_multiple_comments(self) -> None:
         """Test adding multiple comments."""
         commentable = MockCommentable()
         comment1 = MockComment(text="First")

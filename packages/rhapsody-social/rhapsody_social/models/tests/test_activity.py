@@ -11,14 +11,14 @@ from rhapsody_social.models.activity import ActivityMixin
 Base = declarative_base()
 
 
-class TestActivity(ActivityMixin, Base):
+class TestActivity(ActivityMixin, Base):  # type: ignore[misc,valid-type]
     """Test implementation of ActivityMixin."""
 
     __tablename__ = "test_activities"
 
 
 @pytest.fixture(scope="function")
-def db_engine():
+def db_engine():  # type: ignore[no-untyped-def]
     """Create an in-memory SQLite engine for testing."""
     engine = create_engine(
         "sqlite:///:memory:",
@@ -30,7 +30,7 @@ def db_engine():
 
 
 @pytest.fixture(scope="function")
-def db_session(db_engine):
+def db_session(db_engine):  # type: ignore[no-untyped-def]
     """Create a test database session."""
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=db_engine)
     session = SessionLocal()
@@ -43,7 +43,7 @@ def db_session(db_engine):
 class TestActivityMixin:
     """Tests for ActivityMixin."""
 
-    def test_create_activity(self, db_session):
+    def test_create_activity(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test creating an activity with mixin."""
         user_id = uuid.uuid4()
         activity = TestActivity(
@@ -59,7 +59,7 @@ class TestActivityMixin:
         assert activity.activity_type == "post"
         assert activity.user_id == user_id
 
-    def test_activity_default_values(self, db_session):
+    def test_activity_default_values(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test activity default values."""
         user_id = uuid.uuid4()
         activity = TestActivity(user_id=user_id)
@@ -72,7 +72,7 @@ class TestActivityMixin:
         assert activity.created is not None
         assert activity.last_modified is not None
 
-    def test_increment_endorsement_count(self, db_session):
+    def test_increment_endorsement_count(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test incrementing endorsement count."""
         user_id = uuid.uuid4()
         activity = TestActivity(user_id=user_id)
@@ -86,7 +86,7 @@ class TestActivityMixin:
 
         assert activity.endorsement_count == 1
 
-    def test_increment_share_count(self, db_session):
+    def test_increment_share_count(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test incrementing share count."""
         user_id = uuid.uuid4()
         activity = TestActivity(user_id=user_id)
@@ -100,7 +100,7 @@ class TestActivityMixin:
 
         assert activity.share_count == 1
 
-    def test_activity_repr(self, db_session):
+    def test_activity_repr(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test activity string representation."""
         user_id = uuid.uuid4()
         activity = TestActivity(user_id=user_id, activity_type="share")
@@ -111,7 +111,7 @@ class TestActivityMixin:
         assert "TestActivity" in repr_str
         assert "share" in repr_str
 
-    def test_activity_with_source(self, db_session):
+    def test_activity_with_source(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test activity with source information."""
         user_id = uuid.uuid4()
         source_id = uuid.uuid4()
@@ -126,7 +126,7 @@ class TestActivityMixin:
         assert activity.source_id == source_id
         assert activity.source_type == "chronicle"
 
-    def test_activity_text_optional(self, db_session):
+    def test_activity_text_optional(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test that activity text is optional."""
         user_id = uuid.uuid4()
         activity = TestActivity(user_id=user_id, text=None)

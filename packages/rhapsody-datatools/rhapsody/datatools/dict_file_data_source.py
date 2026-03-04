@@ -7,6 +7,8 @@ for those formats.
 
 from __future__ import annotations
 
+from typing import Any
+
 from .data_source import FileDataSource
 from .dict_parser import parse_object, parse_query
 from .models import ObjectDefinition
@@ -17,9 +19,9 @@ class DictFileDataSource(FileDataSource):
 
     format_name = "dict"
 
-    def __init__(self, file=None):
+    def __init__(self, file: Any = None) -> None:
         super().__init__(file=file)
-        self.data = None
+        self.data: dict | None = None
 
     def get_reference(self, key: str) -> ObjectDefinition:
         """Resolve a reference to an identified object."""
@@ -29,8 +31,9 @@ class DictFileDataSource(FileDataSource):
                 return ref
         return super().get_object_definition_reference(key)
 
-    def handle(self):
+    def handle(self) -> None:
         """Resolve all root-level objects and queries."""
+        assert self.data is not None
         queries = self.data.get("queries", [])
         self.log.debug(
             f"Processing queries. Found {len(queries)} queries in: {self.file}"
@@ -54,7 +57,7 @@ class DictFileDataSource(FileDataSource):
             self.queue(parsed_obj_def, resolved_obj)
             self.populator.save()
 
-    def prepare(self):
+    def prepare(self) -> None:
         """Parse the file and index all objects by ID/name."""
         self.log.info("Preparing data source.")
         if self.data is not None:
@@ -65,6 +68,7 @@ class DictFileDataSource(FileDataSource):
             return
 
         self.data = self._parse()
+        assert self.data is not None
 
         objects = self.data.get("objects", [])
         self.log.debug(f"Found {len(objects)} objects in file.")
@@ -88,9 +92,10 @@ class DictFileDataSource(FileDataSource):
 
         self.is_prepared = True
 
-    def find_object(self, id: str):
+    def find_object(self, id: str) -> ObjectDefinition | None:
         """Find an object definition by its ID or name in parsed data."""
         needle = str(id).strip().lower()
+        assert self.data is not None
         objects = self.data.get("objects", [])
         for obj_data in objects:
             obj_id = obj_data.get("id")
@@ -103,7 +108,7 @@ class DictFileDataSource(FileDataSource):
                 return parse_object(obj_data)
         return None
 
-    def _parse(self):
+    def _parse(self) -> dict:
         raise NotImplementedError(
             f"{type(self).__name__} must implement _parse() for {self.format_name}."
         )

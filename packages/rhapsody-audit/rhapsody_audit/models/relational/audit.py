@@ -80,11 +80,11 @@ class RhapsodyAuditBase:
         subject = AuditSubjectSchema(**self.subject) if self.subject else None
 
         return AuditSchema(
-            id=self.id,
-            name=self.name,
-            username=self.username,
-            ip=self.ip,
-            date=self.date,
+            id=self.id,  # type: ignore[arg-type]
+            name=self.name,  # type: ignore[arg-type]
+            username=self.username,  # type: ignore[arg-type]
+            ip=self.ip,  # type: ignore[arg-type]
+            date=self.date,  # type: ignore[arg-type]
             context=context,
             message=message,
             subject=subject,
@@ -93,7 +93,7 @@ class RhapsodyAuditBase:
     @classmethod
     def deserialize(cls, audit_schema: AuditSchema) -> "RhapsodyAuditBase":
         """Deserialize the audit from a Pydantic model."""
-        return cls(
+        return cls(  # type: ignore[call-arg]
             id=audit_schema.id,
             name=audit_schema.name,
             username=audit_schema.username,

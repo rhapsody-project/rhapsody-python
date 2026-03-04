@@ -1,7 +1,7 @@
 """Base Activity model."""
 
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
@@ -26,57 +26,57 @@ class ActivityMixin:
     """
 
     @declared_attr
-    def uuid(cls):
+    def uuid(cls) -> Any:
         return Column(
             UUID(as_uuid=True), nullable=False, unique=True, index=True, default=uuid7
         )
 
     @declared_attr
-    def key(cls):
+    def key(cls) -> Any:
         return Column(
             String(16), nullable=False, unique=True, index=True, default=generate_key
         )
 
     @declared_attr
-    def text(cls):
+    def text(cls) -> Any:
         return Column(Text, nullable=True)
 
     @declared_attr
-    def activity_type(cls):
+    def activity_type(cls) -> Any:
         return Column(String(50), nullable=False, default="post", index=True)
 
     @declared_attr
-    def user_id(cls):
+    def user_id(cls) -> Any:
         return Column(BigInteger, ForeignKey("users.id"), nullable=False, index=True)
 
     @declared_attr
-    def source_id(cls):
+    def source_id(cls) -> Any:
         """Polymorphic cross-service reference (stored as UUID)."""
         return Column(UUID(as_uuid=True), nullable=True, index=True)
 
     @declared_attr
-    def source_type(cls):
+    def source_type(cls) -> Any:
         return Column(String(100), nullable=True)
 
     @declared_attr
-    def content_id(cls):
+    def content_id(cls) -> Any:
         """Polymorphic cross-service reference (stored as UUID)."""
         return Column(UUID(as_uuid=True), nullable=True)
 
     @declared_attr
-    def endorsement_count(cls):
+    def endorsement_count(cls) -> Any:
         return Column(Integer, nullable=False, default=0)
 
     @declared_attr
-    def share_count(cls):
+    def share_count(cls) -> Any:
         return Column(Integer, nullable=False, default=0)
 
     @declared_attr
-    def created(cls):
+    def created(cls) -> Any:
         return Column(DateTime, nullable=False, default=datetime.utcnow)
 
     @declared_attr
-    def last_modified(cls):
+    def last_modified(cls) -> Any:
         return Column(
             DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow
         )
@@ -90,7 +90,7 @@ class ActivityMixin:
         self.share_count += 1
 
     def __repr__(self) -> str:
-        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"
+        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"  # type: ignore[attr-defined]
 
 
 class Activity(ActivityMixin):

@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 
 from ...data_source import NoOpDataSource
@@ -8,44 +10,44 @@ from .. import DatabaseAdapter, DatabasePopulator
 class NoopDatabaseAdapter(DatabaseAdapter):
     """A no-operation implementation of a database adapter."""
 
-    def add(self, instance):
+    def add(self, instance: object) -> None:
         pass
 
-    def flush(self):
+    def flush(self) -> None:
         pass
 
-    def query(self, query: Query):
+    def query(self, query: Query) -> None:
         pass
 
 
 class PersistableObject:
-    def __init__(self):
+    def __init__(self) -> None:
         self.id = None
 
 
 @pytest.fixture
-def data_source():
+def data_source() -> NoOpDataSource:
     return NoOpDataSource()
 
 
 @pytest.fixture
-def noop_database_adapter():
+def noop_database_adapter() -> NoopDatabaseAdapter:
     return NoopDatabaseAdapter()
 
 
 @pytest.fixture
-def populator(noop_database_adapter):
+def populator(noop_database_adapter: NoopDatabaseAdapter) -> DatabasePopulator:
     return DatabasePopulator(adapter=noop_database_adapter)
 
 
-def test_finalize(mocker, populator):
+def test_finalize(mocker: Any, populator: DatabasePopulator) -> None:
     flush_spy = mocker.spy(populator.adapter, "flush")
 
     populator.finalize()
     flush_spy.assert_called_once_with()
 
 
-def test_query(mocker, populator):
+def test_query(mocker: Any, populator: DatabasePopulator) -> None:
     spy = mocker.spy(populator, "query")
 
     query_statement = "SELECT * FROM something WHERE id = 1"
@@ -54,9 +56,9 @@ def test_query(mocker, populator):
     spy.assert_called_once_with(query)
 
 
-def test_save(mocker, populator):
-    def add_side_effect(instance):
-        instance.id = 1
+def test_save(mocker: Any, populator: DatabasePopulator) -> None:
+    def add_side_effect(instance: object) -> None:
+        instance.id = 1  # type: ignore[attr-defined]
 
     mocker.patch.object(populator.adapter, "add", side_effect=add_side_effect)
     add_spy = mocker.spy(populator.adapter, "add")
@@ -78,7 +80,9 @@ def test_save(mocker, populator):
     flush_spy.assert_called_once_with()
 
 
-def test_save_does_not_persist_any_objects_when_queue_is_empty(mocker, populator):
+def test_save_does_not_persist_any_objects_when_queue_is_empty(
+    mocker: Any, populator: DatabasePopulator
+) -> None:
     add_spy = mocker.spy(populator.adapter, "add")
     flush_spy = mocker.spy(populator.adapter, "flush")
 
@@ -87,7 +91,7 @@ def test_save_does_not_persist_any_objects_when_queue_is_empty(mocker, populator
     flush_spy.assert_not_called()
 
 
-def test_save_raises_error(mocker, populator):
+def test_save_raises_error(mocker: Any, populator: DatabasePopulator) -> None:
     obj = ObjectDefinition(id="test-obj", obj_type=PersistableObject)
     instance = PersistableObject()
     populator.cache.append(obj.id, instance)
@@ -102,7 +106,9 @@ def test_save_raises_error(mocker, populator):
         populator.save()
 
 
-def test_run(mocker, populator, data_source):
+def test_run(
+    mocker: Any, populator: DatabasePopulator, data_source: NoOpDataSource
+) -> None:
     flush_spy = mocker.spy(populator.adapter, "flush")
     # for data_source in self.data_sources:
     #     self.log.info(f"Preparing data source: {data_source.name}")

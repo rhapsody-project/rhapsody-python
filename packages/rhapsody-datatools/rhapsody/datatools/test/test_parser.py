@@ -1,9 +1,11 @@
+from typing import Any
+
 import pytest
 
 from ..parser import BaseParser
 
 
-def test_instantiate():
+def test_instantiate() -> None:
     actual = BaseParser()
 
     assert actual.attributes == dict()
@@ -11,7 +13,7 @@ def test_instantiate():
     assert actual._log is None
 
 
-def test_parser_attributes_set_correctly():
+def test_parser_attributes_set_correctly() -> None:
     parser = BaseParser()
 
     attributes = dict(Foo=1, bar="baz")
@@ -38,7 +40,9 @@ def test_parser_attributes_set_correctly():
         ("bar", "No", False),
     ],
 )
-def test_parser_handling_of_boolean_attributes(key, attr_value, bool_value):
+def test_parser_handling_of_boolean_attributes(
+    key: str, attr_value: Any, bool_value: bool
+) -> None:
     parser = BaseParser()
     parser.set_attributes({key: attr_value})
 

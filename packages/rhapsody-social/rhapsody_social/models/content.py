@@ -1,6 +1,7 @@
 """Base Content model."""
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import Column, DateTime, String
 from sqlalchemy.dialects.postgresql import UUID
@@ -21,27 +22,27 @@ class ContentMixin:
     """
 
     @declared_attr
-    def uuid(cls):
+    def uuid(cls) -> Any:
         return Column(
             UUID(as_uuid=True), nullable=False, unique=True, index=True, default=uuid7
         )
 
     @declared_attr
-    def key(cls):
+    def key(cls) -> Any:
         return Column(
             String(16), nullable=False, unique=True, index=True, default=generate_key
         )
 
     @declared_attr
-    def content_type(cls):
+    def content_type(cls) -> Any:
         return Column(String(50), nullable=False, index=True)
 
     @declared_attr
-    def created(cls):
+    def created(cls) -> Any:
         return Column(DateTime, nullable=False, default=datetime.utcnow)
 
     def __repr__(self) -> str:
-        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"
+        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"  # type: ignore[attr-defined]
 
 
 class Content(ContentMixin):

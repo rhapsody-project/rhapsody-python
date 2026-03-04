@@ -27,7 +27,7 @@ class TotpProvider:
         digest: str = "sha1",
     ) -> None:
         try:
-            import pyotp
+            import pyotp  # type: ignore[import-not-found]
         except ImportError as exc:
             raise ImportError(
                 "pyotp is required for TotpProvider. "
@@ -60,7 +60,7 @@ class TotpProvider:
         )
         return bool(totp.verify(cleaned))
 
-    def _resolve_digest(self, name: str):
+    def _resolve_digest(self, name: str) -> object:
         try:
             return getattr(hashlib, name)
         except AttributeError as exc:

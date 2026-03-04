@@ -1,4 +1,5 @@
 import xml.etree.ElementTree as ElementTree
+from typing import Any
 
 import arrow
 import pytest
@@ -33,19 +34,21 @@ from ..converter import (
         ("timestamp", TimestampConverter),
     ],
 )
-def test_converter_factory_get_converter(converter_name, expected_type):
+def test_converter_factory_get_converter(
+    converter_name: str, expected_type: type
+) -> None:
     factory = ConverterFactory()
     actual = factory.get_converter(converter_name)
     assert type(actual) == expected_type
 
 
-def test_converter_factory_get_converter_raises_error_for_unknown_converter():
+def test_converter_factory_get_converter_raises_error_for_unknown_converter() -> None:
     factory = ConverterFactory()
     with pytest.raises(IndexError):
         factory.get_converter("foo")
 
 
-def test_converter_factory_get_instance():
+def test_converter_factory_get_instance() -> None:
     actual = ConverterFactory.get_instance()
     assert type(actual) == ConverterFactory
     assert ConverterFactory._instance == actual
@@ -68,12 +71,12 @@ def test_converter_factory_get_instance():
         (None, "none"),
     ],
 )
-def test_converter_factory_guess_type(value, expected):
+def test_converter_factory_guess_type(value: Any, expected: str) -> None:
     factory = ConverterFactory()
     assert factory.guess_type(value) == expected
 
 
-def test_converter_factory_register_converter():
+def test_converter_factory_register_converter() -> None:
     """ """
 
     class TestConverter(TypeConverter):
@@ -109,7 +112,7 @@ def test_converter_factory_register_converter():
         ("unknown", False),
     ],
 )
-def test_boolean_converter(value, expected):
+def test_boolean_converter(value: Any, expected: bool) -> None:
     converter = BooleanConverter()
     assert converter.convert(value) == expected
 
@@ -125,7 +128,7 @@ def test_boolean_converter(value, expected):
         ("2017-10-10 09:30", "2017-10-10T09:30:00+00:00", "YYYY-MM-DD HH:mm"),
     ],
 )
-def test_date_convert(value, date_string, date_format):
+def test_date_convert(value: Any, date_string: str, date_format: str | None) -> None:
     converter = DateTimeConverter()
 
     attributes = dict()
@@ -144,7 +147,7 @@ def test_date_convert(value, date_string, date_format):
         ("2017-10-10T09:30:00+00:00", 1507627800),
     ],
 )
-def test_timestamp_convert(value, expected):
+def test_timestamp_convert(value: Any, expected: int) -> None:
     converter = TimestampConverter()
     assert converter.convert(value) == expected
 
@@ -152,9 +155,9 @@ def test_timestamp_convert(value, expected):
 @pytest.mark.parametrize(
     "value, expected", [("", None), ("abc", None), (1, None), (None, None)]
 )
-def test_none_converter(value, expected):
+def test_none_converter(value: Any, expected: None) -> None:
     converter = NoneConverter()
-    assert converter.convert(value) == expected
+    assert converter.convert(value) == expected  # type: ignore[func-returns-value]
 
 
 @pytest.mark.parametrize(
@@ -165,13 +168,13 @@ def test_none_converter(value, expected):
         ("-20", -20),
     ],
 )
-def test_numeric_converter(value, expected):
+def test_numeric_converter(value: str, expected: float) -> None:
     converter = NumericConverter()
     assert converter.convert(value) == expected
 
 
 @pytest.mark.parametrize("value", ["nan", "inf", "-inf", "this is not a number"])
-def test_numeric_converter_raises_error(value):
+def test_numeric_converter_raises_error(value: str) -> None:
     converter = NumericConverter()
     with pytest.raises(ValueError):
         converter.convert(value)
@@ -181,12 +184,12 @@ def test_numeric_converter_raises_error(value):
     "value, expected",
     [("hello", "hello"), ("hello ", "hello"), (" hello world ", "hello world")],
 )
-def test_string_converter(value, expected):
+def test_string_converter(value: str, expected: str) -> None:
     converter = StringConverter()
     assert converter.convert(value) == expected
 
 
-def test_string_converter_with_cdata():
+def test_string_converter_with_cdata() -> None:
     xml = ElementTree.fromstring("<test><![CDATA[hello world]]></test>")
     converter = StringConverter()
     assert converter.convert(xml) == "hello world"

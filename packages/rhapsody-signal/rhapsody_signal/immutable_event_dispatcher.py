@@ -8,6 +8,7 @@ to the underlying dispatcher.
 
 from typing import Any, Callable, Type
 
+from .backends import BackendInterface
 from .event import Event
 from .event_dispatcher import EventDispatcher
 
@@ -102,7 +103,7 @@ class ImmutableEventDispatcher:
         return self._dispatcher.get_all_event_classes()
 
     @property
-    def backend(self):
+    def backend(self) -> "BackendInterface":
         """Get the current backend (read-only)."""
         return self._dispatcher.backend
 

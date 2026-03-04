@@ -6,7 +6,9 @@ from ..property import Property
 
 
 class SampleItem:
-    def __init__(self, foo: int = None, bar: str = None, quux: bool = None):
+    def __init__(
+        self, foo: int | None = None, bar: str | None = None, quux: bool | None = None
+    ):
         self.foo = foo
         self.bar = bar
         self.quux = quux
@@ -20,7 +22,7 @@ class SampleItem:
         (False, True),
     ],
 )
-def test_new_object_definition(is_abstract, is_transient):
+def test_new_object_definition(is_abstract: bool, is_transient: bool) -> None:
     obj = ObjectDefinition(
         id="test-object",
         obj_type=SampleItem,
@@ -34,7 +36,7 @@ def test_new_object_definition(is_abstract, is_transient):
     assert obj.is_transient is is_transient
 
 
-def test_new_object_definitions_are_different():
+def test_new_object_definitions_are_different() -> None:
     obj_1 = ObjectDefinition(id="first-object", obj_type=SampleItem)
     obj_1.add_property(Property(name="name", value="first"))
 
@@ -48,7 +50,7 @@ def test_new_object_definitions_are_different():
     assert obj_2.get_property("name").value == "second"
 
 
-def test_from_instance():
+def test_from_instance() -> None:
     instance = SampleItem(foo=123, bar="baz", quux=True)
     obj = ObjectDefinition.from_instance("test-object", instance)
 
@@ -68,7 +70,7 @@ def test_from_instance():
     assert actual.value == True
 
 
-def test_add_property():
+def test_add_property() -> None:
     obj = ObjectDefinition()
     prop = Property("foo", value="bar")
 
@@ -76,15 +78,15 @@ def test_add_property():
     assert obj.get_property("foo") == prop
 
 
-def test_add_invalid_property():
+def test_add_invalid_property() -> None:
     obj = ObjectDefinition()
     with pytest.raises(TypeError):
-        obj.add_property(("foo", "bar"))
+        obj.add_property(("foo", "bar"))  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize("objclass", [SampleItem, fqcn(SampleItem)])
-def test_get_type(objclass):
-    obj = ObjectDefinition(obj_type=objclass)
+def test_get_type(objclass: object) -> None:
+    obj = ObjectDefinition(obj_type=objclass)  # type: ignore[arg-type]
 
     actual = obj.get_type()
     expected = SampleItem
@@ -98,9 +100,9 @@ def test_get_type(objclass):
         (None, False),
     ],
 )
-def test_has_parent(parent_ref, expected):
+def test_has_parent(parent_ref: ObjectDefinition | None, expected: bool) -> None:
     obj = ObjectDefinition(id="child")
-    obj.parent_ref = parent_ref
+    obj.parent_ref = parent_ref  # type: ignore[assignment]
     assert obj.has_parent() == expected
 
 
@@ -113,7 +115,9 @@ def test_has_parent(parent_ref, expected):
         (False, False, True),
     ],
 )
-def test_is_persistable(is_abstract, is_transient, is_persistable):
+def test_is_persistable(
+    is_abstract: bool, is_transient: bool, is_persistable: bool
+) -> None:
     obj = ObjectDefinition(
         id="test-object", is_abstract=is_abstract, is_transient=is_transient
     )

@@ -9,14 +9,14 @@ from rhapsody_social.models.link import LinkMixin
 Base = declarative_base()
 
 
-class TestLink(LinkMixin, Base):
+class TestLink(LinkMixin, Base):  # type: ignore[misc,valid-type]
     """Test implementation of LinkMixin."""
 
     __tablename__ = "test_links"
 
 
 @pytest.fixture(scope="function")
-def db_engine():
+def db_engine():  # type: ignore[no-untyped-def]
     """Create an in-memory SQLite engine for testing."""
     engine = create_engine(
         "sqlite:///:memory:",
@@ -28,7 +28,7 @@ def db_engine():
 
 
 @pytest.fixture(scope="function")
-def db_session(db_engine):
+def db_session(db_engine):  # type: ignore[no-untyped-def]
     """Create a test database session."""
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=db_engine)
     session = SessionLocal()
@@ -41,7 +41,7 @@ def db_session(db_engine):
 class TestLinkMixin:
     """Tests for LinkMixin."""
 
-    def test_create_link(self, db_session):
+    def test_create_link(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test creating a link with mixin."""
         link = TestLink(
             url="https://example.com/article",
@@ -54,7 +54,7 @@ class TestLinkMixin:
         assert link.url == "https://example.com/article"
         assert link.summary == "An interesting article"
 
-    def test_link_default_values(self, db_session):
+    def test_link_default_values(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test link default values."""
         link = TestLink(url="https://example.com")
         db_session.add(link)
@@ -62,7 +62,7 @@ class TestLinkMixin:
 
         assert link.created is not None
 
-    def test_link_with_preview_images(self, db_session):
+    def test_link_with_preview_images(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test link with preview images."""
         link = TestLink(
             url="https://example.com",
@@ -77,7 +77,7 @@ class TestLinkMixin:
         assert link.preview_images is not None
         assert len(link.preview_images) == 2
 
-    def test_link_with_type(self, db_session):
+    def test_link_with_type(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test link with link type."""
         link = TestLink(
             url="https://youtube.com/watch?v=abc123",
@@ -88,7 +88,7 @@ class TestLinkMixin:
 
         assert link.link_type == "video"
 
-    def test_link_optional_fields(self, db_session):
+    def test_link_optional_fields(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test link with optional fields as None."""
         link = TestLink(
             url="https://example.com",
@@ -103,7 +103,7 @@ class TestLinkMixin:
         assert link.preview_images is None
         assert link.link_type is None
 
-    def test_link_repr(self, db_session):
+    def test_link_repr(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test link string representation."""
         link = TestLink(url="https://example.com/very/long/url/path/to/resource")
         db_session.add(link)

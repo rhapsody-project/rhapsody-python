@@ -1,6 +1,7 @@
 """Base Comment model."""
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
@@ -22,40 +23,40 @@ class CommentMixin:
     """
 
     @declared_attr
-    def uuid(cls):
+    def uuid(cls) -> Any:
         return Column(
             UUID(as_uuid=True), nullable=False, unique=True, index=True, default=uuid7
         )
 
     @declared_attr
-    def key(cls):
+    def key(cls) -> Any:
         return Column(
             String(16), nullable=False, unique=True, index=True, default=generate_key
         )
 
     @declared_attr
-    def text(cls):
+    def text(cls) -> Any:
         return Column(Text, nullable=False)
 
     @declared_attr
-    def user_id(cls):
+    def user_id(cls) -> Any:
         return Column(BigInteger, ForeignKey("users.id"), nullable=False, index=True)
 
     @declared_attr
-    def parent_id(cls):
+    def parent_id(cls) -> Any:
         """Polymorphic reference to the commented entity (stored as UUID)."""
         return Column(UUID(as_uuid=True), nullable=False, index=True)
 
     @declared_attr
-    def parent_type(cls):
+    def parent_type(cls) -> Any:
         return Column(String(100), nullable=False, index=True)
 
     @declared_attr
-    def endorsement_count(cls):
+    def endorsement_count(cls) -> Any:
         return Column(Integer, nullable=False, default=0)
 
     @declared_attr
-    def created(cls):
+    def created(cls) -> Any:
         return Column(DateTime, nullable=False, default=datetime.utcnow)
 
     def increment_endorsement_count(self) -> None:
@@ -63,7 +64,7 @@ class CommentMixin:
         self.endorsement_count += 1
 
     def __repr__(self) -> str:
-        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"
+        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}')>"  # type: ignore[attr-defined]
 
 
 class Comment(CommentMixin):

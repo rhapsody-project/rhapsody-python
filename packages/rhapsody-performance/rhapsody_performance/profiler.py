@@ -102,7 +102,9 @@ class ProfilerSession:
             profile_path=profile_path,
         )
 
-    def span(self, name: str, tags: Mapping[str, object] | None = None):
+    def span(
+        self, name: str, tags: Mapping[str, object] | None = None
+    ) -> contextlib.AbstractContextManager[object]:
         if not self._recorder:
             return contextlib.nullcontext()
         return self._recorder.span(name=name, tags=tags)

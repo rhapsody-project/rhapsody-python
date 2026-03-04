@@ -1,6 +1,6 @@
 import logging
 import math
-from typing import Union
+from typing import Any, Union
 from xml.etree.ElementTree import Element
 
 import arrow
@@ -13,7 +13,7 @@ logger = logging.getLogger("rhapsody.datatools")
 class TypeConverter:
     """A base class for all type converters."""
 
-    def convert(self, value: str, attributes: dict | None = None):
+    def convert(self, value: Any, attributes: dict | None = None) -> Any:
         raise NotImplementedError(
             f"{type(self).__name__} must implement convert(value, attributes)."
         )
@@ -22,7 +22,7 @@ class TypeConverter:
 class BooleanConverter(TypeConverter):
     """ """
 
-    def convert(self, value: str, attributes: dict | None = None):
+    def convert(self, value: Any, attributes: dict | None = None) -> bool:
         booleans = {"true": True, "yes": True, "false": False, "no": False}
         if isinstance(value, str):
             value = value.strip().lower()
@@ -38,7 +38,7 @@ class DateTimeConverter(TypeConverter):
     convert an integer timestamp to a ``datetime`` object.
     """
 
-    def convert(self, value: str, attributes: dict | None = None):
+    def convert(self, value: Any, attributes: dict | None = None) -> Any:
         attributes = attributes or {}
         if is_numeric(value):
             dt = arrow.get(int(value))
@@ -53,14 +53,14 @@ class DateTimeConverter(TypeConverter):
 class NoneConverter(TypeConverter):
     """ """
 
-    def convert(self, value: str, attributes: dict | None = None):
+    def convert(self, value: Any, attributes: dict | None = None) -> None:
         return None
 
 
 class NumericConverter(TypeConverter):
     """ """
 
-    def convert(self, value: str, attributes: dict | None = None):
+    def convert(self, value: Any, attributes: dict | None = None) -> Any:
         value = value.strip()
         numeric_value = float(value)
         if math.isnan(numeric_value) or math.isinf(numeric_value):
@@ -77,14 +77,14 @@ class NumericConverter(TypeConverter):
 class StringConverter(TypeConverter):
     """A value-converter that takes an input and returns a string."""
 
-    def convert(self, value: str, attributes: dict | None = None):
+    def convert(self, value: Any, attributes: dict | None = None) -> str:
         """Convert ``value`` and return a string.
 
         :param value: The value to be converted.
         :param attributes: The list of attributes. Defaults to an empty list.
         :return: The value as a string.
         """
-        if type(value) == Element:
+        if isinstance(value, Element):
             return str(value.text).strip()
         return str(value.strip())
 
@@ -98,7 +98,7 @@ class TimestampConverter(TypeConverter):
     return it without further modification.
     """
 
-    def convert(self, value: str, attributes: dict | None = None):
+    def convert(self, value: Any, attributes: dict | None = None) -> Any:
         if is_numeric(value):
             return arrow.get(int(value)).int_timestamp
         return arrow.get(value).int_timestamp
@@ -108,14 +108,14 @@ class ConverterFactory:
     """ """
 
     #: Instance of the ``ConverterFactory``
-    _instance = None
+    _instance: "ConverterFactory | None" = None
 
     #: An associative array that tracks an array of constructor arguments mapped
     #: to the converter's name.
-    converter_args = dict()
+    converter_args: dict[str, Any] = dict()
 
     #: Array of converters, mapped to their converter class.
-    converters_map = dict(
+    converters_map: dict[str, type] = dict(
         bool=BooleanConverter,
         boolean=BooleanConverter,
         date=DateTimeConverter,
@@ -133,9 +133,11 @@ class ConverterFactory:
     )
 
     #: Array of instantiated converter classes.
-    converters = list()
+    converters: list[TypeConverter] = list()
 
-    def convert(self, value, value_type=None, attributes: dict | None = None):
+    def convert(
+        self, value: Any, value_type: Any = None, attributes: dict | None = None
+    ) -> Any:
         attributes = attributes or {}
         if not value_type:
             value_type = self.guess_type(value)
@@ -153,9 +155,9 @@ class ConverterFactory:
 
         converter_type = cls.converters_map[name]
         converter_args = cls.converter_args.get(name, dict())
-        return converter_type(**converter_args)
+        return converter_type(**converter_args)  # type: ignore[no-any-return]
 
-    def guess_type(self, value):
+    def guess_type(self, value: Any) -> str:
         """ """
         booleans = ["true", "yes", "false", "no"]
 
@@ -171,13 +173,13 @@ class ConverterFactory:
         return "none"
 
     @classmethod
-    def get_instance(cls):
+    def get_instance(cls) -> "ConverterFactory":
         if not cls._instance:
             cls._instance = ConverterFactory()
         return cls._instance
 
     @classmethod
-    def has_converter(cls, name: str):
+    def has_converter(cls, name: str) -> bool:
         """Checks to see if support exists for a given converter, by name.
 
         :param name: The name of the converter
@@ -188,10 +190,10 @@ class ConverterFactory:
     @classmethod
     def register_converter(
         cls,
-        name,
-        converter_type,
+        name: str,
+        converter_type: type,
         converter_args: Union[dict, list, None] = None,
-    ):
+    ) -> None:
         """Register a new converter in the map of converters.
 
         :param name: The name of the converter.

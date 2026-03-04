@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 
 from ..util import extract_object_properties, fqcn, is_numeric, strtotype
@@ -8,9 +10,9 @@ class SimpleClass:
         pass
 
 
-def test_extract_object_properties():
+def test_extract_object_properties() -> None:
     class ExtractionObject:
-        def __init__(self, foo) -> None:
+        def __init__(self, foo: Any) -> None:
             self.foo = foo
 
     obj = ExtractionObject(foo="bar")
@@ -34,7 +36,7 @@ def test_extract_object_properties():
         (SimpleClass.EmbeddedClass, f"{__name__}.SimpleClass.EmbeddedClass"),
     ],
 )
-def test_fqcn(obj, expected):
+def test_fqcn(obj: type, expected: str) -> None:
     assert fqcn(obj) == expected
 
 
@@ -53,7 +55,7 @@ def test_fqcn(obj, expected):
         ("test", False),
     ],
 )
-def test_is_numeric(value, expected):
+def test_is_numeric(value: Any, expected: bool) -> None:
     assert is_numeric(value) == expected
 
 
@@ -78,5 +80,5 @@ def test_is_numeric(value, expected):
         ("text", str),
     ],
 )
-def test_strtotype(value, expected):
+def test_strtotype(value: Any, expected: type | None) -> None:
     assert strtotype(value) == expected

@@ -4,16 +4,16 @@ from typing import Any
 class Cache:
     """An in-memory cache for objects, backed by a ``dict``."""
 
-    def __init__(self):
-        self._cache = dict()
+    def __init__(self) -> None:
+        self._cache: dict[Any, Any] = dict()
 
-    def __contains__(self, item):
+    def __contains__(self, item: Any) -> bool:
         return item in self._cache.keys()
 
-    def __len__(self):
+    def __len__(self) -> int:
         return self.count()
 
-    def add(self, key, value, overwrite=True):
+    def add(self, key: Any, value: Any, overwrite: bool = True) -> None:
         """Add a data object to the data object cache with the given ``key``."""
         if not overwrite and key in self._cache:
             raise RuntimeError(
@@ -23,7 +23,7 @@ class Cache:
             )
         self._cache[key] = value
 
-    def append(self, key, value):
+    def append(self, key: Any, value: Any) -> None:
         self.add(key, value)
 
     def clear(self) -> None:
@@ -33,9 +33,9 @@ class Cache:
         """Return the number of items in the cache."""
         return len(self._cache)
 
-    def get(self, key) -> Any:
+    def get(self, key: Any) -> Any:
         """Return a ``ObjectDefinition`` registered to ``key`` from the cache."""
         return self._cache.get(key, None)
 
-    def has(self, key) -> bool:
+    def has(self, key: Any) -> bool:
         return key in self._cache.keys()

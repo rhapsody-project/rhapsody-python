@@ -17,52 +17,54 @@ class MockEvent(Event):
 class ValidEventSubscriber(EventSubscriberInterface):
     """Valid implementation of EventSubscriberInterface."""
 
-    def get_subscribed_events(self):
+    def get_subscribed_events(self) -> dict:
         return {MockEvent: [self.handle_event]}
 
-    def handle_event(self, event):
+    def handle_event(self, event: Event) -> None:
         """Handle the test event."""
 
 
 class InvalidEventSubscriber:
     """Invalid implementation that doesn't inherit from EventSubscriberInterface."""
 
-    def get_subscribed_events(self):
+    def get_subscribed_events(self) -> dict:
         return {MockEvent: [self.handle_event]}
 
-    def handle_event(self, event):
+    def handle_event(self, event: Event) -> None:
         pass
 
 
 @pytest.fixture
-def valid_subscriber():
+def valid_subscriber() -> ValidEventSubscriber:
     """Valid event subscriber instance."""
     return ValidEventSubscriber()
 
 
 @pytest.fixture
-def invalid_subscriber():
+def invalid_subscriber() -> InvalidEventSubscriber:
     """Invalid event subscriber instance."""
     return InvalidEventSubscriber()
 
 
 @pytest.fixture
-def test_event():
+def test_event() -> MockEvent:
     """Test event instance."""
     return MockEvent()
 
 
-def test_interface_inheritance():
+def test_interface_inheritance() -> None:
     """Test that EventSubscriberInterface is an abstract base class."""
     assert issubclass(EventSubscriberInterface, ABC)
 
 
-def test_valid_subscriber_implementation(valid_subscriber):
+def test_valid_subscriber_implementation(
+    valid_subscriber: ValidEventSubscriber,
+) -> None:
     """Test that a valid subscriber can be instantiated."""
     assert isinstance(valid_subscriber, EventSubscriberInterface)
 
 
-def test_valid_subscriber_methods(valid_subscriber):
+def test_valid_subscriber_methods(valid_subscriber: ValidEventSubscriber) -> None:
     """Test that valid subscriber has required methods."""
     # Should have the abstract method
     assert hasattr(valid_subscriber, "get_subscribed_events")
@@ -73,7 +75,7 @@ def test_valid_subscriber_methods(valid_subscriber):
     assert callable(valid_subscriber.handle_event)
 
 
-def test_valid_subscriber_events(valid_subscriber):
+def test_valid_subscriber_events(valid_subscriber: ValidEventSubscriber) -> None:
     """Test that valid subscriber returns proper event mapping."""
     subscribed_events = valid_subscriber.get_subscribed_events()
 
@@ -84,25 +86,27 @@ def test_valid_subscriber_events(valid_subscriber):
     assert callable(subscribed_events[MockEvent][0])
 
 
-def test_invalid_subscriber_not_interface(invalid_subscriber):
+def test_invalid_subscriber_not_interface(
+    invalid_subscriber: InvalidEventSubscriber,
+) -> None:
     """Test that invalid subscriber is not an instance of the interface."""
     assert not isinstance(invalid_subscriber, EventSubscriberInterface)
 
 
-def test_subscriber_with_multiple_events():
+def test_subscriber_with_multiple_events() -> None:
     """Test subscriber that handles multiple event types."""
 
     class MultiEventSubscriber(EventSubscriberInterface):
-        def get_subscribed_events(self):
+        def get_subscribed_events(self) -> dict:
             return {
                 MockEvent: [self.handle_test_event],
                 Event: [self.handle_generic_event],
             }
 
-        def handle_test_event(self, event):
+        def handle_test_event(self, event: Event) -> None:
             pass
 
-        def handle_generic_event(self, event):
+        def handle_generic_event(self, event: Event) -> None:
             pass
 
     subscriber = MultiEventSubscriber()
@@ -115,17 +119,17 @@ def test_subscriber_with_multiple_events():
     assert len(subscribed_events[Event]) == 1
 
 
-def test_subscriber_with_multiple_listeners_per_event():
+def test_subscriber_with_multiple_listeners_per_event() -> None:
     """Test subscriber with multiple listeners for the same event."""
 
     class MultiListenerSubscriber(EventSubscriberInterface):
-        def get_subscribed_events(self):
+        def get_subscribed_events(self) -> dict:
             return {MockEvent: [self.handle_event_first, self.handle_event_second]}
 
-        def handle_event_first(self, event):
+        def handle_event_first(self, event: Event) -> None:
             pass
 
-        def handle_event_second(self, event):
+        def handle_event_second(self, event: Event) -> None:
             pass
 
     subscriber = MultiListenerSubscriber()
@@ -136,11 +140,11 @@ def test_subscriber_with_multiple_listeners_per_event():
     assert callable(subscribed_events[MockEvent][1])
 
 
-def test_subscriber_with_empty_events():
+def test_subscriber_with_empty_events() -> None:
     """Test subscriber that subscribes to no events."""
 
     class EmptyEventSubscriber(EventSubscriberInterface):
-        def get_subscribed_events(self):
+        def get_subscribed_events(self) -> dict:
             return {}
 
     subscriber = EmptyEventSubscriber()
@@ -150,13 +154,13 @@ def test_subscriber_with_empty_events():
     assert len(subscribed_events) == 0
 
 
-def test_subscriber_interface_abstract_method():
+def test_subscriber_interface_abstract_method() -> None:
     """Test that EventSubscriberInterface cannot be instantiated directly."""
     with pytest.raises(TypeError):
-        EventSubscriberInterface()
+        EventSubscriberInterface()  # type: ignore[abstract]
 
 
-def test_subscriber_method_signature(valid_subscriber):
+def test_subscriber_method_signature(valid_subscriber: ValidEventSubscriber) -> None:
     """Test that get_subscribed_events returns proper types."""
     subscribed_events = valid_subscriber.get_subscribed_events()
 

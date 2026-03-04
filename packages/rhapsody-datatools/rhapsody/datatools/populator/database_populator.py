@@ -1,5 +1,6 @@
 from abc import ABC as AbstractBaseClass
 from abc import abstractmethod
+from typing import Any
 
 from ..models import Query
 from .base_populator import BasePopulator
@@ -18,18 +19,18 @@ class DatabaseAdapter(AbstractBaseClass):
     """
 
     @abstractmethod
-    def add(self, instance):
+    def add(self, instance: Any) -> None:
         pass
 
     @abstractmethod
-    def flush(self):
+    def flush(self) -> None:
         pass
 
     @abstractmethod
-    def query(self, query: Query):
+    def query(self, query: Query) -> Any:
         pass
 
-    def save(self, instance, and_flush: bool = True):
+    def save(self, instance: Any, and_flush: bool = True) -> None:
         self.add(instance)
         if and_flush:
             self.flush()
@@ -43,16 +44,16 @@ class DatabasePopulator(BasePopulator):
         adapter: DatabaseAdapter,
         batch_size: int = 1,
         data_sources: list | None = None,
-    ):
+    ) -> None:
         super().__init__(data_sources=data_sources)
         self.adapter = adapter
         self.batch_size = batch_size
         self.configure()
 
-    def finalize(self):
+    def finalize(self) -> None:
         self.adapter.flush()
 
-    def query(self, query: Query):
+    def query(self, query: Query) -> Any:
         """Queries the database and returns the result.
 
         A ``DatabasePopulator`` uses its configured ``DatabaseAdapter`` to
@@ -60,12 +61,12 @@ class DatabasePopulator(BasePopulator):
         """
         return self.adapter.query(query)
 
-    def run(self):
+    def run(self) -> None:
         self.log.info(f"Starting populator: {repr(self)}")
         super().run()
         self.finalize()
 
-    def save(self):
+    def save(self) -> None:
         if len(self.queue) <= 0:
             self.log.debug("Queue is empty. No objects to persist.")
             return

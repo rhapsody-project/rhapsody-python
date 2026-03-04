@@ -1,5 +1,5 @@
 from importlib import import_module
-from typing import Union
+from typing import Any, Union
 
 EXTRA_IGNORED_PROPS = ["__dict__", "__module__", "__weakref__"]
 
@@ -15,7 +15,7 @@ def extract_object_properties(obj: object) -> dict:
     return props
 
 
-def fqcn(obj):
+def fqcn(obj: Any) -> str:
     obj_class = obj.__class__
 
     #: If the ``obj`` passed in was already a type, i.e. a non-instantiated
@@ -24,15 +24,15 @@ def fqcn(obj):
     if isinstance(type(obj), type):
         obj_class = obj
 
-    module = obj_class.__module__
+    module: str = obj_class.__module__
 
     #: We want to avoid objects in Python's builtins space...
     if module == "builtins":
-        return obj_class.__qualname__
-    return module + "." + obj_class.__qualname__
+        return str(obj_class.__qualname__)
+    return module + "." + str(obj_class.__qualname__)
 
 
-def import_from_string(dotted_path: str):
+def import_from_string(dotted_path: str) -> Any:
     """
     Import a dotted module path and return the attribute/class designated by the
     last name in the path. Raise ImportError if the import failed.
@@ -52,7 +52,7 @@ def import_from_string(dotted_path: str):
         ) from err
 
 
-def is_numeric(value):
+def is_numeric(value: Any) -> bool:
     """Returns whether a passed value is numeric or not.
 
     :param value: The value to test.
@@ -67,7 +67,7 @@ def is_numeric(value):
     return True
 
 
-def strtotype(type_as_str: Union[str, type]):
+def strtotype(type_as_str: Union[str, type]) -> Any:
     types = dict(
         bool=bool,
         boolean=bool,

@@ -2,7 +2,7 @@
 
 import uuid
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 
 from rhapsody_social.interfaces.endorsement import (
     EndorsableInterface,
@@ -15,11 +15,11 @@ class MockEndorsement:
 
     def __init__(
         self,
-        id: uuid.UUID = None,
-        user_id: uuid.UUID = None,
-        endorsed_id: uuid.UUID = None,
+        id: Optional[uuid.UUID] = None,
+        user_id: Optional[uuid.UUID] = None,
+        endorsed_id: Optional[uuid.UUID] = None,
         endorsed_type: str = "activity",
-        date: datetime = None,
+        date: Optional[datetime] = None,
     ):
         self._id = id or uuid.uuid4()
         self._user_id = user_id or uuid.uuid4()
@@ -51,7 +51,7 @@ class MockEndorsement:
 class MockEndorsable:
     """Mock implementation of EndorsableInterface."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._endorsement_count = 0
         self._endorsements: List[MockEndorsement] = []
 
@@ -74,12 +74,12 @@ class MockEndorsable:
 class TestEndorsementInterface:
     """Tests for EndorsementInterface protocol."""
 
-    def test_endorsement_implements_protocol(self):
+    def test_endorsement_implements_protocol(self) -> None:
         """Test that MockEndorsement implements the protocol."""
         endorsement = MockEndorsement()
         assert isinstance(endorsement, EndorsementInterface)
 
-    def test_endorsement_has_required_properties(self):
+    def test_endorsement_has_required_properties(self) -> None:
         """Test that endorsement has all required properties."""
         endorsement_id = uuid.uuid4()
         user_id = uuid.uuid4()
@@ -104,18 +104,18 @@ class TestEndorsementInterface:
 class TestEndorsableInterface:
     """Tests for EndorsableInterface protocol."""
 
-    def test_endorsable_implements_protocol(self):
+    def test_endorsable_implements_protocol(self) -> None:
         """Test that MockEndorsable implements the protocol."""
         endorsable = MockEndorsable()
-        assert isinstance(endorsable, EndorsableInterface)
+        assert isinstance(endorsable, EndorsableInterface)  # type: ignore[unreachable]
 
-    def test_endorsable_starts_with_zero_count(self):
+    def test_endorsable_starts_with_zero_count(self) -> None:
         """Test that endorsable starts with zero endorsement count."""
         endorsable = MockEndorsable()
         assert endorsable.endorsement_count == 0
         assert endorsable.endorsements == []
 
-    def test_add_endorsement(self):
+    def test_add_endorsement(self) -> None:
         """Test adding an endorsement."""
         endorsable = MockEndorsable()
         endorsement = MockEndorsement()
@@ -125,7 +125,7 @@ class TestEndorsableInterface:
         assert len(endorsable.endorsements) == 1
         assert endorsable.endorsement_count == 1
 
-    def test_increment_endorsement_count(self):
+    def test_increment_endorsement_count(self) -> None:
         """Test incrementing endorsement count."""
         endorsable = MockEndorsable()
 
@@ -134,7 +134,7 @@ class TestEndorsableInterface:
 
         assert endorsable.endorsement_count == 2
 
-    def test_add_multiple_endorsements(self):
+    def test_add_multiple_endorsements(self) -> None:
         """Test adding multiple endorsements."""
         endorsable = MockEndorsable()
 

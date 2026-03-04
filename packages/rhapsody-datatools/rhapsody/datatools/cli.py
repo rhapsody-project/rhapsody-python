@@ -15,11 +15,11 @@ DEPRECATION_MESSAGE = (
 
 
 @click.group()
-def cli():
+def cli() -> None:
     """Rhapsody DataTools command group."""
 
 
 @cli.command()
-def populate():
+def populate() -> None:
     """Deprecated populate command."""
     raise click.ClickException(DEPRECATION_MESSAGE)

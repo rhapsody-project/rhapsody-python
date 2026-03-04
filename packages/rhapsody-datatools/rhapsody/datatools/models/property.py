@@ -1,3 +1,6 @@
+from typing import Any
+
+
 class Property:
     """A property of a data object.
 
@@ -23,8 +26,14 @@ class Property:
     """
 
     def __init__(
-        self, name, prop_type=None, field=None, query=None, ref=None, value=None
-    ):
+        self,
+        name: Any,
+        prop_type: Any = None,
+        field: Any = None,
+        query: Any = None,
+        ref: Any = None,
+        value: Any = None,
+    ) -> None:
         """
 
         :param name: The name of the property, and by default the name of the
@@ -54,18 +63,18 @@ class Property:
         self._field = field
 
     @property
-    def field(self):
+    def field(self) -> Any:
         return self._field
 
     @property
-    def query(self):
+    def query(self) -> Any:
         return self._query
 
     @property
-    def ref(self):
+    def ref(self) -> Any:
         return self._ref
 
-    def has_field(self):
+    def has_field(self) -> bool:
         """Check to see if the property is backed by a field.
 
         :return: ``True`` if a field was specified on a property; otherwise,
@@ -73,10 +82,10 @@ class Property:
         """
         return self._field is not None
 
-    def has_query(self):
+    def has_query(self) -> bool:
         return self._query is not None
 
-    def has_ref(self):
+    def has_ref(self) -> bool:
         return self._ref is not None
 
     def __repr__(self) -> str:

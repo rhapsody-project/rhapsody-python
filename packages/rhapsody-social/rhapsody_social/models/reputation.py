@@ -1,6 +1,7 @@
 """Base Reputation model."""
 
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
@@ -21,19 +22,19 @@ class ReputationMixin:
     """
 
     @declared_attr
-    def uuid(cls):
+    def uuid(cls) -> Any:
         return Column(
             UUID(as_uuid=True), nullable=False, unique=True, index=True, default=uuid7
         )
 
     @declared_attr
-    def key(cls):
+    def key(cls) -> Any:
         return Column(
             String(16), nullable=False, unique=True, index=True, default=generate_key
         )
 
     @declared_attr
-    def user_id(cls):
+    def user_id(cls) -> Any:
         return Column(
             BigInteger,
             ForeignKey("users.id"),
@@ -43,19 +44,19 @@ class ReputationMixin:
         )
 
     @declared_attr
-    def value(cls):
+    def value(cls) -> Any:
         return Column(Integer, nullable=False, default=0)
 
     @declared_attr
-    def total_earned(cls):
+    def total_earned(cls) -> Any:
         return Column(Integer, nullable=False, default=0)
 
     @declared_attr
-    def created(cls):
+    def created(cls) -> Any:
         return Column(DateTime, nullable=False, default=datetime.utcnow)
 
     @declared_attr
-    def last_modified(cls):
+    def last_modified(cls) -> Any:
         return Column(
             DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow
         )
@@ -71,7 +72,7 @@ class ReputationMixin:
         self.value -= amount
 
     def __repr__(self) -> str:
-        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}', value={self.value})>"
+        return f"<{self.__class__.__name__}(id={self.id}, key='{self.key}', value={self.value})>"  # type: ignore[attr-defined]
 
 
 class Reputation(ReputationMixin):

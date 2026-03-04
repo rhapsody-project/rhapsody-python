@@ -1,5 +1,6 @@
 import logging
 import xml.etree.ElementTree as ElementTree
+from typing import Any
 
 import pytest
 
@@ -25,7 +26,9 @@ logger = logging.getLogger()
         ),
     ],
 )
-def test_parse_attributes(xml, attrs, attrs_map):
+def test_parse_attributes(
+    xml: str, attrs: dict[str, str], attrs_map: dict[str, str]
+) -> None:
     parser = PropertyParser()
 
     element = ElementTree.fromstring(xml)
@@ -55,7 +58,7 @@ def test_parse_attributes(xml, attrs, attrs_map):
         ),
     ],
 )
-def test_parse(xml, expected):
+def test_parse(xml: str, expected: tuple[Any, ...]) -> None:
     parser = PropertyParser()
 
     element = ElementTree.fromstring(xml)

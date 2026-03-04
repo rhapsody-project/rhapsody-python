@@ -11,14 +11,14 @@ from rhapsody_social.models.comment import CommentMixin
 Base = declarative_base()
 
 
-class TestComment(CommentMixin, Base):
+class TestComment(CommentMixin, Base):  # type: ignore[misc,valid-type]
     """Test implementation of CommentMixin."""
 
     __tablename__ = "test_comments"
 
 
 @pytest.fixture(scope="function")
-def db_engine():
+def db_engine():  # type: ignore[no-untyped-def]
     """Create an in-memory SQLite engine for testing."""
     engine = create_engine(
         "sqlite:///:memory:",
@@ -30,7 +30,7 @@ def db_engine():
 
 
 @pytest.fixture(scope="function")
-def db_session(db_engine):
+def db_session(db_engine):  # type: ignore[no-untyped-def]
     """Create a test database session."""
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=db_engine)
     session = SessionLocal()
@@ -43,7 +43,7 @@ def db_session(db_engine):
 class TestCommentMixin:
     """Tests for CommentMixin."""
 
-    def test_create_comment(self, db_session):
+    def test_create_comment(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test creating a comment with mixin."""
         user_id = uuid.uuid4()
         parent_id = uuid.uuid4()
@@ -62,7 +62,7 @@ class TestCommentMixin:
         assert comment.parent_id == parent_id
         assert comment.parent_type == "activity"
 
-    def test_comment_default_values(self, db_session):
+    def test_comment_default_values(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test comment default values."""
         user_id = uuid.uuid4()
         parent_id = uuid.uuid4()
@@ -78,7 +78,7 @@ class TestCommentMixin:
         assert comment.endorsement_count == 0
         assert comment.created is not None
 
-    def test_increment_endorsement_count(self, db_session):
+    def test_increment_endorsement_count(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test incrementing endorsement count."""
         user_id = uuid.uuid4()
         parent_id = uuid.uuid4()
@@ -98,7 +98,7 @@ class TestCommentMixin:
 
         assert comment.endorsement_count == 1
 
-    def test_comment_repr(self, db_session):
+    def test_comment_repr(self, db_session) -> None:  # type: ignore[no-untyped-def]
         """Test comment string representation."""
         user_id = uuid.uuid4()
         parent_id = uuid.uuid4()

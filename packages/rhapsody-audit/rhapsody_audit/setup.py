@@ -4,7 +4,7 @@ import os
 from typing import List
 
 #: Setup files for data initialization
-SETUP_FILES = [
+SETUP_FILES: list[str] = [
     # Add audit-specific data files here if needed
 ]
 
