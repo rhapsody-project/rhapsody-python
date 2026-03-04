@@ -1,7 +1,7 @@
 import pytest
 
 from ..data_source import InMemoryDataSource
-from ..models import ObjectDefinition, Query
+from ..models import ObjectDefinition
 from ..populator import NoopPopulator
 
 

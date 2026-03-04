@@ -1,14 +1,13 @@
 """Base Profile model."""
 
 from datetime import datetime
-from typing import List
 
-from lorecall_core.shortcode import generate_key
-from lorecall_core.uuid import uuid7
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, String
 from sqlalchemy.dialects.postgresql import ARRAY, UUID
 from sqlalchemy.orm import declared_attr
 
+from rhapsody_core.shortcode import generate_key
+from rhapsody_core.uuid import uuid7
 from rhapsody_social.interfaces.activity import ActivitySourceInterface
 
 

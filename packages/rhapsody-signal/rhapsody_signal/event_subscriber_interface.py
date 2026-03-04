@@ -51,4 +51,3 @@ class EventSubscriberInterface(ABC):
                 OrderShippedEvent: [self.send_notification, self.update_inventory]
             }
         """
-        pass

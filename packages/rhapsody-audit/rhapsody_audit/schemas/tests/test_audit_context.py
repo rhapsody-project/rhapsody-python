@@ -1,7 +1,5 @@
 """Tests for audit context model."""
 
-import pytest
-
 from rhapsody_audit.schemas import AbstractAuditContext, AuditContext
 
 

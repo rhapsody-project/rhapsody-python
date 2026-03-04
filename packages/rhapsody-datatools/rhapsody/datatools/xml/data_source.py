@@ -1,6 +1,5 @@
 import logging
 import xml.etree.ElementTree as ElementTree
-from xml.etree.ElementTree import Element
 
 from ..data_source import FileDataSource
 from ..models import ObjectDefinition, Property, Query
@@ -78,7 +77,7 @@ class XmlDataSource(FileDataSource):
             self.populator.save()
 
     def prepare(self):
-        self.log.info(f"Preparing data source.")
+        self.log.info("Preparing data source.")
         if self.xml is not None:
             self.log.warning(
                 f"The XML for data source: {repr(self)} was already set, skipping prepare."

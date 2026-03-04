@@ -7,7 +7,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from ..schemas import Audit, AuditContext, AuditMessage, AuditSubject
+from ..schemas import AuditContext, AuditMessage, AuditSubject
 from ..schemas.audit import AuditCreate, AuditListResponse, AuditResponse
 from ..services.audit_manager import AuditManager
 

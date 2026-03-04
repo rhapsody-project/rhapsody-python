@@ -14,8 +14,6 @@ from ..immutable_event_dispatcher import ImmutableEventDispatcher
 class MockEvent(Event):
     """Test event class."""
 
-    pass
-
 
 @pytest.fixture
 def event_dispatcher():

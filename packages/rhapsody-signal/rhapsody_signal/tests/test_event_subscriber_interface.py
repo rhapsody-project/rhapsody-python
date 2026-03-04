@@ -13,8 +13,6 @@ from ..event_subscriber_interface import EventSubscriberInterface
 class MockEvent(Event):
     """Test event class."""
 
-    pass
-
 
 class ValidEventSubscriber(EventSubscriberInterface):
     """Valid implementation of EventSubscriberInterface."""
@@ -24,7 +22,6 @@ class ValidEventSubscriber(EventSubscriberInterface):
 
     def handle_event(self, event):
         """Handle the test event."""
-        pass
 
 
 class InvalidEventSubscriber:

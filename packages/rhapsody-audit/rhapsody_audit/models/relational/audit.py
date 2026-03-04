@@ -6,8 +6,6 @@ by concrete implementations in other projects.
 
 from datetime import datetime
 
-from lorecall_core.shortcode import generate_key
-from lorecall_core.uuid import uuid7
 from sqlalchemy import JSON, Column, DateTime, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
 
@@ -15,14 +13,16 @@ from rhapsody_audit.schemas import Audit as AuditSchema
 from rhapsody_audit.schemas import AuditContext as AuditContextSchema
 from rhapsody_audit.schemas import AuditMessage as AuditMessageSchema
 from rhapsody_audit.schemas import AuditSubject as AuditSubjectSchema
+from rhapsody_core.shortcode import generate_key
+from rhapsody_core.uuid import uuid7
 
 
 class RhapsodyAuditBase:
     """Abstract base model for audit records.
 
     This is an abstract base class that defines the common structure for audit records.
-    Concrete implementations should extend this class and provide their own database-specific
-    implementations with proper table names and field definitions.
+    Concrete implementations should extend this class and provide their own
+    database-specific implementations with proper table names and field definitions.
 
     Maps to the Audit.mongodb.xml configuration from the PHP version.
     """
@@ -106,4 +106,5 @@ class RhapsodyAuditBase:
 
     def __repr__(self) -> str:
         """Return string representation."""
-        return f"{self.__class__.__name__}(id={self.id}, key='{self.key}', name='{self.name}')"
+        cls_name = self.__class__.__name__
+        return f"{cls_name}(id={self.id}, key='{self.key}', name='{self.name}')"

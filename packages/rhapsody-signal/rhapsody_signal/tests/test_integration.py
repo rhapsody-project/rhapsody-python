@@ -7,7 +7,7 @@ with audit events, similar to what might be needed in the rhapsody-audit module.
 
 from datetime import datetime
 from typing import Any, Dict
-from unittest.mock import MagicMock, Mock
+from unittest.mock import Mock
 
 import pytest
 
@@ -35,7 +35,9 @@ class MockBackend(BackendInterface):
     def remove_listener(self, event_class, listener):
         if event_class in self.listeners:
             self.listeners[event_class] = [
-                (l, p) for l, p in self.listeners[event_class] if l != listener
+                (lstnr, p)
+                for lstnr, p in self.listeners[event_class]
+                if lstnr != listener
             ]
 
     def get_listeners(self, event_class):
@@ -338,7 +340,7 @@ def test_dispatch_to_all_backends(multi_backend_dispatcher, audit_loggers, test_
 
     # Dispatch a user action event
     user_event = test_events["user_action"]
-    result = dispatcher.dispatch(user_event)
+    dispatcher.dispatch(user_event)
 
     # Verify all backends received the event
     for backend_name in dispatcher.backends:
@@ -368,7 +370,7 @@ def test_dispatch_to_specific_backends(
 
     # Dispatch a system event only to database and message queue
     system_event = test_events["system"]
-    result = dispatcher.dispatch(system_event, backends=["database", "message_queue"])
+    dispatcher.dispatch(system_event, backends=["database", "message_queue"])
 
     # Verify only specified backends received the event
     database_backend = dispatcher.get_backend("database")
@@ -400,7 +402,7 @@ def test_dispatch_to_single_backend(
     audit_event = test_events[
         "user_action"
     ]  # Use UserActionAuditEvent which inherits from AuditEvent
-    result = dispatcher.dispatch(audit_event, backends="cache")
+    dispatcher.dispatch(audit_event, backends="cache")
 
     # Verify only cache backend received the event
     cache_backend = dispatcher.get_backend("cache")

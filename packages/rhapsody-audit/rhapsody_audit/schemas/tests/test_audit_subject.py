@@ -1,7 +1,5 @@
 """Tests for audit subject model."""
 
-import pytest
-
 from rhapsody_audit.schemas import AuditSubject
 
 

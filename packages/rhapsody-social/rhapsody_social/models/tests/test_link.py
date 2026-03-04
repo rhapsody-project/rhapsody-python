@@ -1,8 +1,5 @@
 """Tests for Link model mixin."""
 
-import uuid
-from datetime import datetime
-
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker

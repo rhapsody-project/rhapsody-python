@@ -1,13 +1,10 @@
 """Pytest configuration and fixtures for rhapsody-audit."""
 
 import asyncio
-from typing import AsyncGenerator, Generator
+from typing import Generator
 from unittest.mock import AsyncMock
 
 import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
 
 
 @pytest.fixture(scope="session")

@@ -1,7 +1,7 @@
 """Comment-related interfaces."""
 
 from datetime import datetime
-from typing import TYPE_CHECKING, List, Optional, Protocol, runtime_checkable
+from typing import List, Optional, Protocol, runtime_checkable
 from uuid import UUID
 
 

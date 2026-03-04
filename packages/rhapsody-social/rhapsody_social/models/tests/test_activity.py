@@ -1,12 +1,10 @@
 """Tests for Activity model mixin."""
 
 import uuid
-from datetime import datetime
 
 import pytest
-from sqlalchemy import Column, ForeignKey, create_engine
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Session, declarative_base, sessionmaker
+from sqlalchemy import create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 from rhapsody_social.models.activity import ActivityMixin
 

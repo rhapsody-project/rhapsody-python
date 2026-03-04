@@ -6,7 +6,6 @@ This script helps set up the development environment and run tests.
 """
 
 import argparse
-import os
 import subprocess
 import sys
 from pathlib import Path

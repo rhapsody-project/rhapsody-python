@@ -23,7 +23,10 @@ class Audit(BaseModel):
 
     # Core audit fields
     name: str = Field(
-        description="The displayed name of the event, something more user friendly than the actual event name"
+        description=(
+            "The displayed name of the event, something more user friendly"
+            " than the actual event name"
+        )
     )
 
     username: Optional[str] = Field(
@@ -42,7 +45,7 @@ class Audit(BaseModel):
     # Related objects
     context: Optional["AuditContext"] = Field(
         default=None,
-        description="The context of the audit; used for grouping different events together",
+        description="The context of the audit; used for grouping different events",
     )
 
     message: Optional["AuditMessage"] = Field(
@@ -52,7 +55,7 @@ class Audit(BaseModel):
 
     subject: Optional["AuditSubject"] = Field(
         default=None,
-        description="The embedded object with references to all pertinent subjects in the system",
+        description="The embedded object with references to all pertinent subjects",
     )
 
     # Database fields (for SQLAlchemy)

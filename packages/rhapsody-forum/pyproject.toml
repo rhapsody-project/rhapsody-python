@@ -23,6 +23,7 @@ dependencies = [
     "pydantic-settings>=2.12.0,<3.0.0",
     "sqlalchemy>=2.0.46,<3.0.0",
     "rhapsody-social",
+    "rhapsody-core",
 ]
 
 [dependency-groups]
@@ -33,6 +34,7 @@ dev = [
 
 [tool.uv.sources]
 rhapsody-social = { workspace = true }
+rhapsody-core = { workspace = true }
 
 [tool.hatch.build.targets.wheel]
 packages = ["rhapsody_forum"]

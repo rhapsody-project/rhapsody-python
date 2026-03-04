@@ -3,7 +3,6 @@ import xml.etree.ElementTree as ElementTree
 
 import pytest
 
-from ...models import Property
 from ..parser import PropertyParser
 
 logger = logging.getLogger()

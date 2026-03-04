@@ -1,5 +1,4 @@
 from importlib import import_module
-from importlib.util import find_spec as importlib_find
 from typing import Union
 
 EXTRA_IGNORED_PROPS = ["__dict__", "__module__", "__weakref__"]

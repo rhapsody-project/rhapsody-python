@@ -1,7 +1,7 @@
 """Activity-related interfaces."""
 
 from datetime import datetime
-from typing import TYPE_CHECKING, Any, List, Optional, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Optional, Protocol, runtime_checkable
 from uuid import UUID
 
 if TYPE_CHECKING:

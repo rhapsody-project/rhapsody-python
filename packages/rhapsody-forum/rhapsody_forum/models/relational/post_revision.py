@@ -2,10 +2,11 @@
 
 from datetime import datetime
 
-from lorecall_core.shortcode import generate_key
-from lorecall_core.uuid import uuid7
 from sqlalchemy import Column, DateTime, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
+
+from rhapsody_core.shortcode import generate_key
+from rhapsody_core.uuid import uuid7
 
 
 class RhapsodyPostRevisionBase:

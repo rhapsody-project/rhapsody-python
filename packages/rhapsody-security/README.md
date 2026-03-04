@@ -114,7 +114,7 @@ Use the `TotpProvider` to enroll and verify MFA codes.
 ```python
 from rhapsody_security.mfa import TotpProvider
 
-provider = TotpProvider(issuer="Lorecall")
+provider = TotpProvider(issuer="MyApp")
 
 # Enrollment
 enrollment = provider.enroll(account_name="aria@example.com")

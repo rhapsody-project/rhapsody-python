@@ -1,23 +1,22 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
 name = "rhapsody-project"
 version = "1.0.0"
 description = "Rhapsody shared library packages"
 authors = [{name = "Sean Quinn", email = "sean.quinn@alkaemic.com"}]
-readme = "README.md"
 requires-python = ">=3.13,<4.0"
 dependencies = [
     "rhapsody-audit",
 ]
+
+[tool.uv]
+package = false
 
 [tool.uv.workspace]
 members = ["packages/*"]
 
 [tool.uv.sources]
 rhapsody-audit = { workspace = true }
+rhapsody-core = { workspace = true }
 rhapsody-forum = { workspace = true }
 rhapsody-performance = { workspace = true }
 rhapsody-security = { workspace = true }
@@ -35,6 +34,7 @@ dev = [
     "isort>=7.0.0,<8.0.0",
     "flake8>=7.3.0,<8.0.0",
     "pre-commit>=4.5.1,<5.0.0",
+    "pytest-mock>=3.15.1",
 ]
 
 [tool.black]
@@ -61,6 +61,7 @@ multi_line_output = 3
 line_length = 88
 known_first_party = [
     "rhapsody_audit",
+    "rhapsody_core",
     "rhapsody_forum",
     "rhapsody_performance",
     "rhapsody_security",

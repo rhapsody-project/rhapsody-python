@@ -1,6 +1,6 @@
 import logging
 import os
-from typing import Any, Type, Union
+from typing import Any
 
 from .models import ObjectDefinition, Property, Query
 from .util import extract_object_properties
@@ -38,8 +38,6 @@ class DataSource:
 
     class GenericObject:
         """ """
-
-        pass
 
     SCALAR = ["int", "string", "boolean"]
 

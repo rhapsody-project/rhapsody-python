@@ -13,8 +13,6 @@ from ..backend_interface import BackendInterface
 class MockEvent(Event):
     """Test event class."""
 
-    pass
-
 
 class ConcreteBackend(BackendInterface):
     """Concrete implementation of BackendInterface for testing."""

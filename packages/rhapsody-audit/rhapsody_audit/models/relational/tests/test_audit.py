@@ -1,9 +1,6 @@
 """Tests for abstract models."""
 
 from datetime import datetime
-from unittest.mock import Mock
-
-import pytest
 
 from rhapsody_audit.models.relational.audit import RhapsodyAuditBase
 
@@ -97,7 +94,8 @@ def test_rhapsody_audit_base_abstract_behavior() -> None:
     assert getattr(RhapsodyAuditBase, "__abstract__", False) is True
 
     # Note: SQLAlchemy abstract classes can still be instantiated in some cases
-    # The __abstract__ flag is mainly used for table generation, not instantiation prevention
+    # The __abstract__ flag is mainly used for table generation,
+    # not instantiation prevention
 
 
 def test_rhapsody_audit_base_serialize_method() -> None:

@@ -1,5 +1,4 @@
 import xml.etree.ElementTree as ElementTree
-from datetime import datetime
 
 import arrow
 import pytest

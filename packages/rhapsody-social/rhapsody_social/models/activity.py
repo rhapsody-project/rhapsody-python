@@ -1,18 +1,17 @@
 """Base Activity model."""
 
 from datetime import datetime
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING
 
-from lorecall_core.shortcode import generate_key
-from lorecall_core.uuid import uuid7
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import declared_attr, relationship
+from sqlalchemy.orm import declared_attr
+
+from rhapsody_core.shortcode import generate_key
+from rhapsody_core.uuid import uuid7
 
 if TYPE_CHECKING:
-    from rhapsody_social.models.comment import Comment
-    from rhapsody_social.models.content import Content
-    from rhapsody_social.models.endorsement import Endorsement
+    pass
 
 
 class ActivityMixin:

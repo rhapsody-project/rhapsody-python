@@ -10,7 +10,6 @@ from typing import Any, Callable, Type
 
 from .event import Event
 from .event_dispatcher import EventDispatcher
-from .event_subscriber_interface import EventSubscriberInterface
 
 
 class ImmutableEventDispatcher:

@@ -13,8 +13,6 @@ from ..in_process_backend import InProcessBackend
 class MockEvent(Event):
     """Test event class."""
 
-    pass
-
 
 class TestInProcessBackend:
     """Test cases for InProcessBackend."""

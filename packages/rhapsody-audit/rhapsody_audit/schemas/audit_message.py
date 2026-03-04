@@ -3,7 +3,6 @@
 This module contains the Pydantic schemas for audit message operations.
 """
 
-from datetime import datetime
 from typing import Optional
 
 from pydantic import BaseModel, Field

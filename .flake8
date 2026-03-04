@@ -1,0 +1,21 @@
+[flake8]
+max-line-length = 88
+extend-ignore =
+    E203,
+    E501,
+    E711,
+    E712,
+    E721,
+    E722,
+    W503,
+exclude =
+    .git,
+    .venv,
+    __pycache__,
+    *.egg-info,
+    .eggs,
+    build,
+    dist,
+    .mypy_cache,
+    .pytest_cache,
+    .tox,

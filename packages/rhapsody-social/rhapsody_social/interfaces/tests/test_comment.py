@@ -4,8 +4,6 @@ import uuid
 from datetime import datetime
 from typing import List, Optional
 
-import pytest
-
 from rhapsody_social.interfaces.comment import (
     CommentableInterface,
     CommentInterface,

@@ -1,6 +1,6 @@
 import pytest
 
-from ...data_source import InMemoryDataSource, NoOpDataSource
+from ...data_source import NoOpDataSource
 from ...models import ObjectDefinition, Query
 from .. import DatabaseAdapter, DatabasePopulator
 
@@ -58,9 +58,7 @@ def test_save(mocker, populator):
     def add_side_effect(instance):
         instance.id = 1
 
-    add_mock = mocker.patch.object(
-        populator.adapter, "add", side_effect=add_side_effect
-    )
+    mocker.patch.object(populator.adapter, "add", side_effect=add_side_effect)
     add_spy = mocker.spy(populator.adapter, "add")
     flush_spy = mocker.spy(populator.adapter, "flush")
 
@@ -95,7 +93,7 @@ def test_save_raises_error(mocker, populator):
     populator.cache.append(obj.id, instance)
     populator.queue.append((obj, instance))
 
-    _mock = mocker.patch.object(
+    mocker.patch.object(
         populator,
         "mark_as_persisted",
         side_effect=RuntimeError("Mocked Error for Testing"),

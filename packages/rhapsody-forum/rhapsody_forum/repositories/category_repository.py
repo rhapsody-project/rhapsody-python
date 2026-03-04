@@ -12,19 +12,15 @@ class CategoryRepository(ABC):
     @abstractmethod
     def find_one_by_id(self, category_id: Any) -> Optional[Category]:
         """Find a category by ID."""
-        pass
 
     @abstractmethod
     def find_by_forum(self, forum_id: Any) -> List[Category]:
         """Find categories for a forum."""
-        pass
 
     @abstractmethod
     def save(self, category: Category) -> Category:
         """Persist a category."""
-        pass
 
     @abstractmethod
     def delete(self, category_id: Any) -> bool:
         """Delete a category by ID."""
-        pass

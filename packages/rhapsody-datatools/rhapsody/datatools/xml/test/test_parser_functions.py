@@ -2,7 +2,7 @@ import xml.etree.ElementTree as ElementTree
 
 import pytest
 
-from ...models import ObjectDefinition, Property
+from ...models import ObjectDefinition
 from ...test.mocks import MockAddress, MockPerson
 from ...util import fqcn
 from ..parser import parse_array, parse_map, parse_object, parse_value

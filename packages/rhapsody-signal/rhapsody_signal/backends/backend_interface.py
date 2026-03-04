@@ -6,7 +6,7 @@ must implement. This allows for flexibility in how events are processed.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Callable, Dict, List, Type
+from typing import Any, Callable, List, Type
 
 from ..event import Event
 
@@ -38,7 +38,6 @@ class BackendInterface(ABC):
             listener: The function or method to call when the event occurs
             priority: Priority of the listener (higher numbers = higher priority)
         """
-        pass
 
     @abstractmethod
     def remove_listener(
@@ -51,7 +50,6 @@ class BackendInterface(ABC):
             event_class: The class of event the listener was registered for
             listener: The function or method to remove
         """
-        pass
 
     @abstractmethod
     def get_listeners(self, event_class: Type[Event]) -> List[Callable[[Event], Any]]:
@@ -64,7 +62,6 @@ class BackendInterface(ABC):
         Returns:
             List of listeners, ordered by priority (highest first)
         """
-        pass
 
     @abstractmethod
     def has_listeners(self, event_class: Type[Event]) -> bool:
@@ -77,7 +74,6 @@ class BackendInterface(ABC):
         Returns:
             True if the event has listeners, False otherwise
         """
-        pass
 
     @abstractmethod
     def dispatch(self, event: Event) -> Event:
@@ -90,7 +86,6 @@ class BackendInterface(ABC):
         Returns:
             The event that was dispatched (may be modified by listeners)
         """
-        pass
 
     @abstractmethod
     def clear_listeners(self, event_class: Type[Event]) -> None:
@@ -100,9 +95,7 @@ class BackendInterface(ABC):
         Args:
             event_class: The class of event to clear listeners for
         """
-        pass
 
     @abstractmethod
     def clear_all_listeners(self) -> None:
         """Remove all listeners for all events."""
-        pass

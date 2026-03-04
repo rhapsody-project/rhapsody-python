@@ -1,7 +1,5 @@
 """Tests for audit message model."""
 
-import pytest
-
 from rhapsody_audit.schemas import AuditMessage
 
 
@@ -37,7 +35,10 @@ def test_audit_message_repr() -> None:
 
 def test_audit_message_with_long_text() -> None:
     """Test audit message with long text content."""
-    long_text = "This is a very long audit message that contains multiple sentences and should be handled properly by the system."
+    long_text = (
+        "This is a very long audit message that contains multiple sentences"
+        " and should be handled properly by the system."
+    )
     message = AuditMessage(text=long_text)
 
     assert message.text == long_text

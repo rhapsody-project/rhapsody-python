@@ -28,7 +28,7 @@ def valid_file():
     return get_resource(EMPTY_FILE)
 
 
-def test_new_data_source_with_invalid_file(valid_file, noop_populator):
+def test_new_data_source_with_valid_file(valid_file, noop_populator):
     data_source = FileDataSource(file=valid_file)
 
     assert data_source.file == valid_file

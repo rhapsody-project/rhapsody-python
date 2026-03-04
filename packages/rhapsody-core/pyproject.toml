@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rhapsody-core"
+version = "0.1.0"
+description = "Core utilities for Rhapsody packages"
+authors = [{name = "Sean Quinn", email = "sean.quinn@alkaemic.com"}]
+license = {text = "MIT"}
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "uuid-utils>=0.10.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["rhapsody_core"]

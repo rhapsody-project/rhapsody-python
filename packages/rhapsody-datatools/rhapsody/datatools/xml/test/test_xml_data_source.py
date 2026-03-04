@@ -1,6 +1,4 @@
-import logging
 import os
-import sys
 import xml.etree.ElementTree as ElementTree
 
 import pytest

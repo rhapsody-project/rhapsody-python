@@ -15,7 +15,6 @@ from rhapsody_signal import (
     BackendInterface,
     Event,
     EventDispatcher,
-    EventSubscriberInterface,
 )
 
 
@@ -391,7 +390,7 @@ def main():
     processor.process_events("AsyncBackend")
 
     # Show event log from logging backend
-    print(f"\n📊 Event log from LoggingBackend:")
+    print("\n📊 Event log from LoggingBackend:")
     event_log = logging_backend.get_event_log()
     for entry in event_log:
         print(f"  - {entry['timestamp']:.3f}: {entry['event_class']}")

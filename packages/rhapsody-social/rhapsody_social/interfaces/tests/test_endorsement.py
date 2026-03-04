@@ -4,8 +4,6 @@ import uuid
 from datetime import datetime
 from typing import List
 
-import pytest
-
 from rhapsody_social.interfaces.endorsement import (
     EndorsableInterface,
     EndorsementInterface,

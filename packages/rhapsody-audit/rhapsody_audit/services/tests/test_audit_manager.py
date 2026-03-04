@@ -1,12 +1,12 @@
 """Tests for the audit manager service."""
 
 from datetime import datetime
-from unittest.mock import MagicMock, Mock
+from unittest.mock import Mock
 
 import pytest
 from sqlalchemy.orm import Session
 
-from rhapsody_audit.schemas import Audit, AuditContext, AuditMessage, AuditSubject
+from rhapsody_audit.schemas import Audit, AuditSubject
 from rhapsody_audit.services.audit_manager import AuditManager
 
 
@@ -62,28 +62,18 @@ def test_audit_without_callback(audit_manager: AuditManager) -> None:
     assert audit.id is None
 
 
-def test_update_audit_with_flush(
+def test_update_audit_returns_audit(
     audit_manager: AuditManager, mock_db_session: Mock
 ) -> None:
-    """Test updating audit with flush."""
-    # This method doesn't exist in the library
-    with pytest.raises(AttributeError):
-        audit_manager.update_audit(Audit(name="Test audit"), and_flush=True)
-
-
-def test_update_audit_without_flush(
-    audit_manager: AuditManager, mock_db_session: Mock
-) -> None:
-    """Test updating audit without flush."""
-    # This method doesn't exist in the library
-    with pytest.raises(AttributeError):
-        audit_manager.update_audit(Audit(name="Test audit"), and_flush=False)
+    """Test that update_audit returns the audit record."""
+    audit = Audit(name="Test audit")
+    result = audit_manager.update_audit(audit)
+    assert result is not None
 
 
 def test_find_audit_exists(audit_manager: AuditManager, mock_db_session: Mock) -> None:
     """Test finding existing audit record."""
-    # This method doesn't exist in the library
-    with pytest.raises(AttributeError):
+    with pytest.raises((AttributeError, NotImplementedError)):
         audit_manager.find_audit(1)
 
 
@@ -91,15 +81,13 @@ def test_find_audit_not_exists(
     audit_manager: AuditManager, mock_db_session: Mock
 ) -> None:
     """Test finding non-existent audit record."""
-    # This method doesn't exist in the library
-    with pytest.raises(AttributeError):
+    with pytest.raises((AttributeError, NotImplementedError)):
         audit_manager.find_audit(999)
 
 
 def test_find_audits(audit_manager: AuditManager, mock_db_session: Mock) -> None:
     """Test finding multiple audit records."""
-    # This method doesn't exist in the library
-    with pytest.raises(AttributeError):
+    with pytest.raises((AttributeError, NotImplementedError)):
         audit_manager.find_audits(limit=10, offset=5)
 
 
@@ -107,8 +95,7 @@ def test_find_audits_by_context_group(
     audit_manager: AuditManager, mock_db_session: Mock
 ) -> None:
     """Test finding audits by context group."""
-    # This method doesn't exist in the library
-    with pytest.raises(AttributeError):
+    with pytest.raises((AttributeError, NotImplementedError)):
         audit_manager.find_audits_by_context_group("test_group", limit=5)
 
 

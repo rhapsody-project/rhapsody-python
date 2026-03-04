@@ -1,8 +1,7 @@
-import json
 import os
 
 import pytest
-from rhapsody.datatools.test.mocks import MockEmployee, MockPerson
+from rhapsody.datatools.test.mocks import MockPerson
 
 from ...models import ObjectDefinition
 from ...populator import InMemoryPopulator, NoopPopulator

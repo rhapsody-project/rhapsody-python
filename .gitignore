@@ -13,6 +13,7 @@ scratch
 ### ===================
 __pycache__/
 coverage/
+coverage.xml
 .coverage
 *.egg-info
 

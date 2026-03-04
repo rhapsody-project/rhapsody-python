@@ -2,7 +2,7 @@
 Tests for the EventDispatcher class.
 """
 
-from unittest.mock import MagicMock, Mock
+from unittest.mock import Mock
 
 import pytest
 
@@ -14,8 +14,6 @@ from ..event_subscriber_interface import EventSubscriberInterface
 
 class MockEvent(Event):
     """Test event class."""
-
-    pass
 
 
 class MockEventSubscriber(EventSubscriberInterface):
@@ -49,7 +47,9 @@ class MockBackend(BackendInterface):
     def remove_listener(self, event_class, listener):
         if event_class in self.listeners:
             self.listeners[event_class] = [
-                (l, p) for l, p in self.listeners[event_class] if l != listener
+                (lstnr, p)
+                for lstnr, p in self.listeners[event_class]
+                if lstnr != listener
             ]
 
     def get_listeners(self, event_class):

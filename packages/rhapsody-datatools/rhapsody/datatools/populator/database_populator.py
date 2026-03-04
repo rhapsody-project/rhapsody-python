@@ -71,7 +71,7 @@ class DatabasePopulator(BasePopulator):
             return
 
         try:
-            self.log.info(f"Saving queued objects for persistence")
+            self.log.info("Saving queued objects for persistence")
             #: begin transaction
             for obj, instance in iter(self.queue):
                 is_persisted = obj.is_persisted

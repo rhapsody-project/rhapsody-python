@@ -28,7 +28,6 @@ class AuditRepository(ABC):
         Returns:
             Audit record if found, None otherwise
         """
-        pass
 
     @abstractmethod
     def find_by(
@@ -49,7 +48,6 @@ class AuditRepository(ABC):
         Returns:
             List of audit records matching the filters
         """
-        pass
 
     @abstractmethod
     def find_all_by_context_group(
@@ -64,7 +62,6 @@ class AuditRepository(ABC):
         Returns:
             List of audit records for the specified group
         """
-        pass
 
     @abstractmethod
     def find_all_by_dates(
@@ -85,7 +82,6 @@ class AuditRepository(ABC):
         Returns:
             List of audit records within the date range
         """
-        pass
 
     @abstractmethod
     def save(self, audit: Audit) -> Audit:
@@ -97,7 +93,6 @@ class AuditRepository(ABC):
         Returns:
             Saved audit record with updated ID
         """
-        pass
 
     @abstractmethod
     def delete(self, audit_id: int) -> bool:
@@ -109,7 +104,6 @@ class AuditRepository(ABC):
         Returns:
             True if deleted, False if not found
         """
-        pass
 
     @abstractmethod
     def count(self, filters: Optional[Dict[str, Any]] = None) -> int:
@@ -121,4 +115,3 @@ class AuditRepository(ABC):
         Returns:
             Number of audit records
         """
-        pass
